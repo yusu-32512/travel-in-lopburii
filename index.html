@@ -3,17 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>เที่ยวลพบุรี | LOPBURI JOURNEY</title>
+  <title>เที่ยวลพบุรี | LOPBURI JOURNEY — ครบทุกจุดหมายทั่วทั้งจังหวัด</title>
 
-  <!-- โหลดฟอนต์ภาษาไทยและอังกฤษสุดหรูจาก Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,400&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- โหลด Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- โหลดไอคอน Lucide -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <script>
@@ -41,9 +37,7 @@
 </head>
 <body class="min-h-screen bg-[#F6F4EE] text-[#11241E] font-sans selection:bg-[#C99E54] selection:text-white">
 
-  <!-- =========================================================
-       0. แถบเมนูด้านบน (GLASSMORPHISM NAVBAR)
-       ========================================================= -->
+  <!-- แถบเมนูด้านบน -->
   <nav class="fixed top-0 inset-x-0 z-40 bg-[#11241E]/85 backdrop-blur-md border-b border-white/10">
     <div class="max-w-7xl mx-auto px-6 sm:px-10 h-16 flex items-center justify-between text-white">
       <div class="flex items-center gap-2.5">
@@ -56,9 +50,9 @@
       </div>
 
       <div class="flex items-center gap-4 sm:gap-6 text-xs sm:text-sm text-stone-300">
-        <a href="#explore" class="hover:text-[#DFB668] transition-colors">ค้นหาสถานที่</a>
+        <a href="#explore" class="hover:text-[#DFB668] transition-colors">สำรวจสถานที่</a>
         <button onclick="openWelcomeModal()" class="hover:text-[#DFB668] transition-colors cursor-pointer">
-          ไฮไลต์ประจำเดือน
+          ไฮไลต์ประจำฤดูกาล
         </button>
         <div class="px-3.5 py-1.5 rounded-full bg-white/10 text-[#DFB668] font-medium flex items-center gap-1.5">
           <i data-lucide="heart" class="w-3.5 h-3.5 fill-[#DFB668]"></i>
@@ -68,9 +62,7 @@
     </div>
   </nav>
 
-  <!-- =========================================================
-       1. ส่วนแบนเนอร์หลัก (LUXURY HERO SECTION)
-       ========================================================= -->
+  <!-- ส่วนแบนเนอร์หลัก -->
   <section class="relative min-h-[85vh] flex items-center bg-[#11241E] text-white overflow-hidden pt-16">
     <div
       class="absolute inset-0 bg-cover bg-center scale-105 opacity-35 transition-transform duration-1000"
@@ -84,7 +76,7 @@
         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-[#C99E54]/30 backdrop-blur-md mb-6">
           <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#C99E54]"></i>
           <span class="text-xs font-medium tracking-wider text-[#E2B86B]">
-            การเดินทางผ่านประวัติศาสตร์และธรรมชาติ
+            รวมจุดหมายทั่วทั้งจังหวัด ทั้งโซนในเมืองและนอกเมือง
           </span>
         </div>
 
@@ -94,8 +86,8 @@
         </h1>
 
         <p class="text-base sm:text-lg text-stone-300/90 font-light leading-relaxed max-w-xl mb-10">
-          ออกเดินทางสัมผัสเรื่องราวของเมืองละโว้โบราณ ดื่มด่ำธรรมชาติขุนเขาและผืนน้ำ
-          พร้อมจุดเช็กอินสุดประทับใจที่รอให้คุณมาเยือน
+          ครบทุกพิกัดตั้งแต่โบราณสถานใจกลางเมืองละโว้ ทุ่งทานตะวัน เขื่อนป่าสักชลสิทธิ์
+          ไปจนถึงธรรมชาติสุดอันซีนในชัยบาดาล ท่าหลวง และบ้านหมี่
         </p>
 
         <!-- ช่องค้นหา -->
@@ -106,7 +98,7 @@
               type="text"
               id="searchInput"
               oninput="handleSearch(this.value)"
-              placeholder="ค้นหาสถานที่ เช่น พระปรางค์สามยอด, เขื่อนป่าสัก..."
+              placeholder="ค้นหาชื่อสถานที่ หรือ อำเภอ (เช่น ชัยบาดาล, พัฒนานิคม, วัด)..."
               class="w-full bg-transparent text-[#11241E] placeholder-stone-400 text-sm sm:text-base focus:outline-none"
             />
           </div>
@@ -121,52 +113,54 @@
 
         <!-- ปุ่มคำค้นหายอดนิยม -->
         <div class="flex flex-wrap items-center gap-2 mt-5 text-xs text-stone-300">
-          <span class="text-stone-400 mr-1">ยอดนิยม:</span>
+          <span class="text-stone-400 mr-1">พิกัดยอดนิยม:</span>
           <button onclick="quickSearch('พระปรางค์สามยอด')" class="px-3 py-1 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 transition-colors cursor-pointer">พระปรางค์สามยอด</button>
-          <button onclick="quickSearch('เขื่อนป่าสักชลสิทธิ์')" class="px-3 py-1 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 transition-colors cursor-pointer">เขื่อนป่าสักชลสิทธิ์</button>
+          <button onclick="quickSearch('เขื่อนป่าสัก')" class="px-3 py-1 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 transition-colors cursor-pointer">เขื่อนป่าสักชลสิทธิ์</button>
+          <button onclick="quickSearch('ชัยบาดาล')" class="px-3 py-1 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 transition-colors cursor-pointer">โซนชัยบาดาล</button>
+          <button onclick="quickSearch('เขาวงพระจันทร์')" class="px-3 py-1 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 transition-colors cursor-pointer">เขาวงพระจันทร์</button>
           <button onclick="quickSearch('ทุ่งทานตะวัน')" class="px-3 py-1 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 transition-colors cursor-pointer">ทุ่งทานตะวัน</button>
-          <button onclick="quickSearch('คาเฟ่')" class="px-3 py-1 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 transition-colors cursor-pointer">คาเฟ่ลพบุรี</button>
         </div>
 
         <!-- สถิติ -->
         <div class="grid grid-cols-3 gap-8 max-w-md mt-14 pt-8 border-t border-white/10">
           <div>
-            <div id="totalPlacesStat" class="text-3xl font-semibold text-white">6</div>
-            <div class="text-xs text-stone-400 mt-1">สถานที่ท่องเที่ยว</div>
+            <div id="totalPlacesStat" class="text-3xl font-semibold text-white">18</div>
+            <div class="text-xs text-stone-400 mt-1">สถานที่แนะนำ</div>
           </div>
           <div>
-            <div class="text-3xl font-semibold text-[#DFB668]">3</div>
-            <div class="text-xs text-stone-400 mt-1">หมวดหมู่แนะนำ</div>
+            <div class="text-3xl font-semibold text-[#DFB668]">4</div>
+            <div class="text-xs text-stone-400 mt-1">หมวดหมู่ครบครัน</div>
           </div>
           <div>
-            <div class="text-3xl font-semibold text-white">11</div>
-            <div class="text-xs text-stone-400 mt-1">อำเภอน่าค้นหา</div>
+            <div class="text-3xl font-semibold text-white">ในเมือง & นอกเมือง</div>
+            <div class="text-xs text-stone-400 mt-1">ครอบคลุมทุกโซน</div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- =========================================================
-       2. ส่วนแสดงการ์ดสถานที่ท่องเที่ยว (PLACE CARDS)
-       ========================================================= -->
+  <!-- ส่วนแสดงการ์ดสถานที่ท่องเที่ยว -->
   <section id="explore" class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 py-24">
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
       <div>
         <span class="text-xs font-bold tracking-widest text-[#9E7836] uppercase block mb-2">
-          สำรวจลพบุรี
+          สำรวจลพบุรีครบทุกโซน
         </span>
         <h2 class="text-3xl sm:text-5xl font-semibold text-[#11241E]">
           เลือกจุดหมายปลายทางของคุณ
         </h2>
       </div>
       <p class="text-stone-500 text-sm max-w-sm leading-relaxed">
-        คลิกที่การ์ดสถานที่เพื่อดูรายละเอียด เวลาเปิด-ปิด และเปิดเส้นทางนำทางบนแผนที่
+        แสดง <span id="resultCount" class="font-semibold text-[#11241E]">18</span> สถานที่ — คลิกที่การ์ดเพื่อดูเวลาเปิด-ปิดและเปิดเส้นทางนำทาง
       </p>
     </div>
 
-    <!-- ปุ่มกรองหมวดหมู่ -->
-    <div id="categoryContainer" class="flex items-center gap-2.5 overflow-x-auto pb-4 mb-10"></div>
+    <!-- ตัวกรองโซน (ทั้งหมด / ในเมือง / นอกเมือง) + หมวดหมู่ -->
+    <div class="flex flex-col gap-3 mb-10">
+      <div id="zoneContainer" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
+      <div id="categoryContainer" class="flex items-center gap-2.5 overflow-x-auto pb-3"></div>
+    </div>
 
     <!-- ตารางการ์ดสถานที่ -->
     <div id="placesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
@@ -177,7 +171,7 @@
         <i data-lucide="compass" class="w-7 h-7"></i>
       </div>
       <h3 class="text-2xl font-medium text-[#11241E] mb-2">ไม่พบสถานที่ที่ตรงกับการค้นหา</h3>
-      <p class="text-stone-500 text-sm mb-6">ลองเปลี่ยนคำค้นหาใหม่ หรือเลือกดูสถานที่ทั้งหมดในจังหวัดลพบุรี</p>
+      <p class="text-stone-500 text-sm mb-6">ลองเปลี่ยนคำค้นหาใหม่ หรือกดปุ่มด้านล่างเพื่อดูสถานที่ทั้งหมด</p>
       <button
         onclick="resetFilters()"
         class="px-6 py-2.5 rounded-full bg-[#11241E] text-white text-sm font-medium hover:bg-[#1C382F] transition-colors cursor-pointer"
@@ -187,9 +181,7 @@
     </div>
   </section>
 
-  <!-- =========================================================
-       3. ป็อปอัปต้อนรับตอนเข้าเว็บ (WELCOME POPUP MODAL)
-       ========================================================= -->
+  <!-- ป็อปอัปต้อนรับตอนเข้าเว็บ -->
   <div id="welcomeModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
     <div class="animate-modal relative bg-[#11241E] text-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-[#C99E54]/30">
       <button
@@ -217,8 +209,8 @@
           ยินดีต้อนรับสู่ <span class="text-[#DFB668]">ลพบุรี</span>
         </h3>
         <p class="text-stone-300 text-sm leading-relaxed mb-6">
-          สัมผัสบรรยากาศสุดประทับใจของจังหวัดลพบุรี ทั้งเทศกาลทุ่งทานตะวันบาน
-          รถไฟลอยน้ำเขื่อนป่าสักชลสิทธิ์ และเส้นทางตามรอยประวัติศาสตร์เมืองละโว้
+          รวบรวม 18 จุดเช็กอินห้ามพลาดทั่วทั้งจังหวัดลพบุรี ทั้งโซนตัวเมืองละโว้
+          และโซนนอกเมืองอย่างเขื่อนป่าสักชลสิทธิ์ ทุ่งทานตะวัน และธรรมชาติชัยบาดาล พร้อมเวลาเปิด-ปิดครบถ้วน
         </p>
 
         <div class="flex flex-col sm:flex-row gap-3">
@@ -229,19 +221,17 @@
             เริ่มสำรวจสถานที่ท่องเที่ยว
           </button>
           <button
-            onclick="quickSearch('เขื่อนป่าสัก'); closeWelcomeModal();"
+            onclick="selectZone('นอกเมือง'); closeWelcomeModal();"
             class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-sm font-medium transition-colors cursor-pointer"
           >
-            ดูรถไฟลอยน้ำ
+            ดูโซนนอกเมือง
           </button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- =========================================================
-       4. ป็อปอัปดูรายละเอียดสถานที่ (PLACE DETAIL MODAL)
-       ========================================================= -->
+  <!-- ป็อปอัปดูรายละเอียดสถานที่ -->
   <div id="detailModal" onclick="closeDetailModal()" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm">
     <div onclick="event.stopPropagation()" class="animate-modal relative bg-white text-[#11241E] rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl">
       <button
@@ -253,7 +243,10 @@
 
       <div class="h-64 sm:h-72 relative">
         <img id="modalImage" src="" alt="" class="w-full h-full object-cover" />
-        <span id="modalCategory" class="absolute bottom-4 left-6 px-4 py-1.5 rounded-full text-xs font-semibold bg-[#11241E] text-[#DFB668]"></span>
+        <div class="absolute bottom-4 left-6 flex items-center gap-2">
+          <span id="modalZone" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#C99E54] text-[#11241E]"></span>
+          <span id="modalCategory" class="px-4 py-1.5 rounded-full text-xs font-semibold bg-[#11241E] text-[#DFB668]"></span>
+        </div>
       </div>
 
       <div class="p-7 sm:p-8">
@@ -262,8 +255,8 @@
             <i data-lucide="map-pin" class="w-4 h-4"></i>
             <span id="modalDistrict"></span>
           </span>
-          <span class="flex items-center gap-1">
-            <i data-lucide="clock" class="w-4 h-4"></i>
+          <span class="flex items-center gap-1 font-medium text-[#11241E]">
+            <i data-lucide="clock" class="w-4 h-4 text-[#9E7836]"></i>
             <span id="modalHours"></span>
           </span>
         </div>
@@ -293,74 +286,223 @@
     </div>
   </div>
 
-  <!-- =========================================================
-       5. JAVASCRIPT ควบคุมการทำงานทั้งหมด
-       ========================================================= -->
+  <!-- JAVASCRIPT ข้อมูลครบทั้งจังหวัด + ระบบค้นหาและกรอง -->
   <script>
-    // ข้อมูลสถานที่ท่องเที่ยวลพบุรี
     const PLACES = [
+      // ==================== โซนในเมือง (อำเภอเมืองลพบุรี) ====================
       {
         id: 1,
         name: 'พระปรางค์สามยอด',
+        zone: 'ในเมือง',
         category: 'ประวัติศาสตร์',
-        district: 'อำเภอเมืองลพบุรี',
-        hours: '08:30 – 18:00 น.',
-        description: 'โบราณสถานศิลปะขอมแบบบายนใจกลางเมือง สัญลักษณ์แห่งความรุ่งเรืองในอดีตของอาณาจักรละโว้ โดดเด่นด้วยปรางค์ศิลาแลง 3 องค์เรียงต่อกัน',
+        district: 'อ.เมืองลพบุรี (ใจกลางเมือง)',
+        hours: '08:30 – 18:00 น. (เปิดทุกวัน)',
+        description: 'โบราณสถานศิลปะขอมแบบบายนใจกลางเมืองลพบุรี สัญลักษณ์สำคัญของอาณาจักรละโว้ โดดเด่นด้วยปรางค์ศิลาแลง 3 องค์เชื่อมต่อกันด้วยมุขกระสัน',
         image_url: 'https://images.unsplash.com/photo-1598970434795-0c54fe7c0648?auto=format&fit=crop&w=800&q=80'
       },
       {
         id: 2,
-        name: 'เขื่อนป่าสักชลสิทธิ์',
-        category: 'ธรรมชาติ',
-        district: 'อำเภอพัฒนานิคม',
-        hours: '06:00 – 18:00 น.',
-        description: 'ชมวิวทิวทัศน์ผืนน้ำสุดลูกหูลูกตา สัมผัสลมเย็นยามเย็น และนั่งรถไฟลอยน้ำหนึ่งเดียวในเมืองไทยท่ามกลางบรรยากาศสุดโรแมนติก',
-        image_url: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80'
-      },
-      {
-        id: 3,
-        name: 'ทุ่งทานตะวันเขาจีนแล',
-        category: 'ธรรมชาติ',
-        district: 'อำเภอเมืองลพบุรี',
-        hours: '06:30 – 17:30 น.',
-        description: 'ทุ่งดอกทานตะวันสีเหลืองอร่ามบานสะพรั่งเต็มพื้นที่ ท่ามกลางฉากหลังของเทือกเขาจีนแลที่ตั้งตระหง่านสวยงามราวกับภาพวาด',
-        image_url: 'https://images.unsplash.com/photo-1470509037663-253afd7f0f51?auto=format&fit=crop&w=800&q=80'
-      },
-      {
-        id: 4,
         name: 'พระนารายณ์ราชนิเวศน์',
+        zone: 'ในเมือง',
         category: 'ประวัติศาสตร์',
-        district: 'อำเภอเมืองลพบุรี',
-        hours: '08:30 – 16:30 น.',
-        description: 'พระราชวังโบราณที่สมเด็จพระนารายณ์มหาราชโปรดให้สร้างขึ้น ผสมผสานสถาปัตยกรรมไทยและตะวันตกอย่างวิจิตรงดงาม',
+        district: 'อ.เมืองลพบุรี (ใจกลางเมือง)',
+        hours: '08:30 – 16:30 น. (ปิดวันจันทร์-อังคาร)',
+        description: 'พระราชวังโบราณที่สมเด็จพระนารายณ์มหาราชโปรดให้สร้างขึ้นเพื่อเป็นราชธานีแห่งที่สอง ผสมผสานสถาปัตยกรรมไทยและตะวันตกอย่างวิจิตรงดงาม ภายในเป็นที่ตั้งของพิพิธภัณฑสถานแห่งชาติ สมเด็จพระนารายณ์',
         image_url: 'https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=800&q=80'
       },
       {
+        id: 3,
+        name: 'บ้านหลวงรับราชทูต (บ้านวิชาเยนทร์)',
+        zone: 'ในเมือง',
+        category: 'ประวัติศาสตร์',
+        district: 'อ.เมืองลพบุรี (ใจกลางเมือง)',
+        hours: '08:30 – 16:30 น. (เปิดทุกวัน)',
+        description: 'โบราณสถานสถาปัตยกรรมเรอเนซองส์ผสมผสานแบบไทย ที่ประทับของคณะราชทูตจากฝรั่งเศสและที่พำนักของเจ้าพระยาวิชาเยนทร์ (คอนสแตนติน ฟอลคอน) ในสมัยกรุงศรีอยุธยา',
+        image_url: 'https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 4,
+        name: 'วัดพระศรีรัตนมหาธาตุ ลพบุรี',
+        zone: 'ในเมือง',
+        category: 'วัด & ศาสนสถาน',
+        district: 'อ.เมืองลพบุรี (ตรงข้ามสถานีรถไฟ)',
+        hours: '08:00 – 17:00 น. (เปิดทุกวัน)',
+        description: 'พระอารามหลวงเก่าแก่คู่เมืองละโว้ โดดเด่นด้วยพระปรางค์ประธานองค์ใหญ่ศิลปะขอมผสมอู่ทอง และลวดลายปูนปั้นอันประณีตงดงาม',
+        image_url: 'https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=800&q=80'
+      },
+      {
         id: 5,
-        name: 'อ่างเก็บน้ำซับเหล็ก',
-        category: 'ธรรมชาติ',
-        district: 'อำเภอเมืองลพบุรี',
-        hours: '06:00 – 19:00 น.',
-        description: 'อ่างเก็บน้ำโบราณที่มีประวัติยาวนานตั้งแต่สมัยสมเด็จพระนารายณ์ฯ รายล้อมด้วยภูเขาหินปูน บรรยากาศเงียบสงบเหมาะแก่การพักผ่อนชมพระอาทิตย์ตก',
-        image_url: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=800&q=80'
+        name: 'ศาลพระกาฬ',
+        zone: 'ในเมือง',
+        category: 'วัด & ศาสนสถาน',
+        district: 'อ.เมืองลพบุรี (วงเวียนศาลพระกาฬ)',
+        hours: '06:00 – 18:00 น. (เปิดทุกวัน)',
+        description: 'ศาสนสถานศักดิ์สิทธิ์คู่บ้านคู่เมืองลพบุรี ประดิษฐานเจ้าพ่อพระกาฬ เทวรูปโบราณศิลาแลงที่ชาวลพบุรีและนักท่องเที่ยวนิยมมากราบไหว้ขอพรเพื่อความเป็นสิริมงคล',
+        image_url: 'https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=800&q=80'
       },
       {
         id: 6,
-        name: 'คาเฟ่ริมน้ำ & สวนสวยเมืองละโว้',
-        category: 'คาเฟ่ & อาหาร',
-        district: 'อำเภอเมืองลพบุรี',
-        hours: '09:00 – 18:00 น.',
-        description: 'จิบกาแฟ specialty ท่ามกลางบรรยากาศเรือนไทยร่วมสมัยและสวนสีเขียวร่มรื่น พร้อมเมนูขนมไทยหาทานยากของเมืองลพบุรี',
+        name: 'อ่างเก็บน้ำซับเหล็ก',
+        zone: 'ในเมือง',
+        category: 'ธรรมชาติ',
+        district: 'อ.เมืองลพบุรี (ต.นิคมสร้างตนเอง)',
+        hours: '06:00 – 19:00 น. (เปิดทุกวัน)',
+        description: 'อ่างเก็บน้ำธรรมชาติที่มีประวัติศาสตร์ยาวนานตั้งแต่สมัยสมเด็จพระนารายณ์ฯ รายล้อมด้วยภูเขาหินปูน บรรยากาศเงียบสงบ มีร้านอาหารริมน้ำและจุดชมพระอาทิตย์ตกที่สวยงาม',
+        image_url: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 7,
+        name: 'ทุ่งทานตะวันเขาจีนแล & วัดเวฬุวัน',
+        zone: 'ในเมือง',
+        category: 'ธรรมชาติ',
+        district: 'อ.เมืองลพบุรี (ต.นิคมสร้างตนเอง)',
+        hours: '06:30 – 17:30 น. (ช่วงฤดูดอกไม้บาน พ.ย.–ม.ค.)',
+        description: 'ทุ่งทานตะวันที่ใหญ่และโด่งดังที่สุดแห่งหนึ่งของลพบุรี มีฉากหลังเป็นเทือกเขาจีนแลรูปร่างแปลกตา พร้อมแวะกราบไหว้สิ่งศักดิ์สิทธิ์และชมฝูงนกยูงที่วัดเวฬุวัน',
+        image_url: 'https://images.unsplash.com/photo-1470509037663-253afd7f0f51?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 8,
+        name: 'สวนสัตว์ลพบุรี (สวนสัตว์สระแก้ว)',
+        zone: 'ในเมือง',
+        category: 'ธรรมชาติ',
+        district: 'อ.เมืองลพบุรี (ใกล้สระแก้ว)',
+        hours: '08:00 – 17:00 น. (เปิดทุกวัน)',
+        description: 'แหล่งเรียนรู้ธรรมชาติและสัตว์ป่านานาชนิดใจกลางเมือง เหมาะสำหรับครอบครัวและเด็กๆ ภายใต้บรรยากาศร่มรื่นของต้นไม้ใหญ่',
+        image_url: 'https://images.unsplash.com/photo-1534567153574-2b12153a87f0?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 9,
+        name: 'ย่านคาเฟ่ & ชุมชนเมืองเก่าท่าหิน',
+        zone: 'ในเมือง',
+        category: 'คาเฟ่ & วัฒนธรรม',
+        district: 'อ.เมืองลพบุรี (ริมแม่น้ำลพบุรี)',
+        hours: '08:30 – 18:00 น. (ขึ้นอยู่กับแต่ละร้าน)',
+        description: 'เดินชมตึกแถวไม้และสถาปัตยกรรมเก่าแก่ริมแม่น้ำลพบุรี แวะจิบกาแฟในคาเฟ่สไตล์วินเทจ และชิมขนมไทยต้นตำรับอย่างดินสอพองและกระท้อนลอยแก้ว',
         image_url: 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80'
+      },
+
+      // ==================== โซนนอกเมือง (อำเภอต่างๆ ทั่วจังหวัด) ====================
+      {
+        id: 10,
+        name: 'เขื่อนป่าสักชลสิทธิ์ & รถไฟลอยน้ำ',
+        zone: 'นอกเมือง',
+        category: 'ธรรมชาติ',
+        district: 'อ.พัฒนานิคม',
+        hours: '06:00 – 18:00 น. (เปิดทุกวัน)',
+        description: 'เขื่อนดินกักเก็บน้ำที่ยาวที่สุดในประเทศไทย ตามแนวพระราชดำริ ร.9 ชมวิวผืนน้ำกว้างใหญ่ นั่งรถรางชมสันเขื่อน และไฮไลต์ขบวนรถไฟลอยน้ำกลางเขื่อนช่วงปลายปี',
+        image_url: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 11,
+        name: 'วัดเขาวงพระจันทร์ (บันได 3,790 ขั้น)',
+        zone: 'นอกเมือง',
+        category: 'วัด & ศาสนสถาน',
+        district: 'อ.โคกสำโรง',
+        hours: '06:00 – 17:00 น. (ช่วงเทศกาลเปิด 24 ชม.)',
+        description: 'ยอดเขาที่สูงที่สุดในจังหวัดลพบุรี พิชิตบันได 3,790 ขั้น เพื่อขึ้นไปสักการะรอยพระพุทธบาทแท้และชมวิวทิวทัศน์มุมสูงของเมืองลพบุรีแบบ 360 องศา',
+        image_url: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 12,
+        name: 'วัดถ้ำตะโก & น้ำตกวังก้านเหลือง',
+        zone: 'นอกเมือง',
+        category: 'ธรรมชาติ',
+        district: 'อ.ชัยบาดาล',
+        hours: '08:00 – 17:00 น. (เปิดทุกวัน)',
+        description: 'น้ำตกธรรมชาติที่เกิดจากตาน้ำใต้ดินผุดขึ้นมาตลอดทั้งปี น้ำใสสีฟ้าอมเขียวไหลลดหลั่นเป็นชั้นๆ ร่มรื่นด้วยต้นไม้ใหญ่ เล่นน้ำได้ตลอดปีในโซนชัยบาดาล',
+        image_url: 'https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 13,
+        name: 'วัดถ้ำเขาปรางค์ (พระพุทธรูปองค์ใหญ่)',
+        zone: 'นอกเมือง',
+        category: 'วัด & ศาสนสถาน',
+        district: 'อ.ชัยบาดาล (ต.นิคมลำนารายณ์)',
+        hours: '07:00 – 17:30 น. (เปิดทุกวัน)',
+        description: 'แลนด์มาร์กสำคัญของอำเภอชัยบาดาล โดดเด่นด้วยพระพุทธรูปปางปฐมเทศนาองค์ใหญ่สีทองอร่ามประดิษฐานบนเนินเขา พร้อมเจดีย์ทรงระฆังคว่ำสีขาวสง่างาม',
+        image_url: 'https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 14,
+        name: 'จุดชมวิวเขาพระยาเดินธง',
+        zone: 'นอกเมือง',
+        category: 'ธรรมชาติ',
+        district: 'อ.พัฒนานิคม',
+        hours: '05:30 – 18:00 น. (เปิดทุกวัน)',
+        description: 'จุดชมวิวทะเลหมอกและพระอาทิตย์ขึ้นที่สวยที่สุดแห่งหนึ่งของภาคกลาง มองเห็นโค้งน้ำเขื่อนป่าสักชลสิทธิ์และผืนป่าเขียวขจีเบื้องล่างได้อย่างชัดเจน',
+        image_url: 'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 15,
+        name: 'วัดป่าภัทรปิยาราม & วัดถ้ำเขาวง',
+        zone: 'นอกเมือง',
+        category: 'วัด & ศาสนสถาน',
+        district: 'อ.ชัยบาดาล',
+        hours: '07:30 – 17:00 น. (เปิดทุกวัน)',
+        description: 'สถานที่ปฏิบัติธรรมท่ามกลางหุบเขาหินปูนอันเงียบสงบในเขตชัยบาดาล อากาศบริสุทธิ์ เหมาะแก่การพักผ่อนจิตใจและชมความงามของธรรมชาติ',
+        image_url: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 16,
+        name: 'หมู่บ้านทอผ้ามัดหมี่บ้านหมี่',
+        zone: 'นอกเมือง',
+        category: 'คาเฟ่ & วัฒนธรรม',
+        district: 'อ.บ้านหมี่',
+        hours: '08:30 – 16:30 น. (เปิดทุกวัน)',
+        description: 'สัมผัสวิถีชีวิตชาวไทยพวนและชมการทอผ้ามัดหมี่ลวดลายเอกลักษณ์ระดับประเทศ เลือกซื้อผ้าทอมือคุณภาพเยี่ยมและชิมอาหารพื้นถิ่นรสเด็ด',
+        image_url: 'https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 17,
+        name: 'บ้านสวนขวัญ & คาเฟ่กลางทุ่งพัฒนานิคม',
+        zone: 'นอกเมือง',
+        category: 'คาเฟ่ & วัฒนธรรม',
+        district: 'อ.พัฒนานิคม',
+        hours: '09:00 – 18:00 น. (หยุดวันพุธ)',
+        description: 'คาเฟ่บรรยากาศอบอุ่นท่ามกลางสวนเกษตรและวิวภูเขาใกล้เขื่อนป่าสักฯ เสิร์ฟเครื่องดื่มสดชื่นและเบเกอรี่โฮมเมดพร้อมมุมถ่ายรูปสไตล์ฟาร์มสเตย์',
+        image_url: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 18,
+        name: 'เมืองโบราณซับจำปา & ป่าจำปีสิรินธร',
+        zone: 'นอกเมือง',
+        category: 'ประวัติศาสตร์',
+        district: 'อ.ท่าหลวง',
+        hours: '08:00 – 16:30 น. (เปิดทุกวัน)',
+        description: 'แหล่งอารยธรรมสมัยทวารวดีที่มีคูน้ำคันดินล้อมรอบ ใกล้กันมีป่าพรุน้ำจืดที่มีต้นจำปีสิรินธร พรรณไม้หายากของโลกเติบโตอยู่ตามธรรมชาติ',
+        image_url: 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=800&q=80'
       }
     ];
 
-    const CATEGORIES = ['ทั้งหมด', 'ประวัติศาสตร์', 'ธรรมชาติ', 'คาเฟ่ & อาหาร'];
+    const ZONES = ['ทุกโซน', 'ในเมือง', 'นอกเมือง'];
+    const CATEGORIES = ['ทั้งหมด', 'ประวัติศาสตร์', 'ธรรมชาติ', 'วัด & ศาสนสถาน', 'คาเฟ่ & วัฒนธรรม'];
+
+    let currentZone = 'ทุกโซน';
     let currentCategory = 'ทั้งหมด';
     let searchQuery = '';
     let likedIds = [];
 
-    // 1. สร้างปุ่มหมวดหมู่
+    // 1. สร้างปุ่มกรองโซน (ในเมือง / นอกเมือง)
+    function renderZones() {
+      const container = document.getElementById('zoneContainer');
+      container.innerHTML = ZONES.map(zone => {
+        const isActive = currentZone === zone;
+        return `
+          <button
+            onclick="selectZone('${zone}')"
+            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all cursor-pointer flex items-center gap-1.5 ${
+              isActive
+                ? 'bg-[#C99E54] text-[#11241E] shadow-md'
+                : 'bg-[#11241E]/5 text-[#11241E] hover:bg-[#11241E]/10'
+            }"
+          >
+            <span>${zone === 'ทุกโซน' ? '📍 ทุกโซนทั่วจังหวัด' : zone === 'ในเมือง' ? '🏛️ โซนในเมือง (อ.เมือง)' : '⛰️ โซนนอกเมือง (ต่างอำเภอ)'}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // 2. สร้างปุ่มหมวดหมู่
     function renderCategories() {
       const container = document.getElementById('categoryContainer');
       container.innerHTML = CATEGORIES.map(cat => {
@@ -380,19 +522,24 @@
       }).join('');
     }
 
-    // 2. แสดงการ์ดสถานที่ท่องเที่ยว
+    // 3. แสดงการ์ดสถานที่ท่องเที่ยว
     function renderPlaces() {
       const grid = document.getElementById('placesGrid');
       const emptyState = document.getElementById('emptyState');
 
       const filtered = PLACES.filter(place => {
+        const q = searchQuery.toLowerCase();
         const matchSearch =
-          place.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          place.district.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          place.category.toLowerCase().includes(searchQuery.toLowerCase());
+          place.name.toLowerCase().includes(q) ||
+          place.district.toLowerCase().includes(q) ||
+          place.category.toLowerCase().includes(q) ||
+          place.zone.toLowerCase().includes(q);
+        const matchZone = currentZone === 'ทุกโซน' || place.zone === currentZone;
         const matchCat = currentCategory === 'ทั้งหมด' || place.category === currentCategory;
-        return matchSearch && matchCat;
+        return matchSearch && matchZone && matchCat;
       });
+
+      document.getElementById('resultCount').innerText = filtered.length;
 
       if (filtered.length === 0) {
         grid.innerHTML = '';
@@ -412,12 +559,23 @@
                   alt="${place.name}"
                   class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
                 />
-                <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/10 opacity-60 group-hover:opacity-80 transition-opacity"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/10 opacity-70 group-hover:opacity-85 transition-opacity"></div>
 
-                <span class="absolute top-4 left-4 px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/90 backdrop-blur-md text-[#11241E] shadow-sm">
-                  ${place.category}
-                </span>
+                <!-- ป้ายโซน + หมวดหมู่ -->
+                <div class="absolute top-4 left-4 flex flex-wrap gap-1.5">
+                  <span class="px-3 py-1 rounded-full text-[11px] font-semibold ${
+                    place.zone === 'ในเมือง'
+                      ? 'bg-[#11241E]/90 text-[#DFB668]'
+                      : 'bg-[#C99E54] text-[#11241E]'
+                  } backdrop-blur-md shadow-sm">
+                    ${place.zone}
+                  </span>
+                  <span class="px-3 py-1 rounded-full text-[11px] font-medium bg-white/90 backdrop-blur-md text-[#11241E] shadow-sm">
+                    ${place.category}
+                  </span>
+                </div>
 
+                <!-- ปุ่มกดหัวใจ -->
                 <button
                   onclick="toggleLike(event, ${place.id})"
                   title="บันทึกสถานที่โปรด"
@@ -425,16 +583,22 @@
                 >
                   <i data-lucide="heart" class="w-4 h-4 ${isLiked ? 'fill-rose-500 text-rose-500' : 'text-stone-600'}"></i>
                 </button>
+
+                <!-- เวลาเปิด-ปิด บนรูปภาพด้านล่าง -->
+                <div class="absolute bottom-3 left-4 right-4 flex items-center gap-1.5 text-white/95 text-xs font-medium">
+                  <i data-lucide="clock" class="w-3.5 h-3.5 text-[#DFB668] shrink-0"></i>
+                  <span class="truncate">${place.hours}</span>
+                </div>
               </div>
 
-              <div class="p-7 flex-1 flex flex-col justify-between">
+              <div class="p-6 flex-1 flex flex-col justify-between">
                 <div>
                   <div class="flex items-center gap-1.5 text-xs font-medium text-[#9E7836] mb-2">
-                    <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                    <i data-lucide="map-pin" class="w-3.5 h-3.5 shrink-0"></i>
                     <span>${place.district}</span>
                   </div>
 
-                  <h3 class="text-xl font-semibold text-[#11241E] group-hover:text-[#9E7836] transition-colors mb-3">
+                  <h3 class="text-xl font-semibold text-[#11241E] group-hover:text-[#9E7836] transition-colors mb-2.5">
                     ${place.name}
                   </h3>
 
@@ -443,9 +607,9 @@
                   </p>
                 </div>
 
-                <div class="mt-6 pt-5 border-t border-stone-100 flex items-center justify-between">
+                <div class="mt-5 pt-4 border-t border-stone-100 flex items-center justify-between">
                   <span class="text-xs font-semibold text-[#11241E] group-hover:text-[#9E7836] transition-colors">
-                    คลิกดูรายละเอียดเพิ่มเติม
+                    ดูรายละเอียด & แผนที่
                   </span>
                   <span class="text-xs text-stone-400 group-hover:translate-x-1 transition-transform">→</span>
                 </div>
@@ -457,7 +621,7 @@
       lucide.createIcons();
     }
 
-    // 3. ฟังก์ชันค้นหาและตัวกรอง
+    // 4. ฟังก์ชันค้นหาและตัวกรอง
     function handleSearch(val) {
       searchQuery = val;
       renderPlaces();
@@ -465,7 +629,18 @@
 
     function quickSearch(tag) {
       searchQuery = tag;
+      currentZone = 'ทุกโซน';
+      currentCategory = 'ทั้งหมด';
       document.getElementById('searchInput').value = tag;
+      renderZones();
+      renderCategories();
+      renderPlaces();
+      document.getElementById('explore').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function selectZone(zone) {
+      currentZone = zone;
+      renderZones();
       renderPlaces();
       document.getElementById('explore').scrollIntoView({ behavior: 'smooth' });
     }
@@ -478,10 +653,70 @@
 
     function resetFilters() {
       searchQuery = '';
+      currentZone = 'ทุกโซน';
       currentCategory = 'ทั้งหมด';
       document.getElementById('searchInput').value = '';
+      renderZones();
       renderCategories();
       renderPlaces();
     }
 
-    // 4. กด
+    // 5. กดถูกใจ
+    function toggleLike(event, id) {
+      event.stopPropagation();
+      if (likedIds.includes(id)) {
+        likedIds = likedIds.filter(item => item !== id);
+      } else {
+        likedIds.push(id);
+      }
+      document.getElementById('likedCount').innerText = likedIds.length;
+      renderPlaces();
+    }
+
+    // 6. ควบคุมป็อปอัป
+    function openWelcomeModal() {
+      document.getElementById('welcomeModal').classList.remove('hidden');
+    }
+
+    function closeWelcomeModal() {
+      document.getElementById('welcomeModal').classList.add('hidden');
+    }
+
+    function openDetailModal(id) {
+      const place = PLACES.find(p => p.id === id);
+      if (!place) return;
+
+      document.getElementById('modalImage').src = place.image_url;
+      document.getElementById('modalZone').innerText = 'โซน' + place.zone;
+      document.getElementById('modalCategory').innerText = place.category;
+      document.getElementById('modalDistrict').innerText = place.district;
+      document.getElementById('modalHours').innerText = 'เวลาเปิด-ปิด: ' + place.hours;
+      document.getElementById('modalTitle').innerText = place.name;
+      document.getElementById('modalDescription').innerText = place.description;
+      document.getElementById('modalMapLink').href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place.name + ' ลพบุรี')}`;
+
+      document.getElementById('detailModal').classList.remove('hidden');
+    }
+
+    function closeDetailModal() {
+      document.getElementById('detailModal').classList.add('hidden');
+    }
+
+    // เริ่มต้นทำงาน
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('totalPlacesStat').innerText = PLACES.length;
+      renderZones();
+      renderCategories();
+      renderPlaces();
+      lucide.createIcons();
+
+      if (!sessionStorage.getItem('lopburi_welcome_seen')) {
+        setTimeout(() => {
+          openWelcomeModal();
+          sessionStorage.setItem('lopburi_welcome_seen', 'true');
+        }, 800);
+      }
+    });
+  </script>
+</body>
+</html>
