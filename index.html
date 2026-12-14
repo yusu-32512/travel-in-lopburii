@@ -62,11 +62,11 @@
     </div>
   </nav>
 
-  <!-- ส่วนแบนเนอร์หลัก -->
+  <!-- ส่วนแบนเนอร์หลัก (ใช้ภาพจริงของพระปรางค์สามยอด) -->
   <section class="relative min-h-[85vh] flex items-center bg-[#11241E] text-white overflow-hidden pt-16">
     <div
       class="absolute inset-0 bg-cover bg-center scale-105 opacity-35 transition-transform duration-1000"
-      style="background-image: url('https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=1920&q=80');"
+      style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Phra_Prang_Sam_Yot_Lopburi.jpg/1280px-Phra_Prang_Sam_Yot_Lopburi.jpg');"
     ></div>
     <div class="absolute inset-0 bg-gradient-to-r from-[#0C1915] via-[#11241E]/90 to-[#11241E]/50"></div>
     <div class="absolute inset-0 bg-gradient-to-t from-[#11241E] via-transparent to-black/30"></div>
@@ -76,7 +76,7 @@
         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-[#C99E54]/30 backdrop-blur-md mb-6">
           <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#C99E54]"></i>
           <span class="text-xs font-medium tracking-wider text-[#E2B86B]">
-            รวมจุดหมายทั่วทั้งจังหวัด ทั้งโซนในเมืองและนอกเมือง
+            ครบทุกพิกัดทั่วทั้งจังหวัด ทั้งโซนในเมืองและนอกเมือง
           </span>
         </div>
 
@@ -86,8 +86,8 @@
         </h1>
 
         <p class="text-base sm:text-lg text-stone-300/90 font-light leading-relaxed max-w-xl mb-10">
-          ครบทุกพิกัดตั้งแต่โบราณสถานใจกลางเมืองละโว้ ทุ่งทานตะวัน เขื่อนป่าสักชลสิทธิ์
-          ไปจนถึงธรรมชาติสุดอันซีนในชัยบาดาล ท่าหลวง และบ้านหมี่
+          รวบรวมสถานที่ในประวัติศาสตร์ วัดดัง ธรรมชาติ ร้านอาหารเจ้าเด็ด และคาเฟ่บรรยากาศดี
+          ครอบคลุมทั้งในตัวเมืองละโว้ ชัยบาดาล พัฒนานิคม โคกสำโรง บ้านหมี่ และท่าหลวง
         </p>
 
         <!-- ช่องค้นหา -->
@@ -98,7 +98,7 @@
               type="text"
               id="searchInput"
               oninput="handleSearch(this.value)"
-              placeholder="ค้นหาชื่อสถานที่ หรือ อำเภอ (เช่น ชัยบาดาล, พัฒนานิคม, วัด)..."
+              placeholder="ค้นหาชื่อสถานที่ อำเภอ หรือของกิน (เช่น ชัยบาดาล, ร้านอาหาร, วัด)..."
               class="w-full bg-transparent text-[#11241E] placeholder-stone-400 text-sm sm:text-base focus:outline-none"
             />
           </div>
@@ -118,22 +118,22 @@
           <button onclick="quickSearch('เขื่อนป่าสัก')" class="px-3 py-1 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 transition-colors cursor-pointer">เขื่อนป่าสักชลสิทธิ์</button>
           <button onclick="quickSearch('ชัยบาดาล')" class="px-3 py-1 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 transition-colors cursor-pointer">โซนชัยบาดาล</button>
           <button onclick="quickSearch('เขาวงพระจันทร์')" class="px-3 py-1 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 transition-colors cursor-pointer">เขาวงพระจันทร์</button>
-          <button onclick="quickSearch('ทุ่งทานตะวัน')" class="px-3 py-1 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 transition-colors cursor-pointer">ทุ่งทานตะวัน</button>
+          <button onclick="selectCategory('ร้านอาหาร & คาเฟ่')" class="px-3 py-1 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 transition-colors cursor-pointer">ร้านอาหาร & คาเฟ่</button>
         </div>
 
         <!-- สถิติ -->
         <div class="grid grid-cols-3 gap-8 max-w-md mt-14 pt-8 border-t border-white/10">
           <div>
-            <div id="totalPlacesStat" class="text-3xl font-semibold text-white">18</div>
-            <div class="text-xs text-stone-400 mt-1">สถานที่แนะนำ</div>
+            <div id="totalPlacesStat" class="text-3xl font-semibold text-white">30</div>
+            <div class="text-xs text-stone-400 mt-1">สถานที่จริงทั่วจังหวัด</div>
           </div>
           <div>
-            <div class="text-3xl font-semibold text-[#DFB668]">4</div>
+            <div class="text-3xl font-semibold text-[#DFB668]">5</div>
             <div class="text-xs text-stone-400 mt-1">หมวดหมู่ครบครัน</div>
           </div>
           <div>
             <div class="text-3xl font-semibold text-white">ในเมือง & นอกเมือง</div>
-            <div class="text-xs text-stone-400 mt-1">ครอบคลุมทุกโซน</div>
+            <div class="text-xs text-stone-400 mt-1">ครบทุกอำเภอเด่น</div>
           </div>
         </div>
       </div>
@@ -152,11 +152,11 @@
         </h2>
       </div>
       <p class="text-stone-500 text-sm max-w-sm leading-relaxed">
-        แสดง <span id="resultCount" class="font-semibold text-[#11241E]">18</span> สถานที่ — คลิกที่การ์ดเพื่อดูเวลาเปิด-ปิดและเปิดเส้นทางนำทาง
+        แสดง <span id="resultCount" class="font-semibold text-[#11241E]">30</span> สถานที่ — คลิกที่การ์ดเพื่อดูวันเวลาเปิด-ปิดและเปิดเส้นทางนำทาง
       </p>
     </div>
 
-    <!-- ตัวกรองโซน (ทั้งหมด / ในเมือง / นอกเมือง) + หมวดหมู่ -->
+    <!-- ตัวกรองโซน + หมวดหมู่ -->
     <div class="flex flex-col gap-3 mb-10">
       <div id="zoneContainer" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
       <div id="categoryContainer" class="flex items-center gap-2.5 overflow-x-auto pb-3"></div>
@@ -193,14 +193,15 @@
 
       <div class="relative h-52">
         <img
-          src="https://images.unsplash.com/photo-1470509037663-253afd7f0f51?auto=format&fit=crop&w=900&q=80"
-          alt="เทศกาลทุ่งทานตะวันลพบุรี"
+          src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Pasak_Jolasid_Dam_Lopburi.jpg/1024px-Pasak_Jolasid_Dam_Lopburi.jpg"
+          onerror="this.src='https://images.unsplash.com/photo-1470509037663-253afd7f0f51?auto=format&fit=crop&w=900&q=80'"
+          alt="เขื่อนป่าสักชลสิทธิ์และทุ่งทานตะวันลพบุรี"
           class="w-full h-full object-cover"
         />
         <div class="absolute inset-0 bg-gradient-to-t from-[#11241E] via-[#11241E]/40 to-transparent"></div>
         <div class="absolute bottom-4 left-6 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#C99E54] text-[#11241E] text-xs font-bold">
           <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
-          <span>ไฮไลต์แนะนำประจำฤดูกาล</span>
+          <span>ไฮไลต์ท่องเที่ยวลพบุรี 30 พิกัดจริง</span>
         </div>
       </div>
 
@@ -209,8 +210,8 @@
           ยินดีต้อนรับสู่ <span class="text-[#DFB668]">ลพบุรี</span>
         </h3>
         <p class="text-stone-300 text-sm leading-relaxed mb-6">
-          รวบรวม 18 จุดเช็กอินห้ามพลาดทั่วทั้งจังหวัดลพบุรี ทั้งโซนตัวเมืองละโว้
-          และโซนนอกเมืองอย่างเขื่อนป่าสักชลสิทธิ์ ทุ่งทานตะวัน และธรรมชาติชัยบาดาล พร้อมเวลาเปิด-ปิดครบถ้วน
+          รวบรวม 30 สถานที่จริงทั่วจังหวัดลพบุรี ทั้งโบราณสถานในประวัติศาสตร์ วัดดัง
+          ธรรมชาติโซนนอกเมือง (ชัยบาดาล พัฒนานิคม โคกสำโรง บ้านหมี่ ท่าหลวง) และร้านอาหารเจ้าเด็ด พร้อมวันเวลาเปิด-ปิดครบถ้วน
         </p>
 
         <div class="flex flex-col sm:flex-row gap-3">
@@ -241,7 +242,7 @@
         <i data-lucide="x" class="w-5 h-5"></i>
       </button>
 
-      <div class="h-64 sm:h-72 relative">
+      <div class="h-64 sm:h-72 relative bg-stone-200">
         <img id="modalImage" src="" alt="" class="w-full h-full object-cover" />
         <div class="absolute bottom-4 left-6 flex items-center gap-2">
           <span id="modalZone" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#C99E54] text-[#11241E]"></span>
@@ -286,203 +287,345 @@
     </div>
   </div>
 
-  <!-- JAVASCRIPT ข้อมูลครบทั้งจังหวัด + ระบบค้นหาและกรอง -->
+  <!-- JAVASCRIPT ข้อมูลจริง 30 แห่งทั่วลพบุรี -->
   <script>
+    const FALLBACK_IMAGES = {
+      'ประวัติศาสตร์': 'https://images.unsplash.com/photo-1598970434795-0c54fe7c0648?auto=format&fit=crop&w=800&q=80',
+      'วัด & ศาสนสถาน': 'https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=800&q=80',
+      'ธรรมชาติ': 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80',
+      'ร้านอาหาร & คาเฟ่': 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80',
+      'วัฒนธรรม & วิถีชุมชน': 'https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?auto=format&fit=crop&w=800&q=80'
+    };
+
     const PLACES = [
-      // ==================== โซนในเมือง (อำเภอเมืองลพบุรี) ====================
+      // ==================== 1. โซนในเมือง: สถานที่ในประวัติศาสตร์ ====================
       {
         id: 1,
         name: 'พระปรางค์สามยอด',
         zone: 'ในเมือง',
         category: 'ประวัติศาสตร์',
-        district: 'อ.เมืองลพบุรี (ใจกลางเมือง)',
-        hours: '08:30 – 18:00 น. (เปิดทุกวัน)',
-        description: 'โบราณสถานศิลปะขอมแบบบายนใจกลางเมืองลพบุรี สัญลักษณ์สำคัญของอาณาจักรละโว้ โดดเด่นด้วยปรางค์ศิลาแลง 3 องค์เชื่อมต่อกันด้วยมุขกระสัน',
-        image_url: 'https://images.unsplash.com/photo-1598970434795-0c54fe7c0648?auto=format&fit=crop&w=800&q=80'
+        district: 'อ.เมืองลพบุรี (ต.ท่าหิน)',
+        hours: 'เปิดทุกวัน 08:30 – 18:00 น.',
+        description: 'โบราณสถานศิลปะขอมแบบบายนสมัยพระเจ้าชัยวรมันที่ 7 ก่อด้วยศิลาแลงเรียงต่อกัน 3 องค์ ใจกลางเมืองละโว้ ถือเป็นสัญลักษณ์ทางประวัติศาสตร์คู่จังหวัดลพบุรี',
+        image_url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Phra_Prang_Sam_Yot_Lopburi.jpg/1024px-Phra_Prang_Sam_Yot_Lopburi.jpg'
       },
       {
         id: 2,
         name: 'พระนารายณ์ราชนิเวศน์',
         zone: 'ในเมือง',
         category: 'ประวัติศาสตร์',
-        district: 'อ.เมืองลพบุรี (ใจกลางเมือง)',
-        hours: '08:30 – 16:30 น. (ปิดวันจันทร์-อังคาร)',
-        description: 'พระราชวังโบราณที่สมเด็จพระนารายณ์มหาราชโปรดให้สร้างขึ้นเพื่อเป็นราชธานีแห่งที่สอง ผสมผสานสถาปัตยกรรมไทยและตะวันตกอย่างวิจิตรงดงาม ภายในเป็นที่ตั้งของพิพิธภัณฑสถานแห่งชาติ สมเด็จพระนารายณ์',
-        image_url: 'https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=800&q=80'
+        district: 'อ.เมืองลพบุรี (ต.ท่าหิน)',
+        hours: 'พุธ – อาทิตย์ 08:30 – 16:30 น. (ปิดวันจันทร์-อังคาร)',
+        description: 'พระราชวังโบราณที่สมเด็จพระนารายณ์มหาราชโปรดให้สร้างขึ้นเมื่อ พ.ศ. 2209 เพื่อเป็นราชธานีแห่งที่สอง ผสมผสานสถาปัตยกรรมไทยและยุโรป ภายในมีพระที่นั่งดุสิตสวรรค์ธัญญมหาปราสาทและพิพิธภัณฑสถานแห่งชาติ',
+        image_url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Phra_Narai_Ratchaniwet_01.jpg/1024px-Phra_Narai_Ratchaniwet_01.jpg'
       },
       {
         id: 3,
         name: 'บ้านหลวงรับราชทูต (บ้านวิชาเยนทร์)',
         zone: 'ในเมือง',
         category: 'ประวัติศาสตร์',
-        district: 'อ.เมืองลพบุรี (ใจกลางเมือง)',
-        hours: '08:30 – 16:30 น. (เปิดทุกวัน)',
-        description: 'โบราณสถานสถาปัตยกรรมเรอเนซองส์ผสมผสานแบบไทย ที่ประทับของคณะราชทูตจากฝรั่งเศสและที่พำนักของเจ้าพระยาวิชาเยนทร์ (คอนสแตนติน ฟอลคอน) ในสมัยกรุงศรีอยุธยา',
-        image_url: 'https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=800&q=80'
+        district: 'อ.เมืองลพบุรี (ต.ท่าหิน)',
+        hours: 'พุธ – อาทิตย์ 08:30 – 16:30 น. (ปิดวันจันทร์-อังคาร)',
+        description: 'โบราณสถานสมัยสมเด็จพระนารายณ์มหาราช ใช้เป็นที่ต้อนรับคณะราชทูตจากฝรั่งเศสชุดแรกและเป็นที่พำนักของเจ้าพระยาวิชาเยนทร์ (คอนสแตนติน ฟอลคอน) โดดเด่นด้วยสถาปัตยกรรมแบบเรอเนซองส์',
+        image_url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Ban_Wichayen_Lopburi_02.jpg/1024px-Ban_Wichayen_Lopburi_02.jpg'
       },
       {
         id: 4,
+        name: 'ปรางค์แขก (เทวสถานปรางค์แขก)',
+        zone: 'ในเมือง',
+        category: 'ประวัติศาสตร์',
+        district: 'อ.เมืองลพบุรี (ต.ท่าหิน)',
+        hours: 'เปิดทุกวัน 08:00 – 18:00 น.',
+        description: 'เทวสถานในศาสนาฮินดูก่อด้วยอิฐไม่สอปูน อายุเก่าแก่ที่สุดในจังหวัดลพบุรี สร้างขึ้นตั้งแต่พุทธศตวรรษที่ 15 ก่อนสมัยพระปรางค์สามยอด ตั้งอยู่กลางสี่แยกใจกลางเมืองเก่า',
+        image_url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Prang_Khaek_Lopburi_01.jpg/1024px-Prang_Khaek_Lopburi_01.jpg'
+      },
+      {
+        id: 5,
+        name: 'ตึกคชสาร & ตึกพระเจ้าเหา',
+        zone: 'ในเมือง',
+        category: 'ประวัติศาสตร์',
+        district: 'อ.เมืองลพบุรี (ต.ท่าหิน)',
+        hours: 'เปิดทุกวัน 08:00 – 17:00 น.',
+        description: 'โบราณสถานในเขตพระราชฐานชั้นนอกสมัยกรุงศรีอยุธยา ตึกพระเจ้าเหาเคยประดิษฐานพระพุทธรูปสำคัญและเป็นสถานที่ประชุมขุนนางสมัยพระเพทราชา',
+        image_url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Tuek_Phra_Chao_Hao_Lopburi.jpg/1024px-Tuek_Phra_Chao_Hao_Lopburi.jpg'
+      },
+
+      // ==================== 2. โซนในเมือง: วัด & ศาสนสถาน ====================
+      {
+        id: 6,
         name: 'วัดพระศรีรัตนมหาธาตุ ลพบุรี',
         zone: 'ในเมือง',
         category: 'วัด & ศาสนสถาน',
         district: 'อ.เมืองลพบุรี (ตรงข้ามสถานีรถไฟ)',
-        hours: '08:00 – 17:00 น. (เปิดทุกวัน)',
-        description: 'พระอารามหลวงเก่าแก่คู่เมืองละโว้ โดดเด่นด้วยพระปรางค์ประธานองค์ใหญ่ศิลปะขอมผสมอู่ทอง และลวดลายปูนปั้นอันประณีตงดงาม',
-        image_url: 'https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=800&q=80'
+        hours: 'เปิดทุกวัน 08:00 – 17:00 น.',
+        description: 'พระอารามหลวงเก่าแก่คู่เมืองละโว้ มีพระปรางค์ประธานองค์ใหญ่ศิลปะขอมผสมอู่ทองและลวดลายปูนปั้นประณีตงดงาม บริเวณเดียวกับวิหารหลวงและพระอุโบสถสมัยสมเด็จพระนารายณ์ฯ',
+        image_url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Wat_Phra_Si_Rattana_Mahathat_Lopburi_01.jpg/1024px-Wat_Phra_Si_Rattana_Mahathat_Lopburi_01.jpg'
       },
       {
-        id: 5,
+        id: 7,
         name: 'ศาลพระกาฬ',
         zone: 'ในเมือง',
         category: 'วัด & ศาสนสถาน',
         district: 'อ.เมืองลพบุรี (วงเวียนศาลพระกาฬ)',
-        hours: '06:00 – 18:00 น. (เปิดทุกวัน)',
-        description: 'ศาสนสถานศักดิ์สิทธิ์คู่บ้านคู่เมืองลพบุรี ประดิษฐานเจ้าพ่อพระกาฬ เทวรูปโบราณศิลาแลงที่ชาวลพบุรีและนักท่องเที่ยวนิยมมากราบไหว้ขอพรเพื่อความเป็นสิริมงคล',
-        image_url: 'https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=800&q=80'
+        hours: 'เปิดทุกวัน 06:00 – 18:00 น.',
+        description: 'ศาสนสถานศักดิ์สิทธิ์คู่บ้านคู่เมืองลพบุรี ประดิษฐานเจ้าพ่อพระกาฬ เทวรูปโบราณศิลาแลงศิลปะลพบุรี เป็นศูนย์รวมศรัทธาของชาวเมืองและนักท่องเที่ยว',
+        image_url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/San_Phra_Kan_Lopburi.jpg/1024px-San_Phra_Kan_Lopburi.jpg'
       },
       {
-        id: 6,
+        id: 8,
+        name: 'วัดเสาธงทอง',
+        zone: 'ในเมือง',
+        category: 'วัด & ศาสนสถาน',
+        district: 'อ.เมืองลพบุรี (ต.ท่าหิน)',
+        hours: 'เปิดทุกวัน 07:00 – 17:30 น.',
+        description: 'วัดเก่าแก่สมัยอยุธยาใกล้พระนารายณ์ราชนิเวศน์ โดดเด่นด้วยวิหารหลวงขนาดใหญ่ที่เดิมสร้างเป็นสุเหร่าหรือที่พำนักทูตเปอร์เซีย และเจดีย์ทรงลังกาเรียงรายรอบวิหาร',
+        image_url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Wat_Sao_Thong_Thong_Lopburi.jpg/1024px-Wat_Sao_Thong_Thong_Lopburi.jpg'
+      },
+      {
+        id: 9,
+        name: 'วัดกวิศรารามราชวรวิหาร',
+        zone: 'ในเมือง',
+        category: 'วัด & ศาสนสถาน',
+        district: 'อ.เมืองลพบุรี (ติดพระนารายณ์ราชนิเวศน์)',
+        hours: 'เปิดทุกวัน 07:00 – 17:30 น.',
+        description: 'พระอารามหลวงชั้นตรีที่มีพระอุโบสถมหาอุดสมัยสมเด็จพระนารายณ์มหาราช ภายในประดิษฐานพระพุทธรูปปางมารวิชัยศิลปะอู่ทองอันงดงาม',
+        image_url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Wat_Kawitsararam_Lopburi.jpg/1024px-Wat_Kawitsararam_Lopburi.jpg'
+      },
+      {
+        id: 10,
+        name: 'วัดเชิงท่า ลพบุรี',
+        zone: 'ในเมือง',
+        category: 'วัด & ศาสนสถาน',
+        district: 'อ.เมืองลพบุรี (ริมแม่น้ำลพบุรี)',
+        hours: 'เปิดทุกวัน 07:00 – 17:00 น.',
+        description: 'วัดโบราณริมแม่น้ำลพบุรี โดดเด่นด้วยพระปรางค์องค์ใหญ่ศิลปะอยุธยาตอนปลายและอาคารเรือนไม้เก่าริมน้ำที่ยังคงความสงบงดงาม',
+        image_url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Wat_Choeng_Tha_Lopburi.jpg/1024px-Wat_Choeng_Tha_Lopburi.jpg'
+      },
+
+      // ==================== 3. โซนในเมือง: ธรรมชาติ & ร้านอาหาร ====================
+      {
+        id: 11,
         name: 'อ่างเก็บน้ำซับเหล็ก',
         zone: 'ในเมือง',
         category: 'ธรรมชาติ',
         district: 'อ.เมืองลพบุรี (ต.นิคมสร้างตนเอง)',
-        hours: '06:00 – 19:00 น. (เปิดทุกวัน)',
-        description: 'อ่างเก็บน้ำธรรมชาติที่มีประวัติศาสตร์ยาวนานตั้งแต่สมัยสมเด็จพระนารายณ์ฯ รายล้อมด้วยภูเขาหินปูน บรรยากาศเงียบสงบ มีร้านอาหารริมน้ำและจุดชมพระอาทิตย์ตกที่สวยงาม',
-        image_url: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=800&q=80'
+        hours: 'เปิดทุกวัน 06:00 – 19:00 น.',
+        description: 'อ่างเก็บน้ำโบราณที่สมเด็จพระนารายณ์ฯ โปรดให้วางท่อดินเผาส่งน้ำเข้าสู่พระราชวัง รายล้อมด้วยภูเขาหินปูน บรรยากาศดีเยี่ยมยามพระอาทิตย์ตก',
+        image_url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Sub_Lek_Reservoir_Lopburi.jpg/1024px-Sub_Lek_Reservoir_Lopburi.jpg'
       },
       {
-        id: 7,
+        id: 12,
         name: 'ทุ่งทานตะวันเขาจีนแล & วัดเวฬุวัน',
         zone: 'ในเมือง',
         category: 'ธรรมชาติ',
         district: 'อ.เมืองลพบุรี (ต.นิคมสร้างตนเอง)',
-        hours: '06:30 – 17:30 น. (ช่วงฤดูดอกไม้บาน พ.ย.–ม.ค.)',
-        description: 'ทุ่งทานตะวันที่ใหญ่และโด่งดังที่สุดแห่งหนึ่งของลพบุรี มีฉากหลังเป็นเทือกเขาจีนแลรูปร่างแปลกตา พร้อมแวะกราบไหว้สิ่งศักดิ์สิทธิ์และชมฝูงนกยูงที่วัดเวฬุวัน',
-        image_url: 'https://images.unsplash.com/photo-1470509037663-253afd7f0f51?auto=format&fit=crop&w=800&q=80'
-      },
-      {
-        id: 8,
-        name: 'สวนสัตว์ลพบุรี (สวนสัตว์สระแก้ว)',
-        zone: 'ในเมือง',
-        category: 'ธรรมชาติ',
-        district: 'อ.เมืองลพบุรี (ใกล้สระแก้ว)',
-        hours: '08:00 – 17:00 น. (เปิดทุกวัน)',
-        description: 'แหล่งเรียนรู้ธรรมชาติและสัตว์ป่านานาชนิดใจกลางเมือง เหมาะสำหรับครอบครัวและเด็กๆ ภายใต้บรรยากาศร่มรื่นของต้นไม้ใหญ่',
-        image_url: 'https://images.unsplash.com/photo-1534567153574-2b12153a87f0?auto=format&fit=crop&w=800&q=80'
-      },
-      {
-        id: 9,
-        name: 'ย่านคาเฟ่ & ชุมชนเมืองเก่าท่าหิน',
-        zone: 'ในเมือง',
-        category: 'คาเฟ่ & วัฒนธรรม',
-        district: 'อ.เมืองลพบุรี (ริมแม่น้ำลพบุรี)',
-        hours: '08:30 – 18:00 น. (ขึ้นอยู่กับแต่ละร้าน)',
-        description: 'เดินชมตึกแถวไม้และสถาปัตยกรรมเก่าแก่ริมแม่น้ำลพบุรี แวะจิบกาแฟในคาเฟ่สไตล์วินเทจ และชิมขนมไทยต้นตำรับอย่างดินสอพองและกระท้อนลอยแก้ว',
-        image_url: 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80'
-      },
-
-      // ==================== โซนนอกเมือง (อำเภอต่างๆ ทั่วจังหวัด) ====================
-      {
-        id: 10,
-        name: 'เขื่อนป่าสักชลสิทธิ์ & รถไฟลอยน้ำ',
-        zone: 'นอกเมือง',
-        category: 'ธรรมชาติ',
-        district: 'อ.พัฒนานิคม',
-        hours: '06:00 – 18:00 น. (เปิดทุกวัน)',
-        description: 'เขื่อนดินกักเก็บน้ำที่ยาวที่สุดในประเทศไทย ตามแนวพระราชดำริ ร.9 ชมวิวผืนน้ำกว้างใหญ่ นั่งรถรางชมสันเขื่อน และไฮไลต์ขบวนรถไฟลอยน้ำกลางเขื่อนช่วงปลายปี',
-        image_url: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80'
-      },
-      {
-        id: 11,
-        name: 'วัดเขาวงพระจันทร์ (บันได 3,790 ขั้น)',
-        zone: 'นอกเมือง',
-        category: 'วัด & ศาสนสถาน',
-        district: 'อ.โคกสำโรง',
-        hours: '06:00 – 17:00 น. (ช่วงเทศกาลเปิด 24 ชม.)',
-        description: 'ยอดเขาที่สูงที่สุดในจังหวัดลพบุรี พิชิตบันได 3,790 ขั้น เพื่อขึ้นไปสักการะรอยพระพุทธบาทแท้และชมวิวทิวทัศน์มุมสูงของเมืองลพบุรีแบบ 360 องศา',
-        image_url: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80'
-      },
-      {
-        id: 12,
-        name: 'วัดถ้ำตะโก & น้ำตกวังก้านเหลือง',
-        zone: 'นอกเมือง',
-        category: 'ธรรมชาติ',
-        district: 'อ.ชัยบาดาล',
-        hours: '08:00 – 17:00 น. (เปิดทุกวัน)',
-        description: 'น้ำตกธรรมชาติที่เกิดจากตาน้ำใต้ดินผุดขึ้นมาตลอดทั้งปี น้ำใสสีฟ้าอมเขียวไหลลดหลั่นเป็นชั้นๆ ร่มรื่นด้วยต้นไม้ใหญ่ เล่นน้ำได้ตลอดปีในโซนชัยบาดาล',
-        image_url: 'https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=800&q=80'
+        hours: 'เปิดทุกวัน 06:30 – 17:30 น. (บานช่วง พ.ย.–ม.ค.)',
+        description: 'ทุ่งทานตะวันที่ใหญ่และสวยที่สุดแห่งหนึ่งของลพบุรี มีฉากหลังเป็นเทือกเขาจีนแล พร้อมแวะกราบหลวงพ่อใหญ่และชมฝูงนกยูงที่วัดเวฬุวัน',
+        image_url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Sunflower_field_Khao_Chin_Lae_Lopburi.jpg/1024px-Sunflower_field_Khao_Chin_Lae_Lopburi.jpg'
       },
       {
         id: 13,
-        name: 'วัดถ้ำเขาปรางค์ (พระพุทธรูปองค์ใหญ่)',
-        zone: 'นอกเมือง',
-        category: 'วัด & ศาสนสถาน',
-        district: 'อ.ชัยบาดาล (ต.นิคมลำนารายณ์)',
-        hours: '07:00 – 17:30 น. (เปิดทุกวัน)',
-        description: 'แลนด์มาร์กสำคัญของอำเภอชัยบาดาล โดดเด่นด้วยพระพุทธรูปปางปฐมเทศนาองค์ใหญ่สีทองอร่ามประดิษฐานบนเนินเขา พร้อมเจดีย์ทรงระฆังคว่ำสีขาวสง่างาม',
-        image_url: 'https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=800&q=80'
+        name: 'ร้านอาหารมัดหมี่ & ครัวริมน้ำซับเหล็ก',
+        zone: 'ในเมือง',
+        category: 'ร้านอาหาร & คาเฟ่',
+        district: 'อ.เมืองลพบุรี (โซนซับเหล็ก / ท่าหิน)',
+        hours: 'เปิดทุกวัน 10:00 – 21:00 น.',
+        description: 'ลิ้มรสอาหารไทยพื้นบ้านและเมนูปลาแม่น้ำสดๆ เช่น ต้มยำปลาคัง ทอดมันปลากราย และผัดไทยลพบุรี ท่ามกลางวิวภูเขาและผืนน้ำสุดชิล',
+        image_url: 'https://images.unsplash.com/photo-1559314809-0d155014e29e?auto=format&fit=crop&w=800&q=80'
       },
       {
         id: 14,
+        name: 'กระเพรา & คอฟฟี่ (Kraprao & Coffee)',
+        zone: 'ในเมือง',
+        category: 'ร้านอาหาร & คาเฟ่',
+        district: 'อ.เมืองลพบุรี (ต.นิคมสร้างตนเอง ใกล้เขาจีนแล)',
+        hours: 'เปิดทุกวัน 08:00 – 17:30 น.',
+        description: 'คาเฟ่และร้านอาหารชื่อดังกลางทุ่งดอกไม้และวิวภูเขา เสิร์ฟเมนูกะเพรารสจัดจ้าน กาแฟสด และเครื่องดื่มเย็นชื่นใจ พร้อมสะพานไม้ถ่ายรูปกลางสวน',
+        image_url: 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 15,
+        name: 'ร้านบัวหลวง & ขนมไทยเมืองละโว้',
+        zone: 'ในเมือง',
+        category: 'ร้านอาหาร & คาเฟ่',
+        district: 'อ.เมืองลพบุรี (ตัวเมืองลพบุรี)',
+        hours: 'เปิดทุกวัน 09:00 – 20:00 น.',
+        description: 'ร้านอาหารเก่าแก่ประจำเมืองลพบุรี ขึ้นชื่อเรื่องอาหารไทยสูตรดั้งเดิม แกงคั่วกระท้อน ยำใหญ่ และของฝากขึ้นชื่ออย่างดินสอพองและกระท้อนลอยแก้ว',
+        image_url: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80'
+      },
+
+      // ==================== 4. โซนนอกเมือง: ธรรมชาติ & ประวัติศาสตร์ ====================
+      {
+        id: 16,
+        name: 'เขื่อนป่าสักชลสิทธิ์ & รถไฟลอยน้ำ',
+        zone: 'นอกเมือง',
+        category: 'ธรรมชาติ',
+        district: 'อ.พัฒนานิคม (ต.หนองบัว)',
+        hours: 'เปิดทุกวัน 06:00 – 18:00 น.',
+        description: 'เขื่อนดินกักเก็บน้ำที่ยาวที่สุดในประเทศไทย ตามแนวพระราชดำริ ร.9 มีรถรางชมสันเขื่อน พิพิธภัณฑ์ลุ่มน้ำป่าสัก และจุดชมขบวนรถไฟลอยน้ำกลางเขื่อน',
+        image_url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Pasak_Jolasid_Dam_Lopburi.jpg/1024px-Pasak_Jolasid_Dam_Lopburi.jpg'
+      },
+      {
+        id: 17,
         name: 'จุดชมวิวเขาพระยาเดินธง',
         zone: 'นอกเมือง',
         category: 'ธรรมชาติ',
         district: 'อ.พัฒนานิคม',
-        hours: '05:30 – 18:00 น. (เปิดทุกวัน)',
-        description: 'จุดชมวิวทะเลหมอกและพระอาทิตย์ขึ้นที่สวยที่สุดแห่งหนึ่งของภาคกลาง มองเห็นโค้งน้ำเขื่อนป่าสักชลสิทธิ์และผืนป่าเขียวขจีเบื้องล่างได้อย่างชัดเจน',
+        hours: 'เปิดทุกวัน 05:30 – 18:00 น.',
+        description: 'จุดชมวิวทะเลหมอกและพระอาทิตย์ขึ้นยอดฮิตของลพบุรี มองเห็นวิวโค้งน้ำเขื่อนป่าสักชลสิทธิ์และผืนป่าเขียวขจีแบบพาโนรามา',
         image_url: 'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=800&q=80'
       },
       {
-        id: 15,
-        name: 'วัดป่าภัทรปิยาราม & วัดถ้ำเขาวง',
-        zone: 'นอกเมือง',
-        category: 'วัด & ศาสนสถาน',
-        district: 'อ.ชัยบาดาล',
-        hours: '07:30 – 17:00 น. (เปิดทุกวัน)',
-        description: 'สถานที่ปฏิบัติธรรมท่ามกลางหุบเขาหินปูนอันเงียบสงบในเขตชัยบาดาล อากาศบริสุทธิ์ เหมาะแก่การพักผ่อนจิตใจและชมความงามของธรรมชาติ',
-        image_url: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80'
-      },
-      {
-        id: 16,
-        name: 'หมู่บ้านทอผ้ามัดหมี่บ้านหมี่',
-        zone: 'นอกเมือง',
-        category: 'คาเฟ่ & วัฒนธรรม',
-        district: 'อ.บ้านหมี่',
-        hours: '08:30 – 16:30 น. (เปิดทุกวัน)',
-        description: 'สัมผัสวิถีชีวิตชาวไทยพวนและชมการทอผ้ามัดหมี่ลวดลายเอกลักษณ์ระดับประเทศ เลือกซื้อผ้าทอมือคุณภาพเยี่ยมและชิมอาหารพื้นถิ่นรสเด็ด',
-        image_url: 'https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?auto=format&fit=crop&w=800&q=80'
-      },
-      {
-        id: 17,
-        name: 'บ้านสวนขวัญ & คาเฟ่กลางทุ่งพัฒนานิคม',
-        zone: 'นอกเมือง',
-        category: 'คาเฟ่ & วัฒนธรรม',
-        district: 'อ.พัฒนานิคม',
-        hours: '09:00 – 18:00 น. (หยุดวันพุธ)',
-        description: 'คาเฟ่บรรยากาศอบอุ่นท่ามกลางสวนเกษตรและวิวภูเขาใกล้เขื่อนป่าสักฯ เสิร์ฟเครื่องดื่มสดชื่นและเบเกอรี่โฮมเมดพร้อมมุมถ่ายรูปสไตล์ฟาร์มสเตย์',
-        image_url: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80'
-      },
-      {
         id: 18,
+        name: 'น้ำตกวังก้านเหลือง',
+        zone: 'นอกเมือง',
+        category: 'ธรรมชาติ',
+        district: 'อ.ชัยบาดาล (ต.ท่าดินดำ)',
+        hours: 'เปิดทุกวัน 08:00 – 17:00 น.',
+        description: 'น้ำตกธรรมชาติชื่อดังของชัยบาดาล เกิดจากตาน้ำผุดใต้ดินทำให้น้ำใสสีฟ้าอมเขียวไหลตลอดทั้งปี มีชั้นน้ำตกเล็กๆ ลดหลั่นสวยงาม ร่มรื่นด้วยต้นไม้ใหญ่',
+        image_url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Wang_Kan_Lueang_Waterfall_Lopburi.jpg/1024px-Wang_Kan_Lueang_Waterfall_Lopburi.jpg'
+      },
+      {
+        id: 19,
         name: 'เมืองโบราณซับจำปา & ป่าจำปีสิรินธร',
         zone: 'นอกเมือง',
         category: 'ประวัติศาสตร์',
-        district: 'อ.ท่าหลวง',
-        hours: '08:00 – 16:30 น. (เปิดทุกวัน)',
-        description: 'แหล่งอารยธรรมสมัยทวารวดีที่มีคูน้ำคันดินล้อมรอบ ใกล้กันมีป่าพรุน้ำจืดที่มีต้นจำปีสิรินธร พรรณไม้หายากของโลกเติบโตอยู่ตามธรรมชาติ',
-        image_url: 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=800&q=80'
+        district: 'อ.ท่าหลวง (ต.ซับจำปา)',
+        hours: 'เปิดทุกวัน 08:00 – 16:30 น.',
+        description: 'เมืองโบราณสมัยทวารวดีที่มีคูน้ำคันดินล้อมรอบ อายุกว่า 1,000 ปี ใกล้กันมีป่าพรุน้ำจืดที่มีต้นจำปีสิรินธร พรรณไม้หายากหนึ่งเดียวในโลก',
+        image_url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Sap_Champa_Ancient_City_Lopburi.jpg/1024px-Sap_Champa_Ancient_City_Lopburi.jpg'
+      },
+      {
+        id: 20,
+        name: 'แหล่งโบราณคดีบ้านโป่งมะนาว',
+        zone: 'นอกเมือง',
+        category: 'ประวัติศาสตร์',
+        district: 'อ.พัฒนานิคม (ต.ห้วยขุนราม)',
+        hours: 'เปิดทุกวัน 08:30 – 16:30 น.',
+        description: 'พิพิธภัณฑ์เปิดแหล่งเรียนรู้ทางโบราณคดียุคก่อนประวัติศาสตร์ อายุกว่า 2,500–3,000 ปี จัดแสดงหลุมขุดค้นโครงกระดูกมนุษย์โบราณและภาชนะดินเผาในสภาพจริง',
+        image_url: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80'
+      },
+
+      // ==================== 5. โซนนอกเมือง: วัดดัง & ศาสนสถาน ====================
+      {
+        id: 21,
+        name: 'วัดเขาวงพระจันทร์ (บันได 3,790 ขั้น)',
+        zone: 'นอกเมือง',
+        category: 'วัด & ศาสนสถาน',
+        district: 'อ.โคกสำโรง (ต.ห้วยโป่ง)',
+        hours: 'เปิดทุกวัน 06:00 – 17:00 น. (เทศกาลขึ้นเขาเปิด 24 ชม.)',
+        description: 'ยอดเขาที่สูงที่สุดในจังหวัดลพบุรี พิชิตบันได 3,790 ขั้น ขึ้นไปกราบรอยพระพุทธบาทแท้และพระพุทธโชคองค์ใหญ่ พร้อมชมวิวเมืองลพบุรี 360 องศา',
+        image_url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Wat_Khao_Wong_Phra_Chan_Lopburi.jpg/1024px-Wat_Khao_Wong_Phra_Chan_Lopburi.jpg'
+      },
+      {
+        id: 22,
+        name: 'วัดถ้ำเขาปรางค์ (พระพุทธรูปองค์ใหญ่)',
+        zone: 'นอกเมือง',
+        category: 'วัด & ศาสนสถาน',
+        district: 'อ.ชัยบาดาล (ต.นิคมลำนารายณ์)',
+        hours: 'เปิดทุกวัน 07:00 – 17:30 น.',
+        description: 'แลนด์มาร์กสำคัญของอำเภอชัยบาดาล โดดเด่นด้วยพระพุทธรูปปางปฐมเทศนาองค์ใหญ่สีทองอร่ามบนเนินเขา และเจดีย์ทรงระฆังคว่ำสีขาว 9 ยอด',
+        image_url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Wat_Tham_Khao_Prang_Chai_Badan.jpg/1024px-Wat_Tham_Khao_Prang_Chai_Badan.jpg'
+      },
+      {
+        id: 23,
+        name: 'วัดธรรมิการาม (วัดค้างคาว)',
+        zone: 'นอกเมือง',
+        category: 'วัด & ศาสนสถาน',
+        district: 'อ.ท่าวุ้ง (ต.บางคู้)',
+        hours: 'เปิดทุกวัน 07:00 – 18:00 น.',
+        description: 'วัดเก่าแก่ริมแม่น้ำลพบุรีที่มีจิตรกรรมฝาผนังสมัยรัชกาลที่ 3 และเป็นจุดชมฝูงค้างคาวแม่ไก่นับหมื่นตัวบินออกหากินยามพลบค่ำ',
+        image_url: 'https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 24,
+        name: 'วัดไลย์ (พระศรีอริยเมตไตรย)',
+        zone: 'นอกเมือง',
+        category: 'วัด & ศาสนสถาน',
+        district: 'อ.ท่าวุ้ง (ต.เขาสมอคอน)',
+        hours: 'เปิดทุกวัน 07:00 – 17:00 น.',
+        description: 'วัดสำคัญตั้งแต่สมัยกรุงศรีอยุธยาตอนต้น โดดเด่นด้วยภาพปูนปั้นเรื่องทศชาติชาดกและพุทธประวัติบนผนังวิหารที่งดงามหาชมยาก',
+        image_url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Wat_Lai_Lopburi.jpg/1024px-Wat_Lai_Lopburi.jpg'
+      },
+      {
+        id: 25,
+        name: 'วัดถ้ำตะโกพุทธโสภา',
+        zone: 'นอกเมือง',
+        category: 'วัด & ศาสนสถาน',
+        district: 'อ.ท่าวุ้ง (เขาสมอคอน)',
+        hours: 'เปิดทุกวัน 07:30 – 17:00 น.',
+        description: 'วัดบนเทือกเขาสมอคอน มีพระเจดีย์ทรงเรือสำเภาบนยอดเขาและถ้ำวิปัสสนาที่มีประวัติยาวนานตั้งแต่สมัยพ่อขุนรามคำแหง',
+        image_url: 'https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=800&q=80'
+      },
+
+      // ==================== 6. โซนนอกเมือง: ร้านอาหาร คาเฟ่ & วัฒนธรรม ====================
+      {
+        id: 26,
+        name: 'หมู่บ้านทอผ้ามัดหมี่บ้านหมี่',
+        zone: 'นอกเมือง',
+        category: 'วัฒนธรรม & วิถีชุมชน',
+        district: 'อ.บ้านหมี่ (ต.หินปัก / ต.บ้านกล้วย)',
+        hours: 'เปิดทุกวัน 08:30 – 16:30 น.',
+        description: 'แหล่งทอผ้ามัดหมี่ตีนแดงเอกลักษณ์ของชาวไทยพวน ชมสาธิตการย้อมครามและทอผ้าด้วยกี่กระตุก เลือกซื้อผ้าทอมือคุณภาพระดับประเทศ',
+        image_url: 'https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 27,
+        name: 'ร้านอาหารครัวปลาเขื่อน & แพริมน้ำป่าสัก',
+        zone: 'นอกเมือง',
+        category: 'ร้านอาหาร & คาเฟ่',
+        district: 'อ.พัฒนานิคม (ใกล้เขื่อนป่าสักชลสิทธิ์)',
+        hours: 'เปิดทุกวัน 09:30 – 20:30 น.',
+        description: 'ร้านอาหารขึ้นชื่อโซนเขื่อนป่าสักฯ เสิร์ฟเมนูปลาสดจากเขื่อน ทั้งปลาแรดทอดกระเทียม ต้มยำปลาบึก ฉู่ฉี่ปลาเนื้ออ่อน พร้อมบรรยากาศรับลมริมน้ำ',
+        image_url: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 28,
+        name: 'ร้านอาหาร & คาเฟ่โซนลำนารายณ์ ชัยบาดาล',
+        zone: 'นอกเมือง',
+        category: 'ร้านอาหาร & คาเฟ่',
+        district: 'อ.ชัยบาดาล (ต.ลำนารายณ์)',
+        hours: 'เปิดทุกวัน 08:00 – 20:00 น.',
+        description: 'จุดแวะพักทานอาหารอร่อยและกาแฟสดใจกลางเมืองลำนารายณ์ อ.ชัยบาดาล มีทั้งก๋วยเตี๋ยวเรือรสเด็ด อาหารตามสั่งพื้นบ้าน และเบเกอรี่โฮมเมด',
+        image_url: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 29,
+        name: 'บ้านสวนขวัญ & คาเฟ่กลางทุ่งพัฒนานิคม',
+        zone: 'นอกเมือง',
+        category: 'ร้านอาหาร & คาเฟ่',
+        district: 'อ.พัฒนานิคม',
+        hours: 'พฤหัสบดี – อังคาร 09:00 – 18:00 น. (หยุดวันพุธ)',
+        description: 'คาเฟ่สไตล์ฟาร์มสเตย์ท่ามกลางสวนเกษตรและวิวภูเขา เสิร์ฟเครื่องดื่มผลไม้สดชื่น ขนมเค้กโฮมเมด และอาหารจานเดียวสูตรครอบครัว',
+        image_url: 'https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 30,
+        name: 'ตลาดน้ำบ้านหมี่ & ก๋วยเตี๋ยวโบราณ',
+        zone: 'นอกเมือง',
+        category: 'ร้านอาหาร & คาเฟ่',
+        district: 'อ.บ้านหมี่ (ริมคลองอนุศาสนนันท์)',
+        hours: 'เปิดทุกวัน 08:00 – 16:00 น.',
+        description: 'สัมผัสบรรยากาศตลาดเก่าแก่ของอำเภอบ้านหมี่ ชิมก๋วยเตี๋ยวโบราณ ขนมเบื้องญวน และขนมพื้นถิ่นของชาวไทยพวนในราคาเป็นกันเอง',
+        image_url: 'https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=800&q=80'
       }
     ];
 
     const ZONES = ['ทุกโซน', 'ในเมือง', 'นอกเมือง'];
-    const CATEGORIES = ['ทั้งหมด', 'ประวัติศาสตร์', 'ธรรมชาติ', 'วัด & ศาสนสถาน', 'คาเฟ่ & วัฒนธรรม'];
+    const CATEGORIES = [
+      'ทั้งหมด',
+      'ประวัติศาสตร์',
+      'วัด & ศาสนสถาน',
+      'ธรรมชาติ',
+      'ร้านอาหาร & คาเฟ่',
+      'วัฒนธรรม & วิถีชุมชน'
+    ];
 
     let currentZone = 'ทุกโซน';
     let currentCategory = 'ทั้งหมด';
     let searchQuery = '';
     let likedIds = [];
 
-    // 1. สร้างปุ่มกรองโซน (ในเมือง / นอกเมือง)
     function renderZones() {
       const container = document.getElementById('zoneContainer');
       container.innerHTML = ZONES.map(zone => {
@@ -502,7 +645,6 @@
       }).join('');
     }
 
-    // 2. สร้างปุ่มหมวดหมู่
     function renderCategories() {
       const container = document.getElementById('categoryContainer');
       container.innerHTML = CATEGORIES.map(cat => {
@@ -522,7 +664,6 @@
       }).join('');
     }
 
-    // 3. แสดงการ์ดสถานที่ท่องเที่ยว
     function renderPlaces() {
       const grid = document.getElementById('placesGrid');
       const emptyState = document.getElementById('emptyState');
@@ -533,7 +674,8 @@
           place.name.toLowerCase().includes(q) ||
           place.district.toLowerCase().includes(q) ||
           place.category.toLowerCase().includes(q) ||
-          place.zone.toLowerCase().includes(q);
+          place.zone.toLowerCase().includes(q) ||
+          place.description.toLowerCase().includes(q);
         const matchZone = currentZone === 'ทุกโซน' || place.zone === currentZone;
         const matchCat = currentCategory === 'ทั้งหมด' || place.category === currentCategory;
         return matchSearch && matchZone && matchCat;
@@ -548,6 +690,7 @@
         emptyState.classList.add('hidden');
         grid.innerHTML = filtered.map(place => {
           const isLiked = likedIds.includes(place.id);
+          const fallbackImg = FALLBACK_IMAGES[place.category] || FALLBACK_IMAGES['ประวัติศาสตร์'];
           return `
             <article
               onclick="openDetailModal(${place.id})"
@@ -556,12 +699,13 @@
               <div class="relative aspect-[4/3] overflow-hidden bg-stone-200">
                 <img
                   src="${place.image_url}"
+                  onerror="this.onerror=null; this.src='${fallbackImg}';"
                   alt="${place.name}"
+                  loading="lazy"
                   class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
                 />
-                <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/10 opacity-70 group-hover:opacity-85 transition-opacity"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/10 opacity-75 group-hover:opacity-90 transition-opacity"></div>
 
-                <!-- ป้ายโซน + หมวดหมู่ -->
                 <div class="absolute top-4 left-4 flex flex-wrap gap-1.5">
                   <span class="px-3 py-1 rounded-full text-[11px] font-semibold ${
                     place.zone === 'ในเมือง'
@@ -575,7 +719,6 @@
                   </span>
                 </div>
 
-                <!-- ปุ่มกดหัวใจ -->
                 <button
                   onclick="toggleLike(event, ${place.id})"
                   title="บันทึกสถานที่โปรด"
@@ -584,8 +727,7 @@
                   <i data-lucide="heart" class="w-4 h-4 ${isLiked ? 'fill-rose-500 text-rose-500' : 'text-stone-600'}"></i>
                 </button>
 
-                <!-- เวลาเปิด-ปิด บนรูปภาพด้านล่าง -->
-                <div class="absolute bottom-3 left-4 right-4 flex items-center gap-1.5 text-white/95 text-xs font-medium">
+                <div class="absolute bottom-3 left-4 right-4 flex items-center gap-1.5 text-white text-xs font-medium">
                   <i data-lucide="clock" class="w-3.5 h-3.5 text-[#DFB668] shrink-0"></i>
                   <span class="truncate">${place.hours}</span>
                 </div>
@@ -621,7 +763,6 @@
       lucide.createIcons();
     }
 
-    // 4. ฟังก์ชันค้นหาและตัวกรอง
     function handleSearch(val) {
       searchQuery = val;
       renderPlaces();
@@ -649,6 +790,7 @@
       currentCategory = cat;
       renderCategories();
       renderPlaces();
+      document.getElementById('explore').scrollIntoView({ behavior: 'smooth' });
     }
 
     function resetFilters() {
@@ -661,7 +803,6 @@
       renderPlaces();
     }
 
-    // 5. กดถูกใจ
     function toggleLike(event, id) {
       event.stopPropagation();
       if (likedIds.includes(id)) {
@@ -673,7 +814,6 @@
       renderPlaces();
     }
 
-    // 6. ควบคุมป็อปอัป
     function openWelcomeModal() {
       document.getElementById('welcomeModal').classList.remove('hidden');
     }
@@ -685,12 +825,16 @@
     function openDetailModal(id) {
       const place = PLACES.find(p => p.id === id);
       if (!place) return;
+      const fallbackImg = FALLBACK_IMAGES[place.category] || FALLBACK_IMAGES['ประวัติศาสตร์'];
 
-      document.getElementById('modalImage').src = place.image_url;
+      const modalImg = document.getElementById('modalImage');
+      modalImg.onerror = function () { this.onerror = null; this.src = fallbackImg; };
+      modalImg.src = place.image_url;
+
       document.getElementById('modalZone').innerText = 'โซน' + place.zone;
       document.getElementById('modalCategory').innerText = place.category;
       document.getElementById('modalDistrict').innerText = place.district;
-      document.getElementById('modalHours').innerText = 'เวลาเปิด-ปิด: ' + place.hours;
+      document.getElementById('modalHours').innerText = place.hours;
       document.getElementById('modalTitle').innerText = place.name;
       document.getElementById('modalDescription').innerText = place.description;
       document.getElementById('modalMapLink').href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place.name + ' ลพบุรี')}`;
@@ -702,7 +846,6 @@
       document.getElementById('detailModal').classList.add('hidden');
     }
 
-    // เริ่มต้นทำงาน
     window.addEventListener('DOMContentLoaded', () => {
       document.getElementById('totalPlacesStat').innerText = PLACES.length;
       renderZones();
