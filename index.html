@@ -1,489 +1,487 @@
-import React, { useState, useEffect } from 'react';
-import {
-  Search,
-  MapPin,
-  ArrowUpRight,
-  Compass,
-  Sparkles,
-  X,
-  Heart,
-  Clock,
-  Navigation,
-  Calendar,
-} from 'lucide-react';
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>เที่ยวลพบุรี | LOPBURI JOURNEY</title>
 
-// ข้อมูลตัวอย่างภาษาไทย (สามารถแทนที่ด้วยข้อมูลจาก Supabase ได้ทันที)
-const SAMPLE_PLACES = [
-  {
-    id: 1,
-    name: 'พระปรางค์สามยอด',
-    category: 'ประวัติศาสตร์',
-    district: 'อำเภอเมืองลพบุรี',
-    hours: '08:30 – 18:00 น.',
-    description:
-      'โบราณสถานศิลปะขอมแบบบายนใจกลางเมือง สัญลักษณ์แห่งความรุ่งเรืองในอดีตของอาณาจักรละโว้ โดดเด่นด้วยปรางค์ศิลาแลง 3 องค์เรียงต่อกัน',
-    image_url:
-      'https://images.unsplash.com/photo-1598970434795-0c54fe7c0648?auto=format&fit=crop&w=800&q=80',
-  },
-  {
-    id: 2,
-    name: 'เขื่อนป่าสักชลสิทธิ์',
-    category: 'ธรรมชาติ',
-    district: 'อำเภอพัฒนานิคม',
-    hours: '06:00 – 18:00 น.',
-    description:
-      'ชมวิวทิวทัศน์ผืนน้ำสุดลูกหูลูกตา สัมผัสลมเย็นยามเย็น และนั่งรถไฟลอยน้ำหนึ่งเดียวในเมืองไทยท่ามกลางบรรยากาศสุดโรแมนติก',
-    image_url:
-      'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80',
-  },
-  {
-    id: 3,
-    name: 'ทุ่งทานตะวันเขาจีนแล',
-    category: 'ธรรมชาติ & ถ่ายรูป',
-    district: 'อำเภอเมืองลพบุรี',
-    hours: '06:30 – 17:30 น.',
-    description:
-      'ทุ่งดอกทานตะวันสีเหลืองอร่ามบานสะพรั่งเต็มพื้นที่ ท่ามกลางฉากหลังของเทือกเขาจีนแลที่ตั้งตระหง่านสวยงามราวกับภาพวาด',
-    image_url:
-      'https://images.unsplash.com/photo-1470509037663-253afd7f0f51?auto=format&fit=crop&w=800&q=80',
-  },
-];
+  <!-- โหลดฟอนต์ภาษาไทยและอังกฤษสุดหรูจาก Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,400&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
-const QUICK_TAGS = ['พระปรางค์สามยอด', 'เขื่อนป่าสักชลสิทธิ์', 'ทุ่งทานตะวัน', 'คาเฟ่ลพบุรี'];
+  <!-- โหลด Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
 
-export default function LopburiShowcase({
-  places = SAMPLE_PLACES,
-  categories = ['ทั้งหมด', 'ประวัติศาสตร์', 'ธรรมชาติ', 'คาเฟ่ & อาหาร'],
-}) {
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState('ทั้งหมด');
-  const [likedIds, setLikedIds] = useState([]);
+  <!-- โหลดไอคอน Lucide -->
+  <script src="https://unpkg.com/lucide@latest"></script>
 
-  // State สำหรับลูกเล่นป็อปอัป (Modals)
-  const [showWelcomePopup, setShowWelcomePopup] = useState(false);
-  const [selectedPlace, setSelectedPlace] = useState(null);
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Prompt', 'sans-serif'],
+            serif: ['Cormorant Garamond', 'Prompt', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
 
-  // เปิดป็อปอัปต้อนรับอัตโนมัติหลังเข้าเว็บ 0.8 วินาที (แสดงครั้งเดียวต่อ Session)
-  useEffect(() => {
-    const hasSeenWelcome = sessionStorage.getItem('lopburi_welcome_seen');
-    if (!hasSeenWelcome) {
-      const timer = setTimeout(() => {
-        setShowWelcomePopup(true);
-        sessionStorage.setItem('lopburi_welcome_seen', 'true');
-      }, 800);
-      return () => clearTimeout(timer);
+  <style>
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
     }
-  }, []);
+    .animate-modal {
+      animation: fadeIn 0.3s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#F6F4EE] text-[#11241E] font-sans selection:bg-[#C99E54] selection:text-white">
 
-  // ฟังก์ชันกดถูกใจสถานที่
-  const toggleLike = (e, id) => {
-    e.stopPropagation();
-    setLikedIds((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
-    );
-  };
-
-  // กรองข้อมูลสถานที่
-  const filteredPlaces = places.filter((place) => {
-    const matchesSearch =
-      place.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      place.district.toLowerCase().includes(searchQuery.toLowerCase());
-    const matchesCategory =
-      selectedCategory === 'ทั้งหมด' || place.category.includes(selectedCategory);
-    return matchesSearch && matchesCategory;
-  });
-
-  return (
-    <div className="min-h-screen bg-[#F6F4EE] text-[#11241E] font-sans selection:bg-[#C99E54] selection:text-white">
-      {/* =========================================================
-          0. แถบเมนูด้านบน (GLASSMORPHISM NAVBAR)
-         ========================================================= */}
-      <nav className="fixed top-0 inset-x-0 z-40 bg-[#11241E]/80 backdrop-blur-md border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-6 sm:px-10 h-16 flex items-center justify-between text-white">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-full border border-[#C99E54] flex items-center justify-center text-[#DFB668] font-serif font-bold">
-              ล
-            </div>
-            <span className="font-semibold tracking-wider text-sm sm:text-base">
-              เที่ยวลพบุรี <span className="text-[#DFB668] font-light">| LOPBURI</span>
-            </span>
-          </div>
-
-          <div className="flex items-center gap-5 text-xs sm:text-sm text-stone-300">
-            <a href="#explore" className="hover:text-[#DFB668] transition-colors">
-              ค้นหาสถานที่
-            </a>
-            <button
-              onClick={() => setShowWelcomePopup(true)}
-              className="hover:text-[#DFB668] transition-colors cursor-pointer"
-            >
-              ไฮไลต์ประจำเดือน
-            </button>
-            <div className="px-3.5 py-1.5 rounded-full bg-white/10 text-[#DFB668] font-medium flex items-center gap-1.5">
-              <Heart className="w-3.5 h-3.5 fill-[#DFB668]" />
-              <span>ที่บันทึกไว้ ({likedIds.length})</span>
-            </div>
-          </div>
+  <!-- =========================================================
+       0. แถบเมนูด้านบน (GLASSMORPHISM NAVBAR)
+       ========================================================= -->
+  <nav class="fixed top-0 inset-x-0 z-40 bg-[#11241E]/85 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 h-16 flex items-center justify-between text-white">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-full border border-[#C99E54] flex items-center justify-center text-[#DFB668] font-serif font-bold text-lg">
+          ล
         </div>
-      </nav>
+        <span class="font-semibold tracking-wider text-sm sm:text-base">
+          เที่ยวลพบุรี <span class="text-[#DFB668] font-light">| LOPBURI</span>
+        </span>
+      </div>
 
-      {/* =========================================================
-          1. ส่วนแบนเนอร์หลัก (LUXURY HERO SECTION)
-         ========================================================= */}
-      <section className="relative min-h-[85vh] flex items-center bg-[#11241E] text-white overflow-hidden pt-16">
-        <div
-          className="absolute inset-0 bg-cover bg-center scale-105 opacity-35 transition-transform duration-1000"
-          style={{
-            backgroundImage: `url('https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=1920&q=80')`,
-          }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0C1915] via-[#11241E]/90 to-[#11241E]/50" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#11241E] via-transparent to-black/30" />
-
-        <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 py-20 w-full">
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-[#C99E54]/30 backdrop-blur-md mb-6">
-              <Sparkles className="w-3.5 h-3.5 text-[#C99E54]" />
-              <span className="text-xs font-medium tracking-wider text-[#E2B86B]">
-                การเดินทางผ่านประวัติศาสตร์และธรรมชาติ
-              </span>
-            </div>
-
-            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.15] text-white mb-6">
-              ค้นพบ<span className="text-[#DFB668]">เสน่ห์อันล้ำค่า</span> <br />
-              แห่งเมืองลพบุรี
-            </h1>
-
-            <p className="text-base sm:text-lg text-stone-300/90 font-light leading-relaxed max-w-xl mb-10">
-              ออกเดินทางสัมผัสเรื่องราวของเมืองละโว้โบราณ ดื่มด่ำธรรมชาติขุนเขาและผืนน้ำ
-              พร้อมจุดเช็กอินสุดประทับใจที่รอให้คุณมาเยือน
-            </p>
-
-            {/* ช่องค้นหา */}
-            <div className="bg-white p-2 rounded-2xl shadow-2xl shadow-black/40 max-w-2xl flex flex-col sm:flex-row gap-2 transition-all focus-within:ring-2 focus-within:ring-[#C99E54]">
-              <div className="flex items-center flex-1 px-4 py-2.5">
-                <Search className="w-5 h-5 text-stone-400 mr-3 shrink-0" />
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="ค้นหาสถานที่ เช่น พระปรางค์สามยอด, เขื่อนป่าสัก..."
-                  className="w-full bg-transparent text-[#11241E] placeholder-stone-400 text-sm sm:text-base focus:outline-none"
-                />
-              </div>
-              <a
-                href="#explore"
-                className="bg-[#C99E54] hover:bg-[#B88C42] active:scale-[0.98] text-[#11241E] font-semibold px-7 py-3.5 rounded-xl transition-all flex items-center justify-center gap-2 shadow-md"
-              >
-                <span>ค้นหาสถานที่</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </a>
-            </div>
-
-            {/* ปุ่มคำค้นหายอดนิยม */}
-            <div className="flex flex-wrap items-center gap-2 mt-5 text-xs text-stone-300">
-              <span className="text-stone-400 mr-1">ยอดนิยม:</span>
-              {QUICK_TAGS.map((tag) => (
-                <button
-                  key={tag}
-                  onClick={() => setSearchQuery(tag)}
-                  className="px-3 py-1 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 transition-colors cursor-pointer"
-                >
-                  {tag}
-                </button>
-              ))}
-            </div>
-
-            {/* สถิติ */}
-            {places.length > 0 && (
-              <div className="grid grid-cols-3 gap-8 max-w-md mt-14 pt-8 border-t border-white/10">
-                <div>
-                  <div className="text-3xl font-semibold text-white">{places.length}</div>
-                  <div className="text-xs text-stone-400 mt-1">สถานที่ท่องเที่ยว</div>
-                </div>
-                <div>
-                  <div className="text-3xl font-semibold text-[#DFB668]">
-                    {categories.length - 1}
-                  </div>
-                  <div className="text-xs text-stone-400 mt-1">หมวดหมู่แนะนำ</div>
-                </div>
-                <div>
-                  <div className="text-3xl font-semibold text-white">11</div>
-                  <div className="text-xs text-stone-400 mt-1">อำเภอน่าค้นหา</div>
-                </div>
-              </div>
-            )}
-          </div>
+      <div class="flex items-center gap-4 sm:gap-6 text-xs sm:text-sm text-stone-300">
+        <a href="#explore" class="hover:text-[#DFB668] transition-colors">ค้นหาสถานที่</a>
+        <button onclick="openWelcomeModal()" class="hover:text-[#DFB668] transition-colors cursor-pointer">
+          ไฮไลต์ประจำเดือน
+        </button>
+        <div class="px-3.5 py-1.5 rounded-full bg-white/10 text-[#DFB668] font-medium flex items-center gap-1.5">
+          <i data-lucide="heart" class="w-3.5 h-3.5 fill-[#DFB668]"></i>
+          <span>ที่บันทึกไว้ (<span id="likedCount">0</span>)</span>
         </div>
-      </section>
-
-      {/* =========================================================
-          2. ส่วนแสดงการ์ดสถานที่ท่องเที่ยว (PLACE CARDS)
-         ========================================================= */}
-      <section id="explore" className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 py-24">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-          <div>
-            <span className="text-xs font-bold tracking-widest text-[#9E7836] uppercase block mb-2">
-              สำรวจลพบุรี
-            </span>
-            <h2 className="text-3xl sm:text-5xl font-semibold text-[#11241E]">
-              เลือกจุดหมายปลายทางของคุณ
-            </h2>
-          </div>
-          <p className="text-stone-500 text-sm max-w-sm leading-relaxed">
-            คลิกที่การ์ดสถานที่เพื่อดูรายละเอียด เวลาเปิด-ปิด และเปิดเส้นทางบนแผนที่
-          </p>
-        </div>
-
-        {/* ปุ่มกรองหมวดหมู่ */}
-        <div className="flex items-center gap-2.5 overflow-x-auto pb-4 mb-10">
-          {categories.map((category) => {
-            const isActive = selectedCategory === category;
-            return (
-              <button
-                key={category}
-                onClick={() => setSelectedCategory(category)}
-                className={`px-5 py-2.5 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-300 cursor-pointer ${
-                  isActive
-                    ? 'bg-[#11241E] text-white shadow-lg shadow-[#11241E]/20'
-                    : 'bg-white text-stone-600 hover:bg-[#11241E]/5 hover:text-[#11241E] border border-stone-200/80'
-                }`}
-              >
-                {category}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* ตารางการ์ดสถานที่ */}
-        {filteredPlaces.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {filteredPlaces.map((place) => {
-              const isLiked = likedIds.includes(place.id);
-              return (
-                <article
-                  key={place.id}
-                  onClick={() => setSelectedPlace(place)}
-                  className="group cursor-pointer bg-white rounded-3xl overflow-hidden border border-stone-200/60 shadow-sm hover:shadow-2xl hover:shadow-[#11241E]/10 hover:-translate-y-1.5 transition-all duration-500 flex flex-col"
-                >
-                  {/* รูปภาพ */}
-                  <div className="relative aspect-[4/3] overflow-hidden bg-stone-200">
-                    <img
-                      src={
-                        place.image_url ||
-                        'https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=800&q=80'
-                      }
-                      alt={place.name}
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/10 opacity-60 group-hover:opacity-80 transition-opacity" />
-
-                    {/* ป้ายหมวดหมู่ */}
-                    <span className="absolute top-4 left-4 px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/90 backdrop-blur-md text-[#11241E] shadow-sm">
-                      {place.category}
-                    </span>
-
-                    {/* ปุ่มกดหัวใจ (Wishlist) */}
-                    <button
-                      onClick={(e) => toggleLike(e, place.id)}
-                      title="บันทึกสถานที่โปรด"
-                      className="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/90 hover:bg-white backdrop-blur-md flex items-center justify-center shadow-sm transition-transform active:scale-90 cursor-pointer"
-                    >
-                      <Heart
-                        className={`w-4 h-4 transition-colors ${
-                          isLiked ? 'fill-rose-500 text-rose-500' : 'text-stone-600'
-                        }`}
-                      />
-                    </button>
-                  </div>
-
-                  {/* เนื้อหาในการ์ด */}
-                  <div className="p-7 flex-1 flex flex-col justify-between">
-                    <div>
-                      <div className="flex items-center gap-1.5 text-xs font-medium text-[#9E7836] mb-2">
-                        <MapPin className="w-3.5 h-3.5" />
-                        <span>{place.district}</span>
-                      </div>
-
-                      <h3 className="text-xl font-semibold text-[#11241E] group-hover:text-[#9E7836] transition-colors mb-3">
-                        {place.name}
-                      </h3>
-
-                      <p className="text-stone-500 text-sm leading-relaxed line-clamp-2">
-                        {place.description}
-                      </p>
-                    </div>
-
-                    <div className="mt-6 pt-5 border-t border-stone-100 flex items-center justify-between">
-                      <span className="text-xs font-semibold text-[#11241E] group-hover:text-[#9E7836] transition-colors">
-                        คลิกดูรายละเอียดเพิ่มเติม
-                      </span>
-                      <span className="text-xs text-stone-400 group-hover:translate-x-1 transition-transform">
-                        →
-                      </span>
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        ) : (
-          <div className="bg-white rounded-3xl border border-stone-200/70 py-20 px-6 text-center max-w-2xl mx-auto shadow-sm">
-            <div className="w-14 h-14 rounded-2xl bg-[#F6F4EE] text-[#9E7836] flex items-center justify-center mx-auto mb-5">
-              <Compass className="w-7 h-7" />
-            </div>
-            <h3 className="text-2xl font-medium text-[#11241E] mb-2">
-              ไม่พบสถานที่ที่ตรงกับการค้นหา
-            </h3>
-            <p className="text-stone-500 text-sm mb-6">
-              ลองเปลี่ยนคำค้นหาใหม่ หรือเลือกดูสถานที่ทั้งหมดในจังหวัดลพบุรี
-            </p>
-            <button
-              onClick={() => {
-                setSearchQuery('');
-                setSelectedCategory('ทั้งหมด');
-              }}
-              className="px-6 py-2.5 rounded-full bg-[#11241E] text-white text-sm font-medium hover:bg-[#1C382F] transition-colors cursor-pointer"
-            >
-              แสดงสถานที่ทั้งหมด
-            </button>
-          </div>
-        )}
-      </section>
-
-      {/* =========================================================
-          3. ป็อปอัปต้อนรับตอนเข้าเว็บ (WELCOME POPUP MODAL)
-         ========================================================= */}
-      {showWelcomePopup && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn">
-          <div className="relative bg-[#11241E] text-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-[#C99E54]/30">
-            {/* ปุ่มปิด */}
-            <button
-              onClick={() => setShowWelcomePopup(false)}
-              className="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-black/40 hover:bg-black/60 text-white flex items-center justify-center transition-colors cursor-pointer"
-            >
-              <X className="w-5 h-5" />
-            </button>
-
-            {/* รูปภาพด้านบนป็อปอัป */}
-            <div className="relative h-52">
-              <img
-                src="https://images.unsplash.com/photo-1470509037663-253afd7f0f51?auto=format&fit=crop&w=900&q=80"
-                alt="เทศกาลทุ่งทานตะวันลพบุรี"
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#11241E] via-[#11241E]/40 to-transparent" />
-              <div className="absolute bottom-4 left-6 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#C99E54] text-[#11241E] text-xs font-bold">
-                <Calendar className="w-3.5 h-3.5" />
-                <span>ไฮไลต์แนะนำประจำฤดูกาล</span>
-              </div>
-            </div>
-
-            {/* ข้อความในป็อปอัป */}
-            <div className="p-7 pt-4">
-              <h3 className="text-2xl font-semibold text-white mb-2">
-                ยินดีต้อนรับสู่ <span className="text-[#DFB668]">ลพบุรี</span>
-              </h3>
-              <p className="text-stone-300 text-sm leading-relaxed mb-6">
-                สัมผัสบรรยากาศช่วงปลายปีที่สวยที่สุดของจังหวัดลพบุรี ทั้งเทศกาลทุ่งทานตะวันบาน
-                รถไฟลอยน้ำเขื่อนป่าสักชลสิทธิ์ และเส้นทางตามรอยประวัติศาสตร์เมืองละโว้
-              </p>
-
-              <div className="flex flex-col sm:flex-row gap-3">
-                <button
-                  onClick={() => setShowWelcomePopup(false)}
-                  className="flex-1 bg-[#C99E54] hover:bg-[#B88C42] text-[#11241E] font-semibold py-3 rounded-xl transition-colors cursor-pointer"
-                >
-                  เริ่มสำรวจสถานที่ท่องเที่ยว
-                </button>
-                <button
-                  onClick={() => {
-                    setSearchQuery('เขื่อนป่าสัก');
-                    setShowWelcomePopup(false);
-                  }}
-                  className="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-sm font-medium transition-colors cursor-pointer"
-                >
-                  ดูรถไฟลอยน้ำ
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* =========================================================
-          4. ป็อปอัปดูรายละเอียดสถานที่ (PLACE DETAIL MODAL)
-         ========================================================= */}
-      {selectedPlace && (
-        <div
-          onClick={() => setSelectedPlace(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm"
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="relative bg-white text-[#11241E] rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl"
-          >
-            <button
-              onClick={() => setSelectedPlace(null)}
-              className="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-[#11241E] flex items-center justify-center shadow-md cursor-pointer"
-            >
-              <X className="w-5 h-5" />
-            </button>
-
-            <div className="h-64 sm:h-72 relative">
-              <img
-                src={selectedPlace.image_url}
-                alt={selectedPlace.name}
-                className="w-full h-full object-cover"
-              />
-              <span className="absolute bottom-4 left-6 px-4 py-1.5 rounded-full text-xs font-semibold bg-[#11241E] text-[#DFB668]">
-                {selectedPlace.category}
-              </span>
-            </div>
-
-            <div className="p-7 sm:p-8">
-              <div className="flex flex-wrap items-center gap-4 text-xs text-stone-500 mb-3">
-                <span className="flex items-center gap-1 text-[#9E7836] font-medium">
-                  <MapPin className="w-4 h-4" />
-                  {selectedPlace.district}
-                </span>
-                <span className="flex items-center gap-1">
-                  <Clock className="w-4 h-4" />
-                  เปิดทำการ: {selectedPlace.hours || '08:00 – 17:00 น.'}
-                </span>
-              </div>
-
-              <h3 className="text-2xl sm:text-3xl font-semibold text-[#11241E] mb-4">
-                {selectedPlace.name}
-              </h3>
-
-              <p className="text-stone-600 text-sm sm:text-base leading-relaxed mb-8">
-                {selectedPlace.description}
-              </p>
-
-              <div className="flex flex-col sm:flex-row gap-3">
-                <a
-                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-                    selectedPlace.name + ' ลพบุรี'
-                  )}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 bg-[#11241E] hover:bg-[#1C382F] text-white font-medium py-3.5 px-6 rounded-xl flex items-center justify-center gap-2 transition-colors"
-                >
-                  <Navigation className="w-4 h-4 text-[#DFB668]" />
-                  <span>เปิดนำทางใน Google Maps</span>
-                </a>
-                <button
-                  onClick={() => setSelectedPlace(null)}
-                  className="px-6 py-3.5 rounded-xl border border-stone-200 hover:bg-stone-50 text-stone-600 font-medium transition-colors cursor-pointer"
-                >
-                  ปิดหน้าต่าง
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
+      </div>
     </div>
-  );
-}
+  </nav>
+
+  <!-- =========================================================
+       1. ส่วนแบนเนอร์หลัก (LUXURY HERO SECTION)
+       ========================================================= -->
+  <section class="relative min-h-[85vh] flex items-center bg-[#11241E] text-white overflow-hidden pt-16">
+    <div
+      class="absolute inset-0 bg-cover bg-center scale-105 opacity-35 transition-transform duration-1000"
+      style="background-image: url('https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=1920&q=80');"
+    ></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-[#0C1915] via-[#11241E]/90 to-[#11241E]/50"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-[#11241E] via-transparent to-black/30"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 py-20 w-full">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-[#C99E54]/30 backdrop-blur-md mb-6">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#C99E54]"></i>
+          <span class="text-xs font-medium tracking-wider text-[#E2B86B]">
+            การเดินทางผ่านประวัติศาสตร์และธรรมชาติ
+          </span>
+        </div>
+
+        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.15] text-white mb-6">
+          ค้นพบ<span class="text-[#DFB668]">เสน่ห์อันล้ำค่า</span> <br />
+          แห่งเมืองลพบุรี
+        </h1>
+
+        <p class="text-base sm:text-lg text-stone-300/90 font-light leading-relaxed max-w-xl mb-10">
+          ออกเดินทางสัมผัสเรื่องราวของเมืองละโว้โบราณ ดื่มด่ำธรรมชาติขุนเขาและผืนน้ำ
+          พร้อมจุดเช็กอินสุดประทับใจที่รอให้คุณมาเยือน
+        </p>
+
+        <!-- ช่องค้นหา -->
+        <div class="bg-white p-2 rounded-2xl shadow-2xl shadow-black/40 max-w-2xl flex flex-col sm:flex-row gap-2 transition-all focus-within:ring-2 focus-within:ring-[#C99E54]">
+          <div class="flex items-center flex-1 px-4 py-2.5">
+            <i data-lucide="search" class="w-5 h-5 text-stone-400 mr-3 shrink-0"></i>
+            <input
+              type="text"
+              id="searchInput"
+              oninput="handleSearch(this.value)"
+              placeholder="ค้นหาสถานที่ เช่น พระปรางค์สามยอด, เขื่อนป่าสัก..."
+              class="w-full bg-transparent text-[#11241E] placeholder-stone-400 text-sm sm:text-base focus:outline-none"
+            />
+          </div>
+          <a
+            href="#explore"
+            class="bg-[#C99E54] hover:bg-[#B88C42] active:scale-[0.98] text-[#11241E] font-semibold px-7 py-3.5 rounded-xl transition-all flex items-center justify-center gap-2 shadow-md"
+          >
+            <span>ค้นหาสถานที่</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+        <!-- ปุ่มคำค้นหายอดนิยม -->
+        <div class="flex flex-wrap items-center gap-2 mt-5 text-xs text-stone-300">
+          <span class="text-stone-400 mr-1">ยอดนิยม:</span>
+          <button onclick="quickSearch('พระปรางค์สามยอด')" class="px-3 py-1 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 transition-colors cursor-pointer">พระปรางค์สามยอด</button>
+          <button onclick="quickSearch('เขื่อนป่าสักชลสิทธิ์')" class="px-3 py-1 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 transition-colors cursor-pointer">เขื่อนป่าสักชลสิทธิ์</button>
+          <button onclick="quickSearch('ทุ่งทานตะวัน')" class="px-3 py-1 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 transition-colors cursor-pointer">ทุ่งทานตะวัน</button>
+          <button onclick="quickSearch('คาเฟ่')" class="px-3 py-1 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 transition-colors cursor-pointer">คาเฟ่ลพบุรี</button>
+        </div>
+
+        <!-- สถิติ -->
+        <div class="grid grid-cols-3 gap-8 max-w-md mt-14 pt-8 border-t border-white/10">
+          <div>
+            <div id="totalPlacesStat" class="text-3xl font-semibold text-white">6</div>
+            <div class="text-xs text-stone-400 mt-1">สถานที่ท่องเที่ยว</div>
+          </div>
+          <div>
+            <div class="text-3xl font-semibold text-[#DFB668]">3</div>
+            <div class="text-xs text-stone-400 mt-1">หมวดหมู่แนะนำ</div>
+          </div>
+          <div>
+            <div class="text-3xl font-semibold text-white">11</div>
+            <div class="text-xs text-stone-400 mt-1">อำเภอน่าค้นหา</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       2. ส่วนแสดงการ์ดสถานที่ท่องเที่ยว (PLACE CARDS)
+       ========================================================= -->
+  <section id="explore" class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 py-24">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+      <div>
+        <span class="text-xs font-bold tracking-widest text-[#9E7836] uppercase block mb-2">
+          สำรวจลพบุรี
+        </span>
+        <h2 class="text-3xl sm:text-5xl font-semibold text-[#11241E]">
+          เลือกจุดหมายปลายทางของคุณ
+        </h2>
+      </div>
+      <p class="text-stone-500 text-sm max-w-sm leading-relaxed">
+        คลิกที่การ์ดสถานที่เพื่อดูรายละเอียด เวลาเปิด-ปิด และเปิดเส้นทางนำทางบนแผนที่
+      </p>
+    </div>
+
+    <!-- ปุ่มกรองหมวดหมู่ -->
+    <div id="categoryContainer" class="flex items-center gap-2.5 overflow-x-auto pb-4 mb-10"></div>
+
+    <!-- ตารางการ์ดสถานที่ -->
+    <div id="placesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+
+    <!-- กล่องแจ้งเตือนเมื่อค้นหาไม่พบ -->
+    <div id="emptyState" class="hidden bg-white rounded-3xl border border-stone-200/70 py-20 px-6 text-center max-w-2xl mx-auto shadow-sm">
+      <div class="w-14 h-14 rounded-2xl bg-[#F6F4EE] text-[#9E7836] flex items-center justify-center mx-auto mb-5">
+        <i data-lucide="compass" class="w-7 h-7"></i>
+      </div>
+      <h3 class="text-2xl font-medium text-[#11241E] mb-2">ไม่พบสถานที่ที่ตรงกับการค้นหา</h3>
+      <p class="text-stone-500 text-sm mb-6">ลองเปลี่ยนคำค้นหาใหม่ หรือเลือกดูสถานที่ทั้งหมดในจังหวัดลพบุรี</p>
+      <button
+        onclick="resetFilters()"
+        class="px-6 py-2.5 rounded-full bg-[#11241E] text-white text-sm font-medium hover:bg-[#1C382F] transition-colors cursor-pointer"
+      >
+        แสดงสถานที่ทั้งหมด
+      </button>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       3. ป็อปอัปต้อนรับตอนเข้าเว็บ (WELCOME POPUP MODAL)
+       ========================================================= -->
+  <div id="welcomeModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+    <div class="animate-modal relative bg-[#11241E] text-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-[#C99E54]/30">
+      <button
+        onclick="closeWelcomeModal()"
+        class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-black/40 hover:bg-black/60 text-white flex items-center justify-center transition-colors cursor-pointer"
+      >
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="relative h-52">
+        <img
+          src="https://images.unsplash.com/photo-1470509037663-253afd7f0f51?auto=format&fit=crop&w=900&q=80"
+          alt="เทศกาลทุ่งทานตะวันลพบุรี"
+          class="w-full h-full object-cover"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-[#11241E] via-[#11241E]/40 to-transparent"></div>
+        <div class="absolute bottom-4 left-6 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#C99E54] text-[#11241E] text-xs font-bold">
+          <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+          <span>ไฮไลต์แนะนำประจำฤดูกาล</span>
+        </div>
+      </div>
+
+      <div class="p-7 pt-4">
+        <h3 class="text-2xl font-semibold text-white mb-2">
+          ยินดีต้อนรับสู่ <span class="text-[#DFB668]">ลพบุรี</span>
+        </h3>
+        <p class="text-stone-300 text-sm leading-relaxed mb-6">
+          สัมผัสบรรยากาศสุดประทับใจของจังหวัดลพบุรี ทั้งเทศกาลทุ่งทานตะวันบาน
+          รถไฟลอยน้ำเขื่อนป่าสักชลสิทธิ์ และเส้นทางตามรอยประวัติศาสตร์เมืองละโว้
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-3">
+          <button
+            onclick="closeWelcomeModal()"
+            class="flex-1 bg-[#C99E54] hover:bg-[#B88C42] text-[#11241E] font-semibold py-3 rounded-xl transition-colors cursor-pointer"
+          >
+            เริ่มสำรวจสถานที่ท่องเที่ยว
+          </button>
+          <button
+            onclick="quickSearch('เขื่อนป่าสัก'); closeWelcomeModal();"
+            class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-sm font-medium transition-colors cursor-pointer"
+          >
+            ดูรถไฟลอยน้ำ
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       4. ป็อปอัปดูรายละเอียดสถานที่ (PLACE DETAIL MODAL)
+       ========================================================= -->
+  <div id="detailModal" onclick="closeDetailModal()" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm">
+    <div onclick="event.stopPropagation()" class="animate-modal relative bg-white text-[#11241E] rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl">
+      <button
+        onclick="closeDetailModal()"
+        class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-[#11241E] flex items-center justify-center shadow-md cursor-pointer"
+      >
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="h-64 sm:h-72 relative">
+        <img id="modalImage" src="" alt="" class="w-full h-full object-cover" />
+        <span id="modalCategory" class="absolute bottom-4 left-6 px-4 py-1.5 rounded-full text-xs font-semibold bg-[#11241E] text-[#DFB668]"></span>
+      </div>
+
+      <div class="p-7 sm:p-8">
+        <div class="flex flex-wrap items-center gap-4 text-xs text-stone-500 mb-3">
+          <span class="flex items-center gap-1 text-[#9E7836] font-medium">
+            <i data-lucide="map-pin" class="w-4 h-4"></i>
+            <span id="modalDistrict"></span>
+          </span>
+          <span class="flex items-center gap-1">
+            <i data-lucide="clock" class="w-4 h-4"></i>
+            <span id="modalHours"></span>
+          </span>
+        </div>
+
+        <h3 id="modalTitle" class="text-2xl sm:text-3xl font-semibold text-[#11241E] mb-4"></h3>
+        <p id="modalDescription" class="text-stone-600 text-sm sm:text-base leading-relaxed mb-8"></p>
+
+        <div class="flex flex-col sm:flex-row gap-3">
+          <a
+            id="modalMapLink"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex-1 bg-[#11241E] hover:bg-[#1C382F] text-white font-medium py-3.5 px-6 rounded-xl flex items-center justify-center gap-2 transition-colors"
+          >
+            <i data-lucide="navigation" class="w-4 h-4 text-[#DFB668]"></i>
+            <span>เปิดนำทางใน Google Maps</span>
+          </a>
+          <button
+            onclick="closeDetailModal()"
+            class="px-6 py-3.5 rounded-xl border border-stone-200 hover:bg-stone-50 text-stone-600 font-medium transition-colors cursor-pointer"
+          >
+            ปิดหน้าต่าง
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       5. JAVASCRIPT ควบคุมการทำงานทั้งหมด
+       ========================================================= -->
+  <script>
+    // ข้อมูลสถานที่ท่องเที่ยวลพบุรี
+    const PLACES = [
+      {
+        id: 1,
+        name: 'พระปรางค์สามยอด',
+        category: 'ประวัติศาสตร์',
+        district: 'อำเภอเมืองลพบุรี',
+        hours: '08:30 – 18:00 น.',
+        description: 'โบราณสถานศิลปะขอมแบบบายนใจกลางเมือง สัญลักษณ์แห่งความรุ่งเรืองในอดีตของอาณาจักรละโว้ โดดเด่นด้วยปรางค์ศิลาแลง 3 องค์เรียงต่อกัน',
+        image_url: 'https://images.unsplash.com/photo-1598970434795-0c54fe7c0648?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 2,
+        name: 'เขื่อนป่าสักชลสิทธิ์',
+        category: 'ธรรมชาติ',
+        district: 'อำเภอพัฒนานิคม',
+        hours: '06:00 – 18:00 น.',
+        description: 'ชมวิวทิวทัศน์ผืนน้ำสุดลูกหูลูกตา สัมผัสลมเย็นยามเย็น และนั่งรถไฟลอยน้ำหนึ่งเดียวในเมืองไทยท่ามกลางบรรยากาศสุดโรแมนติก',
+        image_url: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 3,
+        name: 'ทุ่งทานตะวันเขาจีนแล',
+        category: 'ธรรมชาติ',
+        district: 'อำเภอเมืองลพบุรี',
+        hours: '06:30 – 17:30 น.',
+        description: 'ทุ่งดอกทานตะวันสีเหลืองอร่ามบานสะพรั่งเต็มพื้นที่ ท่ามกลางฉากหลังของเทือกเขาจีนแลที่ตั้งตระหง่านสวยงามราวกับภาพวาด',
+        image_url: 'https://images.unsplash.com/photo-1470509037663-253afd7f0f51?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 4,
+        name: 'พระนารายณ์ราชนิเวศน์',
+        category: 'ประวัติศาสตร์',
+        district: 'อำเภอเมืองลพบุรี',
+        hours: '08:30 – 16:30 น.',
+        description: 'พระราชวังโบราณที่สมเด็จพระนารายณ์มหาราชโปรดให้สร้างขึ้น ผสมผสานสถาปัตยกรรมไทยและตะวันตกอย่างวิจิตรงดงาม',
+        image_url: 'https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 5,
+        name: 'อ่างเก็บน้ำซับเหล็ก',
+        category: 'ธรรมชาติ',
+        district: 'อำเภอเมืองลพบุรี',
+        hours: '06:00 – 19:00 น.',
+        description: 'อ่างเก็บน้ำโบราณที่มีประวัติยาวนานตั้งแต่สมัยสมเด็จพระนารายณ์ฯ รายล้อมด้วยภูเขาหินปูน บรรยากาศเงียบสงบเหมาะแก่การพักผ่อนชมพระอาทิตย์ตก',
+        image_url: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 6,
+        name: 'คาเฟ่ริมน้ำ & สวนสวยเมืองละโว้',
+        category: 'คาเฟ่ & อาหาร',
+        district: 'อำเภอเมืองลพบุรี',
+        hours: '09:00 – 18:00 น.',
+        description: 'จิบกาแฟ specialty ท่ามกลางบรรยากาศเรือนไทยร่วมสมัยและสวนสีเขียวร่มรื่น พร้อมเมนูขนมไทยหาทานยากของเมืองลพบุรี',
+        image_url: 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80'
+      }
+    ];
+
+    const CATEGORIES = ['ทั้งหมด', 'ประวัติศาสตร์', 'ธรรมชาติ', 'คาเฟ่ & อาหาร'];
+    let currentCategory = 'ทั้งหมด';
+    let searchQuery = '';
+    let likedIds = [];
+
+    // 1. สร้างปุ่มหมวดหมู่
+    function renderCategories() {
+      const container = document.getElementById('categoryContainer');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const isActive = currentCategory === cat;
+        return `
+          <button
+            onclick="selectCategory('${cat}')"
+            class="px-5 py-2.5 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-300 cursor-pointer ${
+              isActive
+                ? 'bg-[#11241E] text-white shadow-lg shadow-[#11241E]/20'
+                : 'bg-white text-stone-600 hover:bg-[#11241E]/5 hover:text-[#11241E] border border-stone-200/80'
+            }"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    // 2. แสดงการ์ดสถานที่ท่องเที่ยว
+    function renderPlaces() {
+      const grid = document.getElementById('placesGrid');
+      const emptyState = document.getElementById('emptyState');
+
+      const filtered = PLACES.filter(place => {
+        const matchSearch =
+          place.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          place.district.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          place.category.toLowerCase().includes(searchQuery.toLowerCase());
+        const matchCat = currentCategory === 'ทั้งหมด' || place.category === currentCategory;
+        return matchSearch && matchCat;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+      } else {
+        emptyState.classList.add('hidden');
+        grid.innerHTML = filtered.map(place => {
+          const isLiked = likedIds.includes(place.id);
+          return `
+            <article
+              onclick="openDetailModal(${place.id})"
+              class="group cursor-pointer bg-white rounded-3xl overflow-hidden border border-stone-200/60 shadow-sm hover:shadow-2xl hover:shadow-[#11241E]/10 hover:-translate-y-1.5 transition-all duration-500 flex flex-col"
+            >
+              <div class="relative aspect-[4/3] overflow-hidden bg-stone-200">
+                <img
+                  src="${place.image_url}"
+                  alt="${place.name}"
+                  class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/10 opacity-60 group-hover:opacity-80 transition-opacity"></div>
+
+                <span class="absolute top-4 left-4 px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/90 backdrop-blur-md text-[#11241E] shadow-sm">
+                  ${place.category}
+                </span>
+
+                <button
+                  onclick="toggleLike(event, ${place.id})"
+                  title="บันทึกสถานที่โปรด"
+                  class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/90 hover:bg-white backdrop-blur-md flex items-center justify-center shadow-sm transition-transform active:scale-90 cursor-pointer"
+                >
+                  <i data-lucide="heart" class="w-4 h-4 ${isLiked ? 'fill-rose-500 text-rose-500' : 'text-stone-600'}"></i>
+                </button>
+              </div>
+
+              <div class="p-7 flex-1 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center gap-1.5 text-xs font-medium text-[#9E7836] mb-2">
+                    <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                    <span>${place.district}</span>
+                  </div>
+
+                  <h3 class="text-xl font-semibold text-[#11241E] group-hover:text-[#9E7836] transition-colors mb-3">
+                    ${place.name}
+                  </h3>
+
+                  <p class="text-stone-500 text-sm leading-relaxed line-clamp-2">
+                    ${place.description}
+                  </p>
+                </div>
+
+                <div class="mt-6 pt-5 border-t border-stone-100 flex items-center justify-between">
+                  <span class="text-xs font-semibold text-[#11241E] group-hover:text-[#9E7836] transition-colors">
+                    คลิกดูรายละเอียดเพิ่มเติม
+                  </span>
+                  <span class="text-xs text-stone-400 group-hover:translate-x-1 transition-transform">→</span>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+      lucide.createIcons();
+    }
+
+    // 3. ฟังก์ชันค้นหาและตัวกรอง
+    function handleSearch(val) {
+      searchQuery = val;
+      renderPlaces();
+    }
+
+    function quickSearch(tag) {
+      searchQuery = tag;
+      document.getElementById('searchInput').value = tag;
+      renderPlaces();
+      document.getElementById('explore').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function selectCategory(cat) {
+      currentCategory = cat;
+      renderCategories();
+      renderPlaces();
+    }
+
+    function resetFilters() {
+      searchQuery = '';
+      currentCategory = 'ทั้งหมด';
+      document.getElementById('searchInput').value = '';
+      renderCategories();
+      renderPlaces();
+    }
+
+    // 4. กด
