@@ -3,16 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>รายการข้อมูลการสำรวจสถานที่ - ลพบุรี</title>
+<title>รายการข้อมูลการสำรวจสถานที่ - จังหวัดลพบุรี</title>
 <style>
 :root {
-  --bg: #f4f6f9;
-  --card: #ffffff;
+  --bg: #faf6ee;
+  --card: #fffdf9;
   --text: #1e293b;
-  --muted: #64748b;
-  --border: #e2e8f0;
-  --primary: #2563eb;
-  --primary-soft: #eff6ff;
+  --muted: #645d50;
+  --border: #e5d4a7;
+  --gold: #b45309;
+  --gold-bright: #d97706;
+  --gold-soft: #fef3c7;
+  --navy: #1e3a8a;
+  --navy-dark: #0f172a;
   --error-bg: #fef2f2;
   --error-border: #f87171;
   --error-text: #991b1b;
@@ -24,11 +27,16 @@
   padding: 0;
 }
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "Sarabun", "Segoe UI", sans-serif;
-  background: var(--bg);
+  font-family: -apple-system, BlinkMacSystemFont, "Sarabun", "Noto Sans Thai", "Segoe UI", sans-serif;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(rgba(180, 83, 9, 0.08) 1.25px, transparent 1.25px),
+    radial-gradient(rgba(30, 58, 138, 0.05) 1.25px, transparent 1.25px);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
   color: var(--text);
   padding: 16px;
-  line-height: 1.5;
+  line-height: 1.55;
   overflow-x: hidden;
 }
 .container {
@@ -37,25 +45,31 @@ body {
 }
 
 /* =====================================
-   PARALLAX HERO BANNER (ภาพหัวเว็บมีมิติ)
+   THAI ORNAMENT ACCENTS & PARALLAX HERO
    ===================================== */
+.thai-divider {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, var(--gold-bright), #fbbf24, var(--gold-bright), transparent);
+  margin-bottom: 14px;
+}
 .parallax-hero {
   position: relative;
-  height: 230px;
+  height: 235px;
   border-radius: 16px;
   overflow: hidden;
   margin-bottom: 16px;
-  border: 1px solid var(--border);
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
-  background: #0f172a;
+  border: 2px solid #d4af37;
+  box-shadow: 0 10px 26px rgba(30, 58, 138, 0.14);
+  background: var(--navy-dark);
 }
 .parallax-bg {
   position: absolute;
   inset: -45px 0;
   background-image:
-    radial-gradient(circle at 20% 30%, rgba(56, 189, 248, 0.35), transparent 50%),
-    radial-gradient(circle at 80% 70%, rgba(251, 191, 36, 0.32), transparent 50%),
-    linear-gradient(135deg, #1e3a8a 0%, #0f172a 55%, #1e293b 100%);
+    radial-gradient(circle at 18% 28%, rgba(251, 191, 36, 0.32), transparent 50%),
+    radial-gradient(circle at 82% 72%, rgba(217, 119, 6, 0.28), transparent 52%),
+    linear-gradient(135deg, #172554 0%, #1e3a8a 52%, #312e81 100%);
   background-size: cover;
   background-position: center;
   will-change: transform;
@@ -64,8 +78,8 @@ body {
 .parallax-grid-layer {
   position: absolute;
   inset: -40px 0;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px);
-  background-size: 22px 22px;
+  background-image: radial-gradient(rgba(253, 230, 138, 0.22) 1.2px, transparent 1.2px);
+  background-size: 24px 24px;
   will-change: transform;
   pointer-events: none;
 }
@@ -84,25 +98,25 @@ body {
   align-items: center;
   gap: 6px;
   width: fit-content;
-  background: rgba(255, 255, 255, 0.16);
+  background: rgba(251, 191, 36, 0.18);
   backdrop-filter: blur(6px);
   color: #fde68a;
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  border: 1px solid rgba(251, 191, 36, 0.45);
   padding: 4px 12px;
   border-radius: 999px;
   font-size: 0.8rem;
-  font-weight: 600;
+  font-weight: 700;
   margin-bottom: 8px;
 }
 .parallax-title {
-  color: #ffffff;
+  color: #fffbeb;
   font-size: 1.65rem;
   font-weight: 800;
   line-height: 1.25;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
 }
 .parallax-sub {
-  color: #cbd5e1;
+  color: #fef3c7;
   font-size: 0.92rem;
   margin-top: 4px;
 }
@@ -113,12 +127,12 @@ body {
   left: 0;
   right: 0;
   height: 34px;
-  background: rgba(255, 255, 255, 0.94);
-  color: #1e3a8a;
+  background: linear-gradient(90deg, #fffbeb, #fef3c7, #fffbeb);
+  color: var(--gold);
   display: flex;
   align-items: center;
   overflow: hidden;
-  border-top: 1px solid rgba(255, 255, 255, 0.4);
+  border-top: 1px solid #e5d4a7;
   z-index: 3;
   font-size: 0.82rem;
   font-weight: 700;
@@ -157,13 +171,13 @@ body {
   transition: background 0.2s, transform 0.15s;
 }
 .hamburger-btn:hover {
-  background: #f8fafc;
+  background: var(--gold-soft);
 }
 .hamburger-btn span {
   display: block;
   width: 18px;
   height: 2px;
-  background: var(--text);
+  background: var(--gold);
   border-radius: 2px;
   transition: transform 0.3s var(--ease), opacity 0.2s;
 }
@@ -180,7 +194,7 @@ body {
 .drawer-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(15, 23, 42, 0.35);
+  background: rgba(15, 23, 42, 0.38);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.3s var(--ease);
@@ -197,7 +211,7 @@ body {
   width: 270px;
   height: 100vh;
   background: var(--card);
-  border-right: 1px solid var(--border);
+  border-right: 2px solid var(--border);
   padding: 20px;
   transform: translateX(-100%);
   transition: transform 0.35s var(--ease);
@@ -216,6 +230,7 @@ body {
   padding-bottom: 12px;
   border-bottom: 1px solid var(--border);
   font-weight: 700;
+  color: var(--gold);
 }
 .drawer-item {
   background: transparent;
@@ -227,8 +242,8 @@ body {
   transition: background 0.2s, color 0.2s;
 }
 .drawer-item:hover {
-  background: var(--primary-soft);
-  color: var(--primary);
+  background: var(--gold-soft);
+  color: var(--gold);
 }
 
 /* =====================================
@@ -249,7 +264,8 @@ header {
 }
 h1 {
   font-size: 1.45rem;
-  font-weight: 700;
+  font-weight: 800;
+  color: var(--navy);
 }
 .header-actions {
   display: flex;
@@ -262,8 +278,8 @@ h1 {
   align-items: center;
   gap: 6px;
   font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--primary);
+  font-weight: 700;
+  color: var(--gold);
   background: var(--card);
   padding: 6px 14px;
   border-radius: 999px;
@@ -274,7 +290,7 @@ h1 {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #22c55e;
+  background: #16a34a;
   animation: pulseDot 2s infinite;
 }
 @keyframes pulseDot {
@@ -300,23 +316,23 @@ h1 {
   gap: 6px;
   font-size: 0.85rem;
   color: var(--muted);
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 .breadcrumb span.crumb-link {
   cursor: pointer;
   transition: color 0.2s;
 }
 .breadcrumb span.crumb-link:hover {
-  color: var(--primary);
+  color: var(--gold);
   text-decoration: underline;
 }
 .breadcrumb .sep {
-  color: #94a3b8;
+  color: #d97706;
   font-weight: 700;
 }
 .breadcrumb .current {
-  color: var(--text);
-  font-weight: 600;
+  color: var(--navy);
+  font-weight: 700;
 }
 
 /* =====================================
@@ -325,10 +341,11 @@ h1 {
 .carousel-section {
   background: var(--card);
   border: 1px solid var(--border);
+  border-top: 3px solid var(--gold-bright);
   border-radius: 12px;
   padding: 14px 16px;
   margin-bottom: 16px;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  box-shadow: 0 2px 6px rgba(180, 83, 9, 0.06);
 }
 .carousel-top {
   display: flex;
@@ -338,7 +355,8 @@ h1 {
 }
 .carousel-top h2 {
   font-size: 0.95rem;
-  color: var(--muted);
+  color: var(--gold);
+  font-weight: 700;
 }
 .carousel-controls {
   display: flex;
@@ -350,8 +368,9 @@ h1 {
   height: 30px;
   padding: 0;
   border-radius: 50%;
-  background: #f1f5f9;
-  color: var(--text);
+  background: var(--gold-soft);
+  color: var(--gold);
+  border: 1px solid var(--border);
   font-weight: 700;
   display: inline-flex;
   align-items: center;
@@ -359,7 +378,7 @@ h1 {
   transition: background 0.2s, transform 0.15s;
 }
 .carousel-nav:hover {
-  background: #e2e8f0;
+  background: #fde68a;
   transform: scale(1.06);
 }
 .carousel-viewport {
@@ -372,8 +391,8 @@ h1 {
 }
 .carousel-slide {
   min-width: 100%;
-  background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
-  border: 1px solid #dbeafe;
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+  border: 1px solid #f3d68a;
   border-radius: 10px;
   padding: 14px 16px;
   display: flex;
@@ -384,7 +403,7 @@ h1 {
 }
 .slide-info h3 {
   font-size: 1.05rem;
-  color: #1e3a8a;
+  color: var(--navy);
   margin-bottom: 2px;
 }
 .slide-info p {
@@ -401,14 +420,14 @@ h1 {
   width: 8px;
   height: 8px;
   border-radius: 999px;
-  background: #cbd5e1;
+  background: #e5d4a7;
   border: none;
   padding: 0;
   transition: width 0.3s var(--ease), background 0.3s;
 }
 .carousel-dot.active {
   width: 22px;
-  background: var(--primary);
+  background: var(--gold-bright);
 }
 
 /* =====================================
@@ -418,7 +437,8 @@ h1 {
   position: relative;
   display: inline-grid;
   grid-template-columns: 1fr 1fr;
-  background: #e2e8f0;
+  background: #f1e5c6;
+  border: 1px solid var(--border);
   padding: 4px;
   border-radius: 12px;
   margin-bottom: 14px;
@@ -431,7 +451,7 @@ h1 {
   height: calc(100% - 8px);
   background: var(--card);
   border-radius: 9px;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  box-shadow: 0 2px 6px rgba(180, 83, 9, 0.12);
   transition: transform 0.32s var(--ease);
 }
 .segmented-wrap[data-active="search"] .segmented-slider {
@@ -442,28 +462,32 @@ h1 {
   z-index: 1;
   background: transparent;
   color: var(--muted);
-  font-weight: 600;
+  font-weight: 700;
   padding: 8px 20px;
   border-radius: 9px;
   transition: color 0.25s;
 }
 .seg-btn.active {
-  color: var(--primary);
+  color: var(--gold);
 }
 
 /* =====================================
    FORM & FILTER CARDS
    ===================================== */
 button {
-  background: var(--primary);
-  color: white;
+  background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+  color: #fffbeb;
   border: none;
   padding: 9px 16px;
   border-radius: 8px;
   cursor: pointer;
   font-size: 0.9rem;
+  font-weight: 600;
   font-family: inherit;
   transition: opacity 0.2s, transform 0.15s;
+}
+button:hover:not(:disabled) {
+  opacity: 0.94;
 }
 button:active:not(:disabled) {
   transform: scale(0.97);
@@ -480,7 +504,7 @@ button:disabled {
   border-radius: 12px;
   padding: 16px;
   margin-bottom: 16px;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  box-shadow: 0 2px 6px rgba(180, 83, 9, 0.05);
   animation: panelFade 0.3s var(--ease);
 }
 @keyframes panelFade {
@@ -491,7 +515,7 @@ button:disabled {
 .filter-card h2 {
   font-size: 1.05rem;
   margin-bottom: 12px;
-  color: var(--text);
+  color: var(--navy);
 }
 .form-grid {
   display: grid;
@@ -512,7 +536,7 @@ button:disabled {
 }
 .form-group label {
   font-size: 0.85rem;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--muted);
 }
 .form-group input {
@@ -528,8 +552,8 @@ button:disabled {
 }
 .form-group input:focus {
   outline: none;
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  border-color: var(--gold-bright);
+  box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.16);
 }
 .form-group input.input-invalid {
   border-color: var(--error-border);
@@ -548,8 +572,9 @@ button:disabled {
   gap: 8px;
 }
 .btn-cancel {
-  background: #e2e8f0;
-  color: #334155;
+  background: #f3ead3;
+  color: #4a3f2d;
+  border: 1px solid var(--border);
 }
 
 /* =====================================
@@ -564,7 +589,7 @@ button:disabled {
 }
 .chip-label {
   font-size: 0.85rem;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--muted);
 }
 .chip {
@@ -573,8 +598,8 @@ button:disabled {
   gap: 6px;
   padding: 5px 13px;
   border-radius: 999px;
-  background: #f1f5f9;
-  color: #334155;
+  background: #faf3e0;
+  color: #4a3f2d;
   border: 1px solid var(--border);
   font-size: 0.84rem;
   font-weight: 600;
@@ -582,12 +607,12 @@ button:disabled {
   transition: all 0.25s var(--ease);
 }
 .chip:hover {
-  background: #e2e8f0;
+  background: #f3e5c2;
 }
 .chip.active {
-  background: #dcfce7;
-  color: #166534;
-  border-color: #86efac;
+  background: var(--gold-soft);
+  color: var(--gold);
+  border-color: var(--gold-bright);
   transform: translateY(-1px);
 }
 .chip-check {
@@ -609,7 +634,7 @@ button:disabled {
   border: 1px solid var(--border);
   border-radius: 10px;
   overflow: hidden;
-  background: #f8fafc;
+  background: #fdf8ec;
 }
 .accordion-trigger {
   width: 100%;
@@ -619,17 +644,17 @@ button:disabled {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-weight: 600;
+  font-weight: 700;
   font-size: 0.88rem;
   border-radius: 0;
 }
 .accordion-trigger:hover {
-  background: #f1f5f9;
+  background: var(--gold-soft);
 }
 .accordion-icon {
   transition: transform 0.3s var(--ease);
   font-size: 0.8rem;
-  color: var(--muted);
+  color: var(--gold);
 }
 .accordion.open .accordion-icon {
   transform: rotate(180deg);
@@ -705,9 +730,10 @@ button:disabled {
 .table-card {
   background: var(--card);
   border: 1px solid var(--border);
+  border-top: 3px solid var(--navy);
   border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  box-shadow: 0 2px 6px rgba(180, 83, 9, 0.06);
 }
 .table-scroll {
   overflow-x: auto;
@@ -720,14 +746,15 @@ table {
 th, td {
   padding: 13px 14px;
   text-align: left;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid #f0e4c4;
   vertical-align: middle;
   overflow-wrap: anywhere;
 }
 th {
-  background: #f8fafc;
-  color: var(--muted);
+  background: #fdf6e4;
+  color: var(--gold);
   font-size: 0.9rem;
+  font-weight: 700;
 }
 th:nth-child(1), td:nth-child(1) { width: 26%; }
 th:nth-child(2), td:nth-child(2) { width: 18%; }
@@ -745,7 +772,7 @@ tbody tr.data-row {
   to { opacity: 1; transform: translateY(0); }
 }
 tr:hover td {
-  background: #f8fafc;
+  background: #fffbeb;
 }
 .action-buttons {
   display: flex;
@@ -753,30 +780,31 @@ tr:hover td {
   gap: 6px;
 }
 .btn-edit {
-  background: #0284c7;
+  background: var(--navy);
   padding: 6px 10px;
   font-size: 0.82rem;
 }
 .btn-delete {
-  background: #dc2626;
+  background: #b91c1c;
   padding: 6px 10px;
   font-size: 0.82rem;
 }
 .badge {
   display: inline-block;
-  background: #eff6ff;
-  color: #1d4ed8;
+  background: var(--gold-soft);
+  color: var(--gold);
+  border: 1px solid #f3d68a;
   padding: 3px 10px;
   border-radius: 999px;
   font-size: 0.82rem;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 /* 9. Skeleton Shimmer */
 .skeleton-box {
   height: 16px;
   border-radius: 6px;
-  background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+  background: linear-gradient(90deg, #f1e5c6 25%, #fffbeb 50%, #f1e5c6 75%);
   background-size: 200% 100%;
   animation: shimmer 1.4s infinite linear;
 }
@@ -812,7 +840,7 @@ tr:hover td {
   flex-wrap: wrap;
   gap: 12px;
   padding: 12px 16px;
-  background: #f8fafc;
+  background: #fdf6e4;
   border-top: 1px solid var(--border);
 }
 .stepper-group {
@@ -840,13 +868,13 @@ tr:hover td {
   font-size: 0.95rem;
 }
 .stepper button:hover:not(:disabled) {
-  background: #f1f5f9;
+  background: var(--gold-soft);
 }
 .stepper-value {
   min-width: 34px;
   text-align: center;
   font-weight: 700;
-  color: var(--primary);
+  color: var(--gold);
   display: inline-block;
 }
 .stepper-bump {
@@ -871,7 +899,7 @@ tr:hover td {
   border: 1px solid var(--border);
 }
 .page-nav button:hover:not(:disabled) {
-  background: #f1f5f9;
+  background: var(--gold-soft);
 }
 
 @media (max-width: 900px) {
@@ -880,7 +908,7 @@ tr:hover td {
 @media (max-width: 600px) {
   body { padding: 10px; }
   h1 { font-size: 1.15rem; }
-  .parallax-hero { height: 205px; }
+  .parallax-hero { height: 210px; }
   .parallax-title { font-size: 1.3rem; }
   .form-grid, .filter-grid-main { grid-template-columns: 1fr; }
   th, td { padding: 10px 8px; font-size: 0.82rem; }
@@ -893,7 +921,7 @@ tr:hover td {
 <div id="drawer-backdrop" class="drawer-backdrop"></div>
 <aside id="side-drawer" class="side-drawer" aria-label="เมนูหลัก">
   <div class="drawer-header">
-    <span>สำรวจลพบุรี</span>
+    <span>สำรวจเมืองลพบุรี</span>
     <button id="close-drawer-btn" class="btn-cancel" type="button" style="padding: 4px 10px;">✕</button>
   </div>
   <button type="button" class="drawer-item" data-nav="form">➕ เพิ่มข้อมูลสถานที่สำรวจ</button>
@@ -904,16 +932,14 @@ tr:hover td {
 <div class="container">
   <header>
     <div class="header-left">
-      <!-- 1. HAMBURGER BUTTON -->
       <button id="hamburger-btn" class="hamburger-btn" type="button" aria-label="เปิดเมนู">
         <span></span>
         <span></span>
         <span></span>
       </button>
-      <h1>รายการข้อมูลการสำรวจ</h1>
+      <h1>รายการข้อมูลการสำรวจ · ลพบุรี</h1>
     </div>
     <div class="header-actions">
-      <!-- 8. BADGE -->
       <span id="row-count" class="status-badge">
         <span class="dot"></span>
         <span id="row-count-text">กำลังโหลด...</span>
@@ -921,6 +947,8 @@ tr:hover td {
       <button id="refresh-button" type="button">รีเฟรช</button>
     </div>
   </header>
+
+  <div class="thai-divider" aria-hidden="true"></div>
 
   <!-- 2. BREADCRUMB -->
   <nav class="breadcrumb" aria-label="เส้นทางหน้าเว็บ">
@@ -936,22 +964,22 @@ tr:hover td {
     <div id="parallax-bg" class="parallax-bg"></div>
     <div id="parallax-grid" class="parallax-grid-layer"></div>
     <div id="parallax-overlay" class="parallax-overlay">
-      <span class="parallax-tag">📍 Lopburi Field Survey</span>
-      <div class="parallax-title">สำรวจสถานที่ท่องเที่ยว &amp; จุดเช็กอินลพบุรี</div>
+      <span class="parallax-tag">✦ เมืองละโว้ · Lopburi Heritage Survey</span>
+      <div class="parallax-title">สำรวจสถานที่ท่องเที่ยว &amp; โบราณสถานลพบุรี</div>
       <div class="parallax-sub">บันทึกเวลาเปิด-ปิด หมวดหมู่ และพิกัดอำเภอแบบเรียลไทม์</div>
     </div>
     <div class="hero-marquee" aria-hidden="true">
       <div class="marquee-track">
-        <span>✦ พระปรางค์สามยอด</span>
-        <span>✦ พระนารายณ์ราชนิเวศน์</span>
-        <span>✦ เขื่อนป่าสักชลสิทธิ์</span>
-        <span>✦ ทุ่งทานตะวันเขาจีนแล</span>
-        <span>✦ วัดพระศรีรัตนมหาธาตุ</span>
-        <span>✦ พระปรางค์สามยอด</span>
-        <span>✦ พระนารายณ์ราชนิเวศน์</span>
-        <span>✦ เขื่อนป่าสักชลสิทธิ์</span>
-        <span>✦ ทุ่งทานตะวันเขาจีนแล</span>
-        <span>✦ วัดพระศรีรัตนมหาธาตุ</span>
+        <span>❖ พระปรางค์สามยอด</span>
+        <span>❖ พระนารายณ์ราชนิเวศน์</span>
+        <span>❖ เขื่อนป่าสักชลสิทธิ์</span>
+        <span>❖ ทุ่งทานตะวันเขาจีนแล</span>
+        <span>❖ วัดพระศรีรัตนมหาธาตุ</span>
+        <span>❖ พระปรางค์สามยอด</span>
+        <span>❖ พระนารายณ์ราชนิเวศน์</span>
+        <span>❖ เขื่อนป่าสักชลสิทธิ์</span>
+        <span>❖ ทุ่งทานตะวันเขาจีนแล</span>
+        <span>❖ วัดพระศรีรัตนมหาธาตุ</span>
       </div>
     </div>
   </section>
@@ -959,7 +987,7 @@ tr:hover td {
   <!-- 6. CAROUSEL -->
   <section class="carousel-section" aria-label="สถานที่แนะนำจังหวัดลพบุรี">
     <div class="carousel-top">
-      <h2>✨ สถานที่แนะนำจังหวัดลพบุรี (กดเพื่อเติมลงฟอร์มได้ทันที)</h2>
+      <h2>❖ สถานที่เด่นเมืองลพบุรี (กดเพื่อเติมลงฟอร์มได้ทันที)</h2>
       <div class="carousel-controls">
         <button type="button" class="carousel-nav" id="carousel-prev" aria-label="ก่อนหน้า">&lsaquo;</button>
         <button type="button" class="carousel-nav" id="carousel-next" aria-label="ถัดไป">&rsaquo;</button>
@@ -1062,7 +1090,7 @@ tr:hover td {
     <!-- 4. ACCORDION -->
     <div id="district-accordion" class="accordion">
       <button type="button" id="accordion-btn" class="accordion-trigger" aria-expanded="false">
-        <span>🗺️ ตัวช่วยกรองอำเภอในจังหวัดลพบุรี</span>
+        <span>❖ ตัวช่วยกรองอำเภอในจังหวัดลพบุรี</span>
         <span class="accordion-icon">▼</span>
       </button>
       <div class="accordion-panel">
@@ -1553,7 +1581,6 @@ function renderTable() {
   prevPageBtn.disabled = currentPage <= 1;
   nextPageBtn.disabled = currentPage >= totalPages;
 
-  // 10. EMPTY STATE
   if (filteredPlaces.length === 0) {
     tableBody.innerHTML = `
       <tr>
