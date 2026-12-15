@@ -37,6 +37,108 @@ body {
 }
 
 /* =====================================
+   PARALLAX HERO BANNER (ภาพหัวเว็บมีมิติ)
+   ===================================== */
+.parallax-hero {
+  position: relative;
+  height: 230px;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 16px;
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+  background: #0f172a;
+}
+.parallax-bg {
+  position: absolute;
+  inset: -45px 0;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(56, 189, 248, 0.35), transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(251, 191, 36, 0.32), transparent 50%),
+    linear-gradient(135deg, #1e3a8a 0%, #0f172a 55%, #1e293b 100%);
+  background-size: cover;
+  background-position: center;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+.parallax-grid-layer {
+  position: absolute;
+  inset: -40px 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px);
+  background-size: 22px 22px;
+  will-change: transform;
+  pointer-events: none;
+}
+.parallax-overlay {
+  position: relative;
+  z-index: 2;
+  height: calc(100% - 34px);
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  will-change: transform, opacity;
+}
+.parallax-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(6px);
+  color: #fde68a;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.parallax-title {
+  color: #ffffff;
+  font-size: 1.65rem;
+  font-weight: 800;
+  line-height: 1.25;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+.parallax-sub {
+  color: #cbd5e1;
+  font-size: 0.92rem;
+  margin-top: 4px;
+}
+
+.hero-marquee {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 34px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #1e3a8a;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.4);
+  z-index: 3;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.marquee-track {
+  display: flex;
+  white-space: nowrap;
+  gap: 28px;
+  padding-left: 28px;
+  animation: marqueeScroll 22s linear infinite;
+}
+.hero-marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* =====================================
    1. HAMBURGER & DRAWER MENU
    ===================================== */
 .hamburger-btn {
@@ -627,11 +729,12 @@ th {
   color: var(--muted);
   font-size: 0.9rem;
 }
-th:nth-child(1), td:nth-child(1) { width: 26%; }
-th:nth-child(2), td:nth-child(2) { width: 18%; }
-th:nth-child(3), td:nth-child(3) { width: 18%; }
-th:nth-child(4), td:nth-child(4) { width: 20%; }
-th:nth-child(5), td:nth-child(5) { width: 18%; }
+th:nth-child(1), td:nth-child(1) { width: 22%; }
+th:nth-child(2), td:nth-child(2) { width: 15%; }
+th:nth-child(3), td:nth-child(3) { width: 16%; }
+th:nth-child(4), td:nth-child(4) { width: 15%; }
+th:nth-child(5), td:nth-child(5) { width: 16%; }
+th:nth-child(6), td:nth-child(6) { width: 16%; }
 tr:last-child td {
   border-bottom: none;
 }
@@ -668,6 +771,10 @@ tr:hover td {
   border-radius: 999px;
   font-size: 0.82rem;
   font-weight: 600;
+}
+.date-text {
+  font-size: 0.82rem;
+  color: var(--muted);
 }
 
 /* 9. Skeleton Shimmer */
@@ -778,6 +885,8 @@ tr:hover td {
 @media (max-width: 600px) {
   body { padding: 10px; }
   h1 { font-size: 1.15rem; }
+  .parallax-hero { height: 205px; }
+  .parallax-title { font-size: 1.3rem; }
   .form-grid, .filter-grid-main, .accordion-content { grid-template-columns: 1fr; }
   th, td { padding: 10px 8px; font-size: 0.82rem; }
 }
@@ -826,6 +935,31 @@ tr:hover td {
     <span class="sep">&raquo;</span>
     <span class="current" id="crumb-current">เพิ่ม / แก้ไขข้อมูล</span>
   </nav>
+
+  <!-- PARALLAX HERO BANNER -->
+  <section id="parallax-hero" class="parallax-hero" aria-label="แบนเนอร์สำรวจจังหวัดลพบุรี">
+    <div id="parallax-bg" class="parallax-bg"></div>
+    <div id="parallax-grid" class="parallax-grid-layer"></div>
+    <div id="parallax-overlay" class="parallax-overlay">
+      <span class="parallax-tag">📍 Lopburi Field Survey</span>
+      <div class="parallax-title">สำรวจสถานที่ท่องเที่ยว &amp; จุดเช็กอินลพบุรี</div>
+      <div class="parallax-sub">บันทึกเวลาเปิด-ปิด หมวดหมู่ และพิกัดอำเภอแบบเรียลไทม์</div>
+    </div>
+    <div class="hero-marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>✦ พระปรางค์สามยอด</span>
+        <span>✦ พระนารายณ์ราชนิเวศน์</span>
+        <span>✦ เขื่อนป่าสักชลสิทธิ์</span>
+        <span>✦ ทุ่งทานตะวันเขาจีนแล</span>
+        <span>✦ วัดพระศรีรัตนมหาธาตุ</span>
+        <span>✦ พระปรางค์สามยอด</span>
+        <span>✦ พระนารายณ์ราชนิเวศน์</span>
+        <span>✦ เขื่อนป่าสักชลสิทธิ์</span>
+        <span>✦ ทุ่งทานตะวันเขาจีนแล</span>
+        <span>✦ วัดพระศรีรัตนมหาธาตุ</span>
+      </div>
+    </div>
+  </section>
 
   <!-- 6. CAROUSEL -->
   <section class="carousel-section" aria-label="สถานที่แนะนำจังหวัดลพบุรี">
@@ -909,7 +1043,7 @@ tr:hover td {
   <section id="panel-search" class="filter-card" role="tabpanel" aria-labelledby="tab-search" style="display: none;">
     <h2>ค้นหาข้อมูลสำรวจ (กรองจากฐานข้อมูล)</h2>
 
-    <!-- 5. CHIP (ตัวกรองหมวดหมู่ด่วน) -->
+    <!-- 5. CHIP -->
     <div class="chip-bar">
       <span class="chip-label">หมวดหมู่ด่วน:</span>
       <button type="button" class="chip active" data-chip=""><span class="chip-check">✓</span>ทั้งหมด</button>
@@ -930,10 +1064,10 @@ tr:hover td {
       </div>
     </div>
 
-    <!-- 4. ACCORDION (ตัวกรองช่วงวันที่แบบพับ/กาง) -->
+    <!-- 4. ACCORDION (กรองตามวันที่จริง created_at) -->
     <div id="date-accordion" class="accordion">
       <button type="button" id="accordion-btn" class="accordion-trigger" aria-expanded="false">
-        <span>📅 ตัวกรองเพิ่มเติม: ช่วงวันที่บันทึกข้อมูล (created_at)</span>
+        <span>📅 กรองตามวันที่บันทึกข้อมูลจริง (created_at)</span>
         <span class="accordion-icon">▼</span>
       </button>
       <div class="accordion-panel">
@@ -973,6 +1107,7 @@ tr:hover td {
             <th>หมวดหมู่</th>
             <th>เขต/อำเภอ</th>
             <th>เวลาทำการ</th>
+            <th>วันที่บันทึก</th>
             <th>จัดการ</th>
           </tr>
         </thead>
@@ -980,7 +1115,7 @@ tr:hover td {
       </table>
     </div>
 
-    <!-- 7. STEPPER (กำหนดจำนวนแถวต่อหน้า) -->
+    <!-- 7. STEPPER -->
     <div class="table-footer">
       <div class="stepper-group">
         <span>แสดงหน้าละ</span>
@@ -1010,6 +1145,28 @@ const SUPABASE_KEY = "sb_publishable_iGqFVoIrE4Gew8gz7wCEUg_WsCVv3wb";
 const TABLE_NAME = "lopburi_places";
 
 // =====================================
+// PARALLAX HERO SCROLL EFFECT
+// =====================================
+const parallaxHero = document.getElementById("parallax-hero");
+const parallaxBg = document.getElementById("parallax-bg");
+const parallaxGrid = document.getElementById("parallax-grid");
+const parallaxOverlay = document.getElementById("parallax-overlay");
+
+function updateParallax() {
+  if (!parallaxHero) return;
+  const rect = parallaxHero.getBoundingClientRect();
+  const scrolled = -rect.top;
+  if (rect.bottom > 0 && rect.top < window.innerHeight) {
+    parallaxBg.style.transform = `translate3d(0, ${scrolled * 0.28}px, 0)`;
+    parallaxGrid.style.transform = `translate3d(0, ${scrolled * 0.16}px, 0)`;
+    parallaxOverlay.style.transform = `translate3d(0, ${scrolled * 0.08}px, 0)`;
+    parallaxOverlay.style.opacity = String(Math.max(0.25, 1 - Math.max(0, scrolled) / 320));
+  }
+}
+window.addEventListener("scroll", () => requestAnimationFrame(updateParallax), { passive: true });
+updateParallax();
+
+// =====================================
 // ELEMENTS
 // =====================================
 const tableBody = document.getElementById("table-body");
@@ -1020,36 +1177,27 @@ const errorMessage = document.getElementById("error-message");
 const errorDetail = document.getElementById("error-detail");
 const refreshButton = document.getElementById("refresh-button");
 
-// 1. Hamburger
 const hamburgerBtn = document.getElementById("hamburger-btn");
 const sideDrawer = document.getElementById("side-drawer");
 const drawerBackdrop = document.getElementById("drawer-backdrop");
 const closeDrawerBtn = document.getElementById("close-drawer-btn");
-
-// 2. Breadcrumb
 const crumbCurrent = document.getElementById("crumb-current");
 
-// 3. Segmented Control
 const segmentedControl = document.getElementById("segmented-control");
 const tabForm = document.getElementById("tab-form");
 const tabSearch = document.getElementById("tab-search");
 const panelForm = document.getElementById("panel-form");
 const panelSearch = document.getElementById("panel-search");
 
-// 4. Accordion
 const dateAccordion = document.getElementById("date-accordion");
 const accordionBtn = document.getElementById("accordion-btn");
-
-// 5. Chips
 const chipButtons = document.querySelectorAll(".chip");
 
-// 6. Carousel
 const carouselTrack = document.getElementById("carousel-track");
 const carouselDots = document.getElementById("carousel-dots");
 const carouselPrev = document.getElementById("carousel-prev");
 const carouselNext = document.getElementById("carousel-next");
 
-// 7. Stepper & Pagination
 const stepDec = document.getElementById("step-dec");
 const stepInc = document.getElementById("step-inc");
 const stepVal = document.getElementById("step-val");
@@ -1057,7 +1205,6 @@ const prevPageBtn = document.getElementById("prev-page-btn");
 const nextPageBtn = document.getElementById("next-page-btn");
 const pageIndicator = document.getElementById("page-indicator");
 
-// Form Elements
 const formTitle = document.getElementById("form-title");
 const placeForm = document.getElementById("place-form");
 const inputName = document.getElementById("input-name");
@@ -1068,7 +1215,6 @@ const openingHoursError = document.getElementById("opening-hours-error");
 const submitButton = document.getElementById("submit-button");
 const cancelEditButton = document.getElementById("cancel-edit-button");
 
-// Filter Elements
 const filterPlace = document.getElementById("filter-place");
 const filterProvince = document.getElementById("filter-province");
 const filterDateFrom = document.getElementById("filter-date-from");
@@ -1229,8 +1375,29 @@ nextPageBtn.addEventListener("click", () => {
 });
 
 // =====================================
-// HELPERS & 8. BADGE POP
+// HELPERS & DATE FORMATTER
 // =====================================
+function formatThaiDate(isoString) {
+  if (!isoString) return "-";
+  const date = new Date(isoString);
+  if (isNaN(date.getTime())) return "-";
+  return date.toLocaleDateString("th-TH", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric"
+  });
+}
+
+function toLocalDateStr(isoString) {
+  if (!isoString) return "";
+  const d = new Date(isoString);
+  if (isNaN(d.getTime())) return "";
+  const yyyy = d.getFullYear();
+  const mm = String(d.getMonth() + 1).padStart(2, "0");
+  const dd = String(d.getDate()).padStart(2, "0");
+  return `${yyyy}-${mm}-${dd}`;
+}
+
 function updateBadge(text) {
   rowCountText.textContent = text;
   rowCountBadge.classList.remove("badge-pop");
@@ -1304,7 +1471,7 @@ inputOpeningHours.addEventListener("input", () => {
 });
 
 // =====================================
-// 9. SKELETON & FETCH DATA
+// 9. SKELETON & FETCH DATA (เรียงตามวันที่จริง created_at)
 // =====================================
 function renderSkeleton() {
   const rows = Array.from({ length: pageSize }).map(() => `
@@ -1313,6 +1480,7 @@ function renderSkeleton() {
       <td><div class="skeleton-box" style="width: 60%;"></div></td>
       <td><div class="skeleton-box" style="width: 70%;"></div></td>
       <td><div class="skeleton-box" style="width: 55%;"></div></td>
+      <td><div class="skeleton-box" style="width: 65%;"></div></td>
       <td><div class="skeleton-box" style="width: 80%;"></div></td>
     </tr>
   `).join("");
@@ -1326,7 +1494,7 @@ async function fetchPlaces() {
   renderSkeleton();
 
   try {
-    const url = `${SUPABASE_REST_URL}${TABLE_NAME}?select=*&order=created_at.desc`;
+    const url = `${SUPABASE_REST_URL}${TABLE_NAME}?select=*&order=created_at.desc.nullslast`;
     const response = await fetch(url, {
       method: "GET",
       headers: getHeaders()
@@ -1342,11 +1510,11 @@ async function fetchPlaces() {
     currentPage = 1;
     applyFilters();
   } catch (err) {
-    showError("ไม่สามารถดึงข้อมูลจากฐานข้อมูลได้ กรุณาตรวจสอบการเชื่อมต่อหรือสิทธิ์การเข้าถึงตาราง", err.message);
+    showError("ไม่สามารถดึงข้อมูลจากฐานข้อมูลได้ (หากยังไม่ได้เพิ่มคอลัมน์ created_at กรุณารันคำสั่ง SQL ใน Supabase ก่อน)", err.message);
     updateBadge("เกิดข้อผิดพลาด");
     tableBody.innerHTML = `
       <tr>
-        <td colspan="5" class="empty-state">
+        <td colspan="6" class="empty-state">
           <span class="empty-icon">⚠️</span>
           <div>ไม่สามารถแสดงข้อมูลได้</div>
         </td>
@@ -1377,16 +1545,11 @@ function applyFilters() {
     if (provinceQuery && !locationText.includes(provinceQuery)) {
       return false;
     }
-    if ((dateFrom || dateTo) && item.created_at) {
-      const itemDate = new Date(item.created_at);
-      if (!isNaN(itemDate.getTime())) {
-        const yyyy = itemDate.getFullYear();
-        const mm = String(itemDate.getMonth() + 1).padStart(2, "0");
-        const dd = String(itemDate.getDate()).padStart(2, "0");
-        const itemDateStr = `${yyyy}-${mm}-${dd}`;
-        if (dateFrom && itemDateStr < dateFrom) return false;
-        if (dateTo && itemDateStr > dateTo) return false;
-      }
+    if (dateFrom || dateTo) {
+      const itemDateStr = toLocalDateStr(item.created_at);
+      if (!itemDateStr) return false;
+      if (dateFrom && itemDateStr < dateFrom) return false;
+      if (dateTo && itemDateStr > dateTo) return false;
     }
     return true;
   });
@@ -1429,11 +1592,11 @@ function renderTable() {
   if (filteredPlaces.length === 0) {
     tableBody.innerHTML = `
       <tr>
-        <td colspan="5" class="empty-state">
+        <td colspan="6" class="empty-state">
           <span class="empty-icon">${isFiltering ? "🔎" : "📭"}</span>
           <div><strong>${isFiltering ? "ไม่พบข้อมูลที่ตรงกับคำค้นหา" : "ยังไม่มีข้อมูลการสำรวจในระบบ"}</strong></div>
           <div style="font-size: 0.85rem; margin-top: 4px;">
-            ${isFiltering ? "ลองเปลี่ยนหมวดหมู่หรือกดล้างตัวกรองเพื่อดูข้อมูลทั้งหมด" : "เพิ่มสถานที่สำรวจใหม่จากฟอร์มด้านบนได้เลย"}
+            ${isFiltering ? "ลองเปลี่ยนช่วงวันที่ หมวดหมู่ หรือกดล้างตัวกรองเพื่อดูข้อมูลทั้งหมด" : "เพิ่มสถานที่สำรวจใหม่จากฟอร์มด้านบนได้เลย"}
           </div>
         </td>
       </tr>
@@ -1452,6 +1615,7 @@ function renderTable() {
       : "-";
     const district = escapeHtml(place.district || "-");
     const openingHours = escapeHtml(place.opening_hours || "-");
+    const createdDate = escapeHtml(formatThaiDate(place.created_at));
 
     return `
       <tr class="data-row" style="animation-delay: ${index * 45}ms;">
@@ -1459,6 +1623,7 @@ function renderTable() {
         <td>${category}</td>
         <td>${district}</td>
         <td>${openingHours}</td>
+        <td class="date-text">${createdDate}</td>
         <td>
           <div class="action-buttons">
             <button type="button" class="btn-edit" data-action="edit" data-id="${id}">แก้ไข</button>
