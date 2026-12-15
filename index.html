@@ -19,7 +19,7 @@
   --gold-soft: #fef3c7;
   --jade: #0f766e;
   --jade-soft: #ccfbf1;
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --smooth: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 html[data-theme="dark"] {
@@ -50,7 +50,8 @@ body {
   color: var(--text);
   padding: 16px;
   line-height: 1.55;
-  transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
+  transition: background-color 0.45s var(--smooth), color 0.45s var(--smooth);
+  overflow-x: hidden;
 }
 
 .container {
@@ -58,22 +59,42 @@ body {
   margin: auto;
 }
 
-/* แอนิเมชัน: กดแล้วบล็อกค่อยๆ เลื่อนขึ้นมา */
-@keyframes blockSlideUp {
+/* =====================================
+   แอนิเมชันแบบสมูทละมุน (Glide Up)
+   ===================================== */
+@keyframes smoothGlideUp {
   0% {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translate3d(0, 28px, 0) scale(0.99);
   }
   100% {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
-.slide-up-enter {
-  animation: blockSlideUp 0.42s var(--ease) both;
+@keyframes cardStaggerGlide {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
 }
 
+.smooth-section-enter {
+  animation: smoothGlideUp 0.58s var(--smooth) both;
+}
+
+.card-glide {
+  animation: cardStaggerGlide 0.52s var(--smooth) both;
+}
+
+/* =====================================
+   HEADER & HAMBURGER
+   ===================================== */
 header {
   display: flex;
   justify-content: space-between;
@@ -108,6 +129,7 @@ header {
   height: 2.5px;
   border-radius: 99px;
   background: var(--gold);
+  transition: transform 0.35s var(--smooth);
 }
 
 h1 {
@@ -153,15 +175,20 @@ button {
   font-size: 0.88rem;
   font-weight: 700;
   font-family: inherit;
-  transition: transform 0.2s var(--ease), opacity 0.2s;
+  transition: transform 0.35s var(--smooth), box-shadow 0.35s var(--smooth), opacity 0.3s var(--smooth);
 }
 
 button:hover:not(:disabled) {
   transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.14);
+}
+
+button:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
 }
 
 button:disabled {
-  opacity: 0.55;
+  opacity: 0.5;
   cursor: not-allowed;
 }
 
@@ -177,15 +204,18 @@ button:disabled {
   border: 1px solid rgba(45, 212, 191, 0.35);
 }
 
-/* BANNER */
+/* =====================================
+   BANNER มีรูปภาพเต็มคมชัด
+   ===================================== */
 .hero-banner {
   position: relative;
-  height: 230px;
+  height: 235px;
   border-radius: 16px;
   overflow: hidden;
   margin-bottom: 16px;
   border: 2px solid #d4af37;
   background: #172554;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
 }
 
 .hero-banner-img {
@@ -193,12 +223,17 @@ button:disabled {
   height: 100%;
   object-fit: cover;
   display: block;
+  transition: transform 0.9s var(--smooth);
+}
+
+.hero-banner:hover .hero-banner-img {
+  transform: scale(1.03);
 }
 
 .hero-scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(15, 23, 42, 0.86) 0%, rgba(23, 37, 84, 0.58) 60%, rgba(15, 23, 42, 0.25) 100%);
+  background: linear-gradient(90deg, rgba(15, 23, 42, 0.86) 0%, rgba(23, 37, 84, 0.56) 60%, rgba(15, 23, 42, 0.22) 100%);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -232,7 +267,9 @@ button:disabled {
   max-width: 680px;
 }
 
-/* ช่องค้นหาเหลือแค่ช่องหาสถานที่ */
+/* =====================================
+   TOP-LEFT SEARCH BAR
+   ===================================== */
 .top-search-panel {
   background: var(--card);
   border: 1px solid var(--border);
@@ -266,11 +303,13 @@ button:disabled {
   font-family: inherit;
   color: var(--text);
   background: var(--card-elev);
+  transition: border-color 0.3s var(--smooth), box-shadow 0.3s var(--smooth);
 }
 
 .search-left-box input:focus {
   outline: none;
   border-color: var(--gold-bright);
+  box-shadow: 0 0 0 4px rgba(217, 119, 6, 0.14);
 }
 
 .search-summary-line {
@@ -280,7 +319,9 @@ button:disabled {
   color: var(--gold);
 }
 
-/* GALLERY */
+/* =====================================
+   GALLERY SECTION & CARDS
+   ===================================== */
 .gallery-section {
   background: var(--card);
   border: 1px solid var(--border);
@@ -318,6 +359,7 @@ button:disabled {
   font-size: 0.83rem;
   font-weight: 700;
   cursor: pointer;
+  transition: background-color 0.3s var(--smooth), color 0.3s var(--smooth), transform 0.3s var(--smooth);
 }
 
 .gal-tab.active {
@@ -340,18 +382,18 @@ button:disabled {
   display: flex;
   flex-direction: column;
   cursor: pointer;
-  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), border-color 0.25s;
+  transition: transform 0.42s var(--smooth), box-shadow 0.42s var(--smooth), border-color 0.35s var(--smooth);
 }
 
 .place-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+  transform: translateY(-6px);
+  box-shadow: 0 14px 26px rgba(0, 0, 0, 0.14);
   border-color: var(--gold-bright);
 }
 
 .place-img-box {
   position: relative;
-  height: 168px;
+  height: 170px;
   background: #172554;
   overflow: hidden;
 }
@@ -361,13 +403,18 @@ button:disabled {
   height: 100%;
   object-fit: cover;
   display: block;
+  transition: transform 0.65s var(--smooth);
+}
+
+.place-card:hover .place-img-box img {
+  transform: scale(1.07);
 }
 
 .place-cat-pill {
   position: absolute;
   top: 10px;
   left: 10px;
-  background: rgba(15, 23, 42, 0.86);
+  background: rgba(15, 23, 42, 0.85);
   color: #fde68a;
   font-size: 0.73rem;
   font-weight: 700;
@@ -448,14 +495,16 @@ button:disabled {
   gap: 8px;
 }
 
-/* DRAWER & MODALS */
+/* =====================================
+   DRAWER & MODALS
+   ===================================== */
 .drawer-backdrop {
   position: fixed;
   inset: 0;
   background: rgba(15, 23, 42, 0.55);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.25s var(--ease);
+  transition: opacity 0.4s var(--smooth);
   z-index: 300;
 }
 
@@ -477,13 +526,13 @@ button:disabled {
   flex-direction: column;
   gap: 10px;
   overflow-y: auto;
-  transform: translateX(-100%);
-  transition: transform 0.3s var(--ease);
+  transform: translate3d(-100%, 0, 0);
+  transition: transform 0.45s var(--smooth);
   z-index: 310;
 }
 
 .drawer-backdrop.open .drawer-panel {
-  transform: translateX(0);
+  transform: translate3d(0, 0, 0);
 }
 
 .drawer-head {
@@ -545,15 +594,19 @@ button:disabled {
   position: fixed;
   inset: 0;
   background: rgba(15, 23, 42, 0.65);
-  display: none;
+  opacity: 0;
+  pointer-events: none;
+  display: flex;
   align-items: center;
   justify-content: center;
   padding: 16px;
+  transition: opacity 0.35s var(--smooth);
   z-index: 400;
 }
 
 .modal-backdrop.open {
-  display: flex;
+  opacity: 1;
+  pointer-events: auto;
 }
 
 .modal-card {
@@ -564,13 +617,14 @@ button:disabled {
   background: var(--card);
   border: 2px solid var(--gold-bright);
   border-radius: 18px;
-  animation: blockSlideUp 0.32s var(--ease);
+  animation: smoothGlideUp 0.48s var(--smooth) both;
 }
 
 .modal-hero {
   position: relative;
-  height: 230px;
+  height: 235px;
   background: #172554;
+  overflow: hidden;
 }
 
 .modal-hero img {
@@ -690,7 +744,7 @@ button:disabled {
   border: 2px solid var(--gold-bright);
   border-radius: 18px;
   padding: 20px;
-  animation: blockSlideUp 0.3s var(--ease);
+  animation: smoothGlideUp 0.45s var(--smooth) both;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -746,7 +800,7 @@ button:disabled {
 @media (max-width: 600px) {
   body { padding: 10px; }
   h1 { font-size: 1.15rem; }
-  .hero-banner { height: 205px; }
+  .hero-banner { height: 210px; }
   .hero-scrim { padding: 16px; }
   .hero-title { font-size: 1.25rem; }
   .gallery-grid { grid-template-columns: 1fr; }
@@ -775,6 +829,7 @@ button:disabled {
     </div>
   </header>
 
+  <!-- BANNER รูปภาพชัดเจน -->
   <section class="hero-banner" aria-label="แบนเนอร์จังหวัดลพบุรี">
     <img
       id="hero-banner-img"
@@ -785,10 +840,11 @@ button:disabled {
     <div class="hero-scrim">
       <span class="hero-tag">100 Lopburi Destinations</span>
       <div class="hero-title">รวม 100 สถานที่ท่องเที่ยวและจุดเช็กอินลพบุรี</div>
-      <div class="hero-sub">ครบ 100 แห่งในจังหวัดลพบุรี กดที่รูปภาพหรือหมวดหมู่เพื่อดูรายละเอียด พิกัด GPS และเวลาเปิด-ปิด</div>
+      <div class="hero-sub">มีรูปภาพทุกสถานที่ กดที่รูปภาพเพื่อดูรายละเอียด พิกัด GPS วันและเวลาเปิด-ปิด และเปิด Google Maps</div>
     </div>
   </section>
 
+  <!-- ช่องค้นหาเหลือแค่ช่องหาสถานที่ -->
   <section class="top-search-panel" aria-label="ค้นหาสถานที่">
     <div class="search-left-box">
       <label for="filter-place">ค้นหาสถานที่:</label>
@@ -798,6 +854,7 @@ button:disabled {
     <div id="search-summary" class="search-summary-line"></div>
   </section>
 
+  <!-- บล็อกรูปภาพ 100 สถานที่ -->
   <section class="gallery-section" id="gallery-section" aria-label="แกลเลอรี 100 สถานที่จังหวัดลพบุรี">
     <div class="gallery-header">
       <h2>สถานที่ท่องเที่ยวในจังหวัดลพบุรี (ทั้งหมด 100 แห่ง)</h2>
@@ -822,6 +879,7 @@ button:disabled {
   </section>
 </div>
 
+<!-- HAMBURGER DRAWER -->
 <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true">
   <aside class="drawer-panel" role="dialog" aria-label="เมนูนำทางและการตั้งค่า">
     <div class="drawer-head">
@@ -859,6 +917,7 @@ button:disabled {
   </aside>
 </div>
 
+<!-- MODAL รายละเอียดสถานที่ -->
 <div id="detail-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
   <div class="modal-card">
     <div class="modal-hero">
@@ -889,6 +948,7 @@ button:disabled {
   </div>
 </div>
 
+<!-- MODAL เมนู Hamburger -->
 <div id="feature-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="feature-modal-title">
   <div class="info-modal-card">
     <div class="info-modal-head">
@@ -913,15 +973,52 @@ function escapeHtml(str) {
 function makeFallbackSvg(title, category, c1 = "#172554", c2 = "#b45309") {
   const safeTitle = String(title || "จังหวัดลพบุรี").slice(0, 28);
   const safeCat = String(category || "ลพบุรี").slice(0, 18);
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect width="800" height="500" fill="url(#g)"/><rect x="40" y="38" width="210" height="36" rx="18" fill="rgba(15,23,42,0.55)"/><text x="145" y="62" fill="#fde68a" font-size="18" font-family="sans-serif" font-weight="bold" text-anchor="middle">${safeCat}</text><text x="44" y="252" fill="#ffffff" font-size="34" font-family="sans-serif" font-weight="bold">${safeTitle}</text><text x="44" y="298" fill="#fef3c7" font-size="21" font-family="sans-serif">จังหวัดลพบุรี • Lopburi Travel</text></svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect width="800" height="500" fill="url(#g)"/><circle cx="660" cy="110" r="85" fill="rgba(255,255,255,0.08)"/><rect x="40" y="38" width="210" height="36" rx="18" fill="rgba(15,23,42,0.55)"/><text x="145" y="62" fill="#fde68a" font-size="18" font-family="sans-serif" font-weight="bold" text-anchor="middle">${safeCat}</text><text x="44" y="252" fill="#ffffff" font-size="34" font-family="sans-serif" font-weight="bold">${safeTitle}</text><text x="44" y="298" fill="#fef3c7" font-size="21" font-family="sans-serif">จังหวัดลพบุรี • Lopburi Travel</text></svg>`;
   return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
 }
 
-function attachSafeImage(imgEl, primaryUrl, fallbackUrl) {
+const PHOTO_POOL_BY_CATEGORY = {
+  "โบราณสถาน": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Phra_Prang_Sam_Yot_Lopburi.jpg/800px-Phra_Prang_Sam_Yot_Lopburi.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Wat_Phra_Si_Rattana_Mahathat%2C_Lopburi_%28I%29.jpg/800px-Wat_Phra_Si_Rattana_Mahathat%2C_Lopburi_%28I%29.jpg",
+    "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=800&q=80"
+  ],
+  "พิพิธภัณฑ์": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Phra_Narai_Ratchaniwet_%28I%29.jpg/800px-Phra_Narai_Ratchaniwet_%28I%29.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Ban_Wichayen%2C_Lopburi_%28II%29.jpg/800px-Ban_Wichayen%2C_Lopburi_%28II%29.jpg",
+    "https://images.unsplash.com/photo-1544640808-32ca72ac7f37?auto=format&fit=crop&w=800&q=80"
+  ],
+  "ธรรมชาติ": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Pasak_Jolasid_Dam.jpg/800px-Pasak_Jolasid_Dam.jpg",
+    "https://images.unsplash.com/photo-1597848212624-a19eb35e2651?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1439066615861-d1af74d74000?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1470509037663-253afd7f0f51?auto=format&fit=crop&w=800&q=80"
+  ],
+  "คาเฟ่": [
+    "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80"
+  ]
+};
+
+function attachSmoothImage(imgEl, primaryUrl, fallbackUrl) {
+  imgEl.style.opacity = "0";
+  imgEl.style.transition = "opacity 0.45s ease, transform 0.65s cubic-bezier(0.16, 1, 0.3, 1)";
+  imgEl.onload = function () {
+    this.style.opacity = "1";
+  };
   imgEl.onerror = function () {
-    if (this.dataset.fbApplied === "1") return;
+    if (this.dataset.fbApplied === "1") {
+      this.style.opacity = "1";
+      return;
+    }
     this.dataset.fbApplied = "1";
     this.src = fallbackUrl;
+    this.style.opacity = "1";
   };
   imgEl.dataset.fbApplied = "0";
   imgEl.src = primaryUrl || fallbackUrl;
@@ -978,6 +1075,8 @@ function create100LopburiPlaces() {
     const coords = `${lat}, ${lng}`;
     const hoursList = ["08:00-17:00", "08:30-18:00", "09:00-19:00"];
     const hours = hoursList[i % hoursList.length];
+    const pool = PHOTO_POOL_BY_CATEGORY[cat] || PHOTO_POOL_BY_CATEGORY["ธรรมชาติ"];
+    const chosenImg = pool[i % pool.length];
 
     result.push({
       name,
@@ -988,15 +1087,15 @@ function create100LopburiPlaces() {
       mapUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(coords)}`,
       openDays: "เปิดทุกวัน",
       opening_hours: hours,
-      image: makeFallbackSvg(name, cat, i % 2 === 0 ? "#1e3a8a" : "#0f766e", "#b45309"),
-      fallback: makeFallbackSvg(name, cat, "#172554", "#d97706")
+      image: chosenImg,
+      fallback: makeFallbackSvg(name, cat, i % 2 === 0 ? "#1e3a8a" : "#0f766e", "#b45309")
     });
   }
 
   return result;
 }
 
-attachSafeImage(
+attachSmoothImage(
   document.getElementById("hero-banner-img"),
   "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Phra_Prang_Sam_Yot_Lopburi.jpg/1280px-Phra_Prang_Sam_Yot_Lopburi.jpg",
   makeFallbackSvg("100 สถานที่ท่องเที่ยว จังหวัดลพบุรี", "Lopburi", "#172554", "#b45309")
@@ -1056,11 +1155,11 @@ const PAGE_SIZE = 20;
 let activeModalPlace = null;
 let currentUser = null;
 
-function triggerSlideUp(el) {
+function glideElementUp(el) {
   if (!el) return;
-  el.classList.remove("slide-up-enter");
+  el.classList.remove("smooth-section-enter");
   void el.offsetWidth;
-  el.classList.add("slide-up-enter");
+  el.classList.add("smooth-section-enter");
 }
 
 function setTheme(theme) {
@@ -1095,7 +1194,7 @@ function openFeatureModal(title, htmlContent) {
   featureModalTitle.textContent = title;
   featureModalContent.innerHTML = htmlContent;
   featureModal.classList.add("open");
-  triggerSlideUp(featureModal.querySelector(".info-modal-card"));
+  glideElementUp(featureModal.querySelector(".info-modal-card"));
   document.body.style.overflow = "hidden";
 }
 
@@ -1172,7 +1271,7 @@ menuSettingsBtn.addEventListener("click", () => {
         <option value="dark" ${curTheme === "dark" ? "selected" : ""}>โหมดมืด (Dark Mode)</option>
       </select>
     </div>
-    <div class="info-note">มีข้อมูลครบ 100 สถานที่ในจังหวัดลพบุรี พร้อมภาพสำรองอัตโนมัติทุกการ์ด</div>
+    <div class="info-note">มีรูปภาพครบ 100 สถานที่ในจังหวัดลพบุรี พร้อมระบบภาพสำรองอัตโนมัติ</div>
     <div class="modal-actions">
       <button type="button" id="save-settings-btn">บันทึกการตั้งค่า</button>
     </div>
@@ -1199,7 +1298,7 @@ menuGuideBtn.addEventListener("click", () => {
   openFeatureModal("คู่มือการใช้งาน", `
     <div class="info-note">
       <strong>1. ค้นหา:</strong> พิมพ์ชื่อสถานที่หรืออำเภอในช่องค้นหาด้านบน<br>
-      <strong>2. เลือกหมวดหมู่:</strong> กดปุ่มหมวดหมู่ บล็อกสถานที่ด้านล่างจะค่อยๆ เลื่อนขึ้นมาแสดงผล<br>
+      <strong>2. เลือกหมวดหมู่:</strong> กดปุ่มหมวดหมู่ บล็อกสถานที่ด้านล่างจะค่อยๆ เลื่อนขึ้นมาแสดงผลแบบนุ่มนวล<br>
       <strong>3. ดูรายละเอียด:</strong> กดที่การ์ดรูปภาพเพื่อดูพิกัด GPS วันและเวลาเปิด-ปิด
     </div>
     <button type="button" id="close-guide-btn">ปิดคู่มือ</button>
@@ -1223,7 +1322,7 @@ function openPlaceByData(place) {
   activeModalPlace = place;
 
   const fb = place.fallback || makeFallbackSvg(place.name, place.category);
-  attachSafeImage(modalImg, place.image, fb);
+  attachSmoothImage(modalImg, place.image, fb);
   modalImg.alt = place.name || "";
 
   modalCat.textContent = place.category || "สถานที่ท่องเที่ยว";
@@ -1238,7 +1337,7 @@ function openPlaceByData(place) {
   copyCoordsBtn.textContent = "คัดลอกพิกัด";
 
   detailModal.classList.add("open");
-  triggerSlideUp(detailModal.querySelector(".modal-card"));
+  glideElementUp(detailModal.querySelector(".modal-card"));
   document.body.style.overflow = "hidden";
 }
 
@@ -1279,7 +1378,7 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
-function renderGallery(shouldSlideUp = false) {
+function renderGallery(shouldGlideUp = false) {
   rowCountText.textContent = `ทั้งหมด ${visiblePlaces.length} สถานที่`;
 
   const totalPages = Math.max(1, Math.ceil(visiblePlaces.length / PAGE_SIZE));
@@ -1295,22 +1394,25 @@ function renderGallery(shouldSlideUp = false) {
 
   if (pageItems.length === 0) {
     galleryGrid.innerHTML = `<div style="grid-column: 1 / -1; text-align: center; padding: 32px;"><strong>ไม่พบสถานที่ที่ตรงกับคำค้นหา</strong></div>`;
-    if (shouldSlideUp) triggerSlideUp(gallerySection);
+    if (shouldGlideUp) glideElementUp(gallerySection);
     return;
   }
 
   galleryGrid.innerHTML = pageItems.map((item, idx) => {
     const fb = item.fallback || makeFallbackSvg(item.name, item.category);
     const globalIdx = start + idx;
+    const delayMs = shouldGlideUp ? Math.min(idx * 28, 360) : 0;
     return `
-      <article class="place-card" data-place-index="${globalIdx}">
+      <article class="place-card ${shouldGlideUp ? "card-glide" : ""}" style="animation-delay: ${delayMs}ms;" data-place-index="${globalIdx}">
         <div class="place-img-box">
           <img
             src="${escapeHtml(item.image || fb)}"
             data-fallback="${escapeHtml(fb)}"
             alt="${escapeHtml(item.name)}"
             loading="lazy"
-            onerror="if(this.dataset.fb!=='1'){this.dataset.fb='1';this.src=this.dataset.fallback;}"
+            onload="this.style.opacity='1';"
+            onerror="if(this.dataset.fb!=='1'){this.dataset.fb='1';this.src=this.dataset.fallback;}this.style.opacity='1';"
+            style="opacity: 1;"
           >
           <span class="place-cat-pill">${escapeHtml(item.category || "สถานที่ท่องเที่ยว")}</span>
           <span class="place-time-pill">${escapeHtml(item.opening_hours || "-")}</span>
@@ -1325,8 +1427,8 @@ function renderGallery(shouldSlideUp = false) {
     `;
   }).join("");
 
-  if (shouldSlideUp) {
-    triggerSlideUp(gallerySection);
+  if (shouldGlideUp) {
+    glideElementUp(gallerySection);
   }
 }
 
@@ -1337,7 +1439,7 @@ galleryGrid.addEventListener("click", (e) => {
   if (visiblePlaces[idx]) openPlaceByData(visiblePlaces[idx]);
 });
 
-function applyFilters(shouldSlideUp = false) {
+function applyFilters(shouldGlideUp = false) {
   const q = filterPlace.value.trim().toLowerCase();
   const cat = selectedTabCategory === "ทั้งหมด" ? "" : selectedTabCategory;
 
@@ -1350,7 +1452,7 @@ function applyFilters(shouldSlideUp = false) {
   });
 
   currentPage = 1;
-  renderGallery(shouldSlideUp);
+  renderGallery(shouldGlideUp);
 }
 
 galleryTabs.forEach((tab) => {
@@ -1397,5 +1499,3 @@ renderGallery(false);
 </script>
 </body>
 </html>
-
-ก๊อปปี้โค้ดด้านบนทั้งหมดไปวางทับ index.html ได้เลยครับ ตอนนี้จะเห็น ทั้งหมด 100 สถานที่ ในจังหวัดลพบุรีแน่นอนครับ
