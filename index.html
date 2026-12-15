@@ -3,18 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>รายการข้อมูลการสำรวจสถานที่ - จังหวัดลพบุรี</title>
+<title>รายการข้อมูลการสำรวจสถานที่ - ลพบุรี</title>
 <style>
 :root {
-  --bg: #f8f5ee;
-  --card: #fffdf9;
+  --bg: #f4f6f9;
+  --card: #ffffff;
   --text: #1e293b;
-  --muted: #645d50;
-  --border: #e5d8b8;
-  --primary: #1e3a8a;
-  --gold: #b45309;
-  --gold-bright: #d97706;
-  --gold-soft: #fef3c7;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --primary: #2563eb;
+  --primary-soft: #eff6ff;
   --error-bg: #fef2f2;
   --error-border: #f87171;
   --error-text: #991b1b;
@@ -36,126 +34,6 @@ body {
 .container {
   max-width: 1200px;
   margin: auto;
-  animation: pageEnter 0.45s var(--ease) both;
-}
-@keyframes pageEnter {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* =====================================
-   PARALLAX HERO BANNER WITH IMAGE BOX
-   ===================================== */
-.parallax-hero {
-  position: relative;
-  height: 245px;
-  border-radius: 16px;
-  overflow: hidden;
-  margin-bottom: 16px;
-  border: 2px solid #d4af37;
-  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.16);
-  background: linear-gradient(135deg, #172554 0%, #1e3a8a 55%, #78350f 100%);
-}
-.parallax-bg {
-  position: absolute;
-  inset: -45px 0;
-  will-change: transform;
-  transform: translate3d(0, 0, 0);
-}
-.hero-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  opacity: 0.52;
-  animation: kenBurns 18s ease-in-out infinite alternate;
-}
-@keyframes kenBurns {
-  0% { transform: scale(1); }
-  100% { transform: scale(1.08); }
-}
-.parallax-grid-layer {
-  position: absolute;
-  inset: -40px 0;
-  background:
-    radial-gradient(rgba(253, 230, 138, 0.22) 1.2px, transparent 1.2px),
-    linear-gradient(180deg, rgba(15, 23, 42, 0.42) 0%, rgba(15, 23, 42, 0.72) 100%);
-  background-size: 24px 24px, 100% 100%;
-  will-change: transform;
-  pointer-events: none;
-}
-.parallax-overlay {
-  position: relative;
-  z-index: 2;
-  height: calc(100% - 34px);
-  padding: 20px 24px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  will-change: transform, opacity;
-}
-.parallax-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  width: fit-content;
-  background: rgba(251, 191, 36, 0.2);
-  backdrop-filter: blur(6px);
-  color: #fde68a;
-  border: 1px solid rgba(253, 230, 138, 0.45);
-  padding: 4px 12px;
-  border-radius: 999px;
-  font-size: 0.8rem;
-  font-weight: 700;
-  margin-bottom: 8px;
-  animation: gentleFloat 3.6s ease-in-out infinite;
-}
-@keyframes gentleFloat {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-3px); }
-}
-.parallax-title {
-  color: #fffbeb;
-  font-size: 1.65rem;
-  font-weight: 800;
-  line-height: 1.25;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
-}
-.parallax-sub {
-  color: #fef3c7;
-  font-size: 0.92rem;
-  margin-top: 4px;
-}
-
-.hero-marquee {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 34px;
-  background: rgba(255, 253, 249, 0.95);
-  color: var(--gold);
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-  border-top: 1px solid var(--border);
-  z-index: 3;
-  font-size: 0.82rem;
-  font-weight: 700;
-}
-.marquee-track {
-  display: flex;
-  white-space: nowrap;
-  gap: 28px;
-  padding-left: 28px;
-  animation: marqueeScroll 22s linear infinite;
-}
-.hero-marquee:hover .marquee-track {
-  animation-play-state: paused;
-}
-@keyframes marqueeScroll {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
 }
 
 /* =====================================
@@ -177,7 +55,7 @@ body {
   transition: background 0.2s, transform 0.15s;
 }
 .hamburger-btn:hover {
-  background: var(--gold-soft);
+  background: #f8fafc;
 }
 .hamburger-btn span {
   display: block;
@@ -236,7 +114,6 @@ body {
   padding-bottom: 12px;
   border-bottom: 1px solid var(--border);
   font-weight: 700;
-  color: var(--gold);
 }
 .drawer-item {
   background: transparent;
@@ -245,12 +122,11 @@ body {
   padding: 10px 12px;
   border-radius: 8px;
   font-weight: 500;
-  transition: background 0.2s, color 0.2s, transform 0.2s;
+  transition: background 0.2s, color 0.2s;
 }
 .drawer-item:hover {
-  background: var(--gold-soft);
-  color: var(--gold);
-  transform: translateX(4px);
+  background: var(--primary-soft);
+  color: var(--primary);
 }
 
 /* =====================================
@@ -272,7 +148,6 @@ header {
 h1 {
   font-size: 1.45rem;
   font-weight: 700;
-  color: var(--primary);
 }
 .header-actions {
   display: flex;
@@ -286,7 +161,7 @@ h1 {
   gap: 6px;
   font-size: 0.875rem;
   font-weight: 600;
-  color: var(--gold);
+  color: var(--primary);
   background: var(--card);
   padding: 6px 14px;
   border-radius: 999px;
@@ -330,11 +205,11 @@ h1 {
   transition: color 0.2s;
 }
 .breadcrumb span.crumb-link:hover {
-  color: var(--gold);
+  color: var(--primary);
   text-decoration: underline;
 }
 .breadcrumb .sep {
-  color: var(--gold-bright);
+  color: #94a3b8;
   font-weight: 700;
 }
 .breadcrumb .current {
@@ -343,16 +218,15 @@ h1 {
 }
 
 /* =====================================
-   6. CAROUSEL WITH IMAGE BOXES
+   6. CAROUSEL (สถานที่แนะนำลพบุรี)
    ===================================== */
 .carousel-section {
   background: var(--card);
   border: 1px solid var(--border);
-  border-top: 3px solid var(--gold-bright);
   border-radius: 12px;
   padding: 14px 16px;
   margin-bottom: 16px;
-  box-shadow: 0 2px 6px rgba(180, 83, 9, 0.06);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
 }
 .carousel-top {
   display: flex;
@@ -362,7 +236,7 @@ h1 {
 }
 .carousel-top h2 {
   font-size: 0.95rem;
-  color: var(--gold);
+  color: var(--muted);
 }
 .carousel-controls {
   display: flex;
@@ -374,8 +248,8 @@ h1 {
   height: 30px;
   padding: 0;
   border-radius: 50%;
-  background: var(--gold-soft);
-  color: var(--gold);
+  background: #f1f5f9;
+  color: var(--text);
   font-weight: 700;
   display: inline-flex;
   align-items: center;
@@ -383,8 +257,8 @@ h1 {
   transition: background 0.2s, transform 0.15s;
 }
 .carousel-nav:hover {
-  background: #fde68a;
-  transform: scale(1.08);
+  background: #e2e8f0;
+  transform: scale(1.06);
 }
 .carousel-viewport {
   overflow: hidden;
@@ -392,49 +266,23 @@ h1 {
 }
 .carousel-track {
   display: flex;
-  transition: transform 0.5s var(--ease);
+  transition: transform 0.45s var(--ease);
 }
 .carousel-slide {
   min-width: 100%;
-  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
-  border: 1px solid #f3d68a;
+  background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
+  border: 1px solid #dbeafe;
   border-radius: 10px;
-  padding: 12px 14px;
+  padding: 14px 16px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   flex-wrap: wrap;
-}
-.slide-main {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  flex: 1;
-  min-width: 240px;
-}
-.slide-thumb-box {
-  width: 84px;
-  height: 62px;
-  border-radius: 8px;
-  overflow: hidden;
-  border: 1px solid #e5c470;
-  background: linear-gradient(135deg, #1e3a8a, #b45309);
-  flex-shrink: 0;
-}
-.slide-thumb-box img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.35s var(--ease);
-}
-.carousel-slide:hover .slide-thumb-box img {
-  transform: scale(1.08);
 }
 .slide-info h3 {
   font-size: 1.05rem;
-  color: var(--primary);
+  color: #1e3a8a;
   margin-bottom: 2px;
 }
 .slide-info p {
@@ -451,14 +299,14 @@ h1 {
   width: 8px;
   height: 8px;
   border-radius: 999px;
-  background: #e5d8b8;
+  background: #cbd5e1;
   border: none;
   padding: 0;
   transition: width 0.3s var(--ease), background 0.3s;
 }
 .carousel-dot.active {
   width: 22px;
-  background: var(--gold-bright);
+  background: var(--primary);
 }
 
 /* =====================================
@@ -468,7 +316,7 @@ h1 {
   position: relative;
   display: inline-grid;
   grid-template-columns: 1fr 1fr;
-  background: #efe4c8;
+  background: #e2e8f0;
   padding: 4px;
   border-radius: 12px;
   margin-bottom: 14px;
@@ -481,7 +329,7 @@ h1 {
   height: calc(100% - 8px);
   background: var(--card);
   border-radius: 9px;
-  box-shadow: 0 2px 6px rgba(180, 83, 9, 0.12);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
   transition: transform 0.32s var(--ease);
 }
 .segmented-wrap[data-active="search"] .segmented-slider {
@@ -498,25 +346,22 @@ h1 {
   transition: color 0.25s;
 }
 .seg-btn.active {
-  color: var(--gold);
+  color: var(--primary);
 }
 
 /* =====================================
    FORM & FILTER CARDS
    ===================================== */
 button {
-  background: linear-gradient(135deg, var(--gold), var(--gold-bright));
-  color: #fffbeb;
+  background: var(--primary);
+  color: white;
   border: none;
   padding: 9px 16px;
   border-radius: 8px;
   cursor: pointer;
   font-size: 0.9rem;
   font-family: inherit;
-  transition: opacity 0.2s, transform 0.15s, box-shadow 0.2s;
-}
-button:hover:not(:disabled) {
-  box-shadow: 0 4px 12px rgba(180, 83, 9, 0.22);
+  transition: opacity 0.2s, transform 0.15s;
 }
 button:active:not(:disabled) {
   transform: scale(0.97);
@@ -533,18 +378,18 @@ button:disabled {
   border-radius: 12px;
   padding: 16px;
   margin-bottom: 16px;
-  box-shadow: 0 2px 6px rgba(180, 83, 9, 0.05);
-  animation: panelFade 0.35s var(--ease);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  animation: panelFade 0.3s var(--ease);
 }
 @keyframes panelFade {
-  from { opacity: 0; transform: translateY(8px); }
+  from { opacity: 0; transform: translateY(6px); }
   to { opacity: 1; transform: translateY(0); }
 }
 .form-card h2,
 .filter-card h2 {
   font-size: 1.05rem;
   margin-bottom: 12px;
-  color: var(--primary);
+  color: var(--text);
 }
 .form-grid {
   display: grid;
@@ -581,8 +426,8 @@ button:disabled {
 }
 .form-group input:focus {
   outline: none;
-  border-color: var(--gold-bright);
-  box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.15);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
 }
 .form-group input.input-invalid {
   border-color: var(--error-border);
@@ -601,9 +446,8 @@ button:disabled {
   gap: 8px;
 }
 .btn-cancel {
-  background: #f3ead3;
-  color: #4a3f2d;
-  border: 1px solid var(--border);
+  background: #e2e8f0;
+  color: #334155;
 }
 
 /* =====================================
@@ -627,8 +471,8 @@ button:disabled {
   gap: 6px;
   padding: 5px 13px;
   border-radius: 999px;
-  background: #faf3e0;
-  color: #4a3f2d;
+  background: #f1f5f9;
+  color: #334155;
   border: 1px solid var(--border);
   font-size: 0.84rem;
   font-weight: 600;
@@ -636,13 +480,12 @@ button:disabled {
   transition: all 0.25s var(--ease);
 }
 .chip:hover {
-  background: #f2e4c2;
-  transform: translateY(-1px);
+  background: #e2e8f0;
 }
 .chip.active {
-  background: var(--gold-soft);
-  color: var(--gold);
-  border-color: var(--gold-bright);
+  background: #dcfce7;
+  color: #166534;
+  border-color: #86efac;
   transform: translateY(-1px);
 }
 .chip-check {
@@ -658,13 +501,13 @@ button:disabled {
 }
 
 /* =====================================
-   4. ACCORDION (ตัวช่วยกรองอำเภอแบบพับได้)
+   4. ACCORDION (ตัวกรองวันที่แบบพับได้)
    ===================================== */
 .accordion {
   border: 1px solid var(--border);
   border-radius: 10px;
   overflow: hidden;
-  background: #fdf8ec;
+  background: #f8fafc;
 }
 .accordion-trigger {
   width: 100%;
@@ -679,13 +522,12 @@ button:disabled {
   border-radius: 0;
 }
 .accordion-trigger:hover {
-  background: var(--gold-soft);
-  box-shadow: none;
+  background: #f1f5f9;
 }
 .accordion-icon {
   transition: transform 0.3s var(--ease);
   font-size: 0.8rem;
-  color: var(--gold);
+  color: var(--muted);
 }
 .accordion.open .accordion-icon {
   transform: rotate(180deg);
@@ -705,9 +547,9 @@ button:disabled {
   padding: 12px 14px;
   border-top: 1px solid var(--border);
   background: #fff;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
 }
 
 .filter-footer {
@@ -739,7 +581,6 @@ button:disabled {
   border-radius: 10px;
   margin-bottom: 16px;
   overflow-wrap: anywhere;
-  animation: panelFade 0.25s var(--ease);
 }
 #error-panel h2 {
   font-size: 1rem;
@@ -762,10 +603,9 @@ button:disabled {
 .table-card {
   background: var(--card);
   border: 1px solid var(--border);
-  border-top: 3px solid var(--primary);
   border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0 2px 6px rgba(180, 83, 9, 0.05);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
 }
 .table-scroll {
   overflow-x: auto;
@@ -778,13 +618,13 @@ table {
 th, td {
   padding: 13px 14px;
   text-align: left;
-  border-bottom: 1px solid #f0e4c4;
+  border-bottom: 1px solid var(--border);
   vertical-align: middle;
   overflow-wrap: anywhere;
 }
 th {
-  background: #fdf6e4;
-  color: var(--gold);
+  background: #f8fafc;
+  color: var(--muted);
   font-size: 0.9rem;
 }
 th:nth-child(1), td:nth-child(1) { width: 26%; }
@@ -799,11 +639,11 @@ tbody tr.data-row {
   animation: rowFadeIn 0.35s var(--ease) both;
 }
 @keyframes rowFadeIn {
-  from { opacity: 0; transform: translateY(8px); }
+  from { opacity: 0; transform: translateY(6px); }
   to { opacity: 1; transform: translateY(0); }
 }
 tr:hover td {
-  background: #fffbeb;
+  background: #f8fafc;
 }
 .action-buttons {
   display: flex;
@@ -811,7 +651,7 @@ tr:hover td {
   gap: 6px;
 }
 .btn-edit {
-  background: var(--primary);
+  background: #0284c7;
   padding: 6px 10px;
   font-size: 0.82rem;
 }
@@ -822,9 +662,8 @@ tr:hover td {
 }
 .badge {
   display: inline-block;
-  background: var(--gold-soft);
-  color: var(--gold);
-  border: 1px solid #f3d68a;
+  background: #eff6ff;
+  color: #1d4ed8;
   padding: 3px 10px;
   border-radius: 999px;
   font-size: 0.82rem;
@@ -835,7 +674,7 @@ tr:hover td {
 .skeleton-box {
   height: 16px;
   border-radius: 6px;
-  background: linear-gradient(90deg, #f1e5c6 25%, #fffbeb 50%, #f1e5c6 75%);
+  background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
   background-size: 200% 100%;
   animation: shimmer 1.4s infinite linear;
 }
@@ -871,7 +710,7 @@ tr:hover td {
   flex-wrap: wrap;
   gap: 12px;
   padding: 12px 16px;
-  background: #fdf6e4;
+  background: #f8fafc;
   border-top: 1px solid var(--border);
 }
 .stepper-group {
@@ -899,14 +738,13 @@ tr:hover td {
   font-size: 0.95rem;
 }
 .stepper button:hover:not(:disabled) {
-  background: var(--gold-soft);
-  box-shadow: none;
+  background: #f1f5f9;
 }
 .stepper-value {
   min-width: 34px;
   text-align: center;
   font-weight: 700;
-  color: var(--gold);
+  color: var(--primary);
   display: inline-block;
 }
 .stepper-bump {
@@ -931,8 +769,7 @@ tr:hover td {
   border: 1px solid var(--border);
 }
 .page-nav button:hover:not(:disabled) {
-  background: var(--gold-soft);
-  box-shadow: none;
+  background: #f1f5f9;
 }
 
 @media (max-width: 900px) {
@@ -941,9 +778,7 @@ tr:hover td {
 @media (max-width: 600px) {
   body { padding: 10px; }
   h1 { font-size: 1.15rem; }
-  .parallax-hero { height: 215px; }
-  .parallax-title { font-size: 1.3rem; }
-  .form-grid, .filter-grid-main { grid-template-columns: 1fr; }
+  .form-grid, .filter-grid-main, .accordion-content { grid-template-columns: 1fr; }
   th, td { padding: 10px 8px; font-size: 0.82rem; }
 }
 </style>
@@ -965,6 +800,7 @@ tr:hover td {
 <div class="container">
   <header>
     <div class="header-left">
+      <!-- 1. HAMBURGER BUTTON -->
       <button id="hamburger-btn" class="hamburger-btn" type="button" aria-label="เปิดเมนู">
         <span></span>
         <span></span>
@@ -973,6 +809,7 @@ tr:hover td {
       <h1>รายการข้อมูลการสำรวจ</h1>
     </div>
     <div class="header-actions">
+      <!-- 8. BADGE -->
       <span id="row-count" class="status-badge">
         <span class="dot"></span>
         <span id="row-count-text">กำลังโหลด...</span>
@@ -990,42 +827,10 @@ tr:hover td {
     <span class="current" id="crumb-current">เพิ่ม / แก้ไขข้อมูล</span>
   </nav>
 
-  <!-- PARALLAX HERO BANNER WITH IMAGE BOX -->
-  <section id="parallax-hero" class="parallax-hero" aria-label="แบนเนอร์สำรวจจังหวัดลพบุรี">
-    <div id="parallax-bg" class="parallax-bg">
-      <img
-        class="hero-img"
-        src="https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=1400&q=80"
-        alt="ภาพบรรยากาศโบราณสถานและสถาปัตยกรรมไทย"
-        onerror="this.style.display='none';"
-      >
-    </div>
-    <div id="parallax-grid" class="parallax-grid-layer"></div>
-    <div id="parallax-overlay" class="parallax-overlay">
-      <span class="parallax-tag">✦ Lopburi Field Survey</span>
-      <div class="parallax-title">สำรวจสถานที่ท่องเที่ยว &amp; จุดเช็กอินลพบุรี</div>
-      <div class="parallax-sub">บันทึกเวลาเปิด-ปิด หมวดหมู่ และพิกัดอำเภอแบบเรียลไทม์</div>
-    </div>
-    <div class="hero-marquee" aria-hidden="true">
-      <div class="marquee-track">
-        <span>❖ พระปรางค์สามยอด</span>
-        <span>❖ พระนารายณ์ราชนิเวศน์</span>
-        <span>❖ เขื่อนป่าสักชลสิทธิ์</span>
-        <span>❖ ทุ่งทานตะวันเขาจีนแล</span>
-        <span>❖ วัดพระศรีรัตนมหาธาตุ</span>
-        <span>❖ พระปรางค์สามยอด</span>
-        <span>❖ พระนารายณ์ราชนิเวศน์</span>
-        <span>❖ เขื่อนป่าสักชลสิทธิ์</span>
-        <span>❖ ทุ่งทานตะวันเขาจีนแล</span>
-        <span>❖ วัดพระศรีรัตนมหาธาตุ</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. CAROUSEL WITH IMAGE BOXES -->
+  <!-- 6. CAROUSEL -->
   <section class="carousel-section" aria-label="สถานที่แนะนำจังหวัดลพบุรี">
     <div class="carousel-top">
-      <h2>❖ สถานที่แนะนำจังหวัดลพบุรี (กดเพื่อเติมลงฟอร์มได้ทันที)</h2>
+      <h2>✨ สถานที่แนะนำจังหวัดลพบุรี (กดเพื่อเติมลงฟอร์มได้ทันที)</h2>
       <div class="carousel-controls">
         <button type="button" class="carousel-nav" id="carousel-prev" aria-label="ก่อนหน้า">&lsaquo;</button>
         <button type="button" class="carousel-nav" id="carousel-next" aria-label="ถัดไป">&rsaquo;</button>
@@ -1034,50 +839,23 @@ tr:hover td {
     <div class="carousel-viewport">
       <div class="carousel-track" id="carousel-track">
         <div class="carousel-slide">
-          <div class="slide-main">
-            <div class="slide-thumb-box">
-              <img
-                src="https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=400&q=80"
-                alt="พระปรางค์สามยอด"
-                onerror="this.style.display='none';"
-              >
-            </div>
-            <div class="slide-info">
-              <h3>พระปรางค์สามยอด</h3>
-              <p>หมวดหมู่: โบราณสถาน • อำเภอเมืองลพบุรี • เวลา 08:30-16:30</p>
-            </div>
+          <div class="slide-info">
+            <h3>พระปรางค์สามยอด</h3>
+            <p>หมวดหมู่: โบราณสถาน • อำเภอเมืองลพบุรี • เวลา 08:30-16:30</p>
           </div>
           <button type="button" class="btn-quick-fill" data-name="พระปรางค์สามยอด" data-cat="โบราณสถาน" data-dist="อำเภอเมืองลพบุรี" data-hours="08:30-16:30">ใช้ข้อมูลนี้</button>
         </div>
         <div class="carousel-slide">
-          <div class="slide-main">
-            <div class="slide-thumb-box">
-              <img
-                src="https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=400&q=80"
-                alt="พระนารายณ์ราชนิเวศน์"
-                onerror="this.style.display='none';"
-              >
-            </div>
-            <div class="slide-info">
-              <h3>พระนารายณ์ราชนิเวศน์</h3>
-              <p>หมวดหมู่: พิพิธภัณฑ์ • อำเภอเมืองลพบุรี • เวลา 09:00-16:00</p>
-            </div>
+          <div class="slide-info">
+            <h3>พระนารายณ์ราชนิเวศน์</h3>
+            <p>หมวดหมู่: พิพิธภัณฑ์ • อำเภอเมืองลพบุรี • เวลา 09:00-16:00</p>
           </div>
           <button type="button" class="btn-quick-fill" data-name="พระนารายณ์ราชนิเวศน์" data-cat="พิพิธภัณฑ์" data-dist="อำเภอเมืองลพบุรี" data-hours="09:00-16:00">ใช้ข้อมูลนี้</button>
         </div>
         <div class="carousel-slide">
-          <div class="slide-main">
-            <div class="slide-thumb-box">
-              <img
-                src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80"
-                alt="เขื่อนป่าสักชลสิทธิ์"
-                onerror="this.style.display='none';"
-              >
-            </div>
-            <div class="slide-info">
-              <h3>เขื่อนป่าสักชลสิทธิ์</h3>
-              <p>หมวดหมู่: ธรรมชาติ • อำเภอพัฒนานิคม • เวลา 06:00-18:00</p>
-            </div>
+          <div class="slide-info">
+            <h3>เขื่อนป่าสักชลสิทธิ์</h3>
+            <p>หมวดหมู่: ธรรมชาติ • อำเภอพัฒนานิคม • เวลา 06:00-18:00</p>
           </div>
           <button type="button" class="btn-quick-fill" data-name="เขื่อนป่าสักชลสิทธิ์" data-cat="ธรรมชาติ" data-dist="อำเภอพัฒนานิคม" data-hours="06:00-18:00">ใช้ข้อมูลนี้</button>
         </div>
@@ -1131,7 +909,7 @@ tr:hover td {
   <section id="panel-search" class="filter-card" role="tabpanel" aria-labelledby="tab-search" style="display: none;">
     <h2>ค้นหาข้อมูลสำรวจ (กรองจากฐานข้อมูล)</h2>
 
-    <!-- 5. CHIP -->
+    <!-- 5. CHIP (ตัวกรองหมวดหมู่ด่วน) -->
     <div class="chip-bar">
       <span class="chip-label">หมวดหมู่ด่วน:</span>
       <button type="button" class="chip active" data-chip=""><span class="chip-check">✓</span>ทั้งหมด</button>
@@ -1152,20 +930,23 @@ tr:hover td {
       </div>
     </div>
 
-    <!-- 4. ACCORDION -->
-    <div id="district-accordion" class="accordion">
+    <!-- 4. ACCORDION (ตัวกรองช่วงวันที่แบบพับ/กาง) -->
+    <div id="date-accordion" class="accordion">
       <button type="button" id="accordion-btn" class="accordion-trigger" aria-expanded="false">
-        <span>❖ ตัวช่วยกรองอำเภอในจังหวัดลพบุรี</span>
+        <span>📅 ตัวกรองเพิ่มเติม: ช่วงวันที่บันทึกข้อมูล (created_at)</span>
         <span class="accordion-icon">▼</span>
       </button>
       <div class="accordion-panel">
         <div class="accordion-inner">
           <div class="accordion-content">
-            <button type="button" class="btn-cancel district-preset" data-district="เมืองลพบุรี">อำเภอเมืองลพบุรี</button>
-            <button type="button" class="btn-cancel district-preset" data-district="พัฒนานิคม">อำเภอพัฒนานิคม</button>
-            <button type="button" class="btn-cancel district-preset" data-district="โคกสำโรง">อำเภอโคกสำโรง</button>
-            <button type="button" class="btn-cancel district-preset" data-district="ชัยบาดาล">อำเภอชัยบาดาล</button>
-            <button type="button" class="btn-cancel district-preset" data-district="บ้านหมี่">อำเภอบ้านหมี่</button>
+            <div class="form-group">
+              <label for="filter-date-from">ตั้งแต่วันที่</label>
+              <input type="date" id="filter-date-from">
+            </div>
+            <div class="form-group">
+              <label for="filter-date-to">ถึงวันที่</label>
+              <input type="date" id="filter-date-to">
+            </div>
           </div>
         </div>
       </div>
@@ -1199,7 +980,7 @@ tr:hover td {
       </table>
     </div>
 
-    <!-- 7. STEPPER -->
+    <!-- 7. STEPPER (กำหนดจำนวนแถวต่อหน้า) -->
     <div class="table-footer">
       <div class="stepper-group">
         <span>แสดงหน้าละ</span>
@@ -1229,28 +1010,6 @@ const SUPABASE_KEY = "sb_publishable_iGqFVoIrE4Gew8gz7wCEUg_WsCVv3wb";
 const TABLE_NAME = "lopburi_places";
 
 // =====================================
-// PARALLAX HERO SCROLL EFFECT
-// =====================================
-const parallaxHero = document.getElementById("parallax-hero");
-const parallaxBg = document.getElementById("parallax-bg");
-const parallaxGrid = document.getElementById("parallax-grid");
-const parallaxOverlay = document.getElementById("parallax-overlay");
-
-function updateParallax() {
-  if (!parallaxHero) return;
-  const rect = parallaxHero.getBoundingClientRect();
-  const scrolled = -rect.top;
-  if (rect.bottom > 0 && rect.top < window.innerHeight) {
-    parallaxBg.style.transform = `translate3d(0, ${scrolled * 0.28}px, 0)`;
-    parallaxGrid.style.transform = `translate3d(0, ${scrolled * 0.16}px, 0)`;
-    parallaxOverlay.style.transform = `translate3d(0, ${scrolled * 0.08}px, 0)`;
-    parallaxOverlay.style.opacity = String(Math.max(0.25, 1 - Math.max(0, scrolled) / 320));
-  }
-}
-window.addEventListener("scroll", () => requestAnimationFrame(updateParallax), { passive: true });
-updateParallax();
-
-// =====================================
 // ELEMENTS
 // =====================================
 const tableBody = document.getElementById("table-body");
@@ -1261,27 +1020,36 @@ const errorMessage = document.getElementById("error-message");
 const errorDetail = document.getElementById("error-detail");
 const refreshButton = document.getElementById("refresh-button");
 
+// 1. Hamburger
 const hamburgerBtn = document.getElementById("hamburger-btn");
 const sideDrawer = document.getElementById("side-drawer");
 const drawerBackdrop = document.getElementById("drawer-backdrop");
 const closeDrawerBtn = document.getElementById("close-drawer-btn");
+
+// 2. Breadcrumb
 const crumbCurrent = document.getElementById("crumb-current");
 
+// 3. Segmented Control
 const segmentedControl = document.getElementById("segmented-control");
 const tabForm = document.getElementById("tab-form");
 const tabSearch = document.getElementById("tab-search");
 const panelForm = document.getElementById("panel-form");
 const panelSearch = document.getElementById("panel-search");
 
-const districtAccordion = document.getElementById("district-accordion");
+// 4. Accordion
+const dateAccordion = document.getElementById("date-accordion");
 const accordionBtn = document.getElementById("accordion-btn");
+
+// 5. Chips
 const chipButtons = document.querySelectorAll(".chip");
 
+// 6. Carousel
 const carouselTrack = document.getElementById("carousel-track");
 const carouselDots = document.getElementById("carousel-dots");
 const carouselPrev = document.getElementById("carousel-prev");
 const carouselNext = document.getElementById("carousel-next");
 
+// 7. Stepper & Pagination
 const stepDec = document.getElementById("step-dec");
 const stepInc = document.getElementById("step-inc");
 const stepVal = document.getElementById("step-val");
@@ -1289,6 +1057,7 @@ const prevPageBtn = document.getElementById("prev-page-btn");
 const nextPageBtn = document.getElementById("next-page-btn");
 const pageIndicator = document.getElementById("page-indicator");
 
+// Form Elements
 const formTitle = document.getElementById("form-title");
 const placeForm = document.getElementById("place-form");
 const inputName = document.getElementById("input-name");
@@ -1299,8 +1068,11 @@ const openingHoursError = document.getElementById("opening-hours-error");
 const submitButton = document.getElementById("submit-button");
 const cancelEditButton = document.getElementById("cancel-edit-button");
 
+// Filter Elements
 const filterPlace = document.getElementById("filter-place");
 const filterProvince = document.getElementById("filter-province");
+const filterDateFrom = document.getElementById("filter-date-from");
+const filterDateTo = document.getElementById("filter-date-to");
 const searchSummary = document.getElementById("search-summary");
 const clearFilterButton = document.getElementById("clear-filter-button");
 
@@ -1370,16 +1142,8 @@ document.getElementById("crumb-province").addEventListener("click", () => {
 // 4. ACCORDION LOGIC
 // =====================================
 accordionBtn.addEventListener("click", () => {
-  const isOpen = districtAccordion.classList.toggle("open");
+  const isOpen = dateAccordion.classList.toggle("open");
   accordionBtn.setAttribute("aria-expanded", String(isOpen));
-});
-
-document.querySelectorAll(".district-preset").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    filterProvince.value = btn.dataset.district || "";
-    currentPage = 1;
-    applyFilters();
-  });
 });
 
 // =====================================
@@ -1562,7 +1326,7 @@ async function fetchPlaces() {
   renderSkeleton();
 
   try {
-    const url = `${SUPABASE_REST_URL}${TABLE_NAME}?select=*`;
+    const url = `${SUPABASE_REST_URL}${TABLE_NAME}?select=*&order=created_at.desc`;
     const response = await fetch(url, {
       method: "GET",
       headers: getHeaders()
@@ -1574,7 +1338,7 @@ async function fetchPlaces() {
     }
 
     const data = await response.json();
-    allPlaces = Array.isArray(data) ? data.slice().reverse() : [];
+    allPlaces = Array.isArray(data) ? data : [];
     currentPage = 1;
     applyFilters();
   } catch (err) {
@@ -1596,6 +1360,8 @@ async function fetchPlaces() {
 function applyFilters() {
   const placeQuery = filterPlace.value.trim().toLowerCase();
   const provinceQuery = filterProvince.value.trim().toLowerCase();
+  const dateFrom = filterDateFrom.value;
+  const dateTo = filterDateTo.value;
 
   filteredPlaces = allPlaces.filter((item) => {
     const name = (item.name || "").toLowerCase();
@@ -1611,6 +1377,17 @@ function applyFilters() {
     if (provinceQuery && !locationText.includes(provinceQuery)) {
       return false;
     }
+    if ((dateFrom || dateTo) && item.created_at) {
+      const itemDate = new Date(item.created_at);
+      if (!isNaN(itemDate.getTime())) {
+        const yyyy = itemDate.getFullYear();
+        const mm = String(itemDate.getMonth() + 1).padStart(2, "0");
+        const dd = String(itemDate.getDate()).padStart(2, "0");
+        const itemDateStr = `${yyyy}-${mm}-${dd}`;
+        if (dateFrom && itemDateStr < dateFrom) return false;
+        if (dateTo && itemDateStr > dateTo) return false;
+      }
+    }
     return true;
   });
 
@@ -1621,7 +1398,9 @@ function renderTable() {
   const isFiltering = Boolean(
     selectedChipCategory ||
     filterPlace.value.trim() ||
-    filterProvince.value.trim()
+    filterProvince.value.trim() ||
+    filterDateFrom.value ||
+    filterDateTo.value
   );
 
   updateBadge(`ทั้งหมด ${filteredPlaces.length} รายการ`);
@@ -1646,6 +1425,7 @@ function renderTable() {
   prevPageBtn.disabled = currentPage <= 1;
   nextPageBtn.disabled = currentPage >= totalPages;
 
+  // 10. EMPTY STATE
   if (filteredPlaces.length === 0) {
     tableBody.innerHTML = `
       <tr>
@@ -1827,13 +1607,15 @@ tableBody.addEventListener("click", (e) => {
 function resetFilters() {
   filterPlace.value = "";
   filterProvince.value = "";
+  filterDateFrom.value = "";
+  filterDateTo.value = "";
   selectedChipCategory = "";
   chipButtons.forEach((c, idx) => c.classList.toggle("active", idx === 0));
   currentPage = 1;
   applyFilters();
 }
 
-[filterPlace, filterProvince].forEach((input) => {
+[filterPlace, filterProvince, filterDateFrom, filterDateTo].forEach((input) => {
   input.addEventListener("input", () => { currentPage = 1; applyFilters(); });
   input.addEventListener("change", () => { currentPage = 1; applyFilters(); });
 });
