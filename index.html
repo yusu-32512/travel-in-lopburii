@@ -603,7 +603,7 @@ button:disabled {
 }
 
 /* =====================================
-   4. ACCORDION (ตัวกรองวันที่แบบพับได้)
+   4. ACCORDION (ตัวช่วยกรองอำเภอแบบพับได้)
    ===================================== */
 .accordion {
   border: 1px solid var(--border);
@@ -649,9 +649,9 @@ button:disabled {
   padding: 12px 14px;
   border-top: 1px solid var(--border);
   background: #fff;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .filter-footer {
@@ -729,12 +729,11 @@ th {
   color: var(--muted);
   font-size: 0.9rem;
 }
-th:nth-child(1), td:nth-child(1) { width: 22%; }
-th:nth-child(2), td:nth-child(2) { width: 15%; }
-th:nth-child(3), td:nth-child(3) { width: 16%; }
-th:nth-child(4), td:nth-child(4) { width: 15%; }
-th:nth-child(5), td:nth-child(5) { width: 16%; }
-th:nth-child(6), td:nth-child(6) { width: 16%; }
+th:nth-child(1), td:nth-child(1) { width: 26%; }
+th:nth-child(2), td:nth-child(2) { width: 18%; }
+th:nth-child(3), td:nth-child(3) { width: 18%; }
+th:nth-child(4), td:nth-child(4) { width: 20%; }
+th:nth-child(5), td:nth-child(5) { width: 18%; }
 tr:last-child td {
   border-bottom: none;
 }
@@ -771,10 +770,6 @@ tr:hover td {
   border-radius: 999px;
   font-size: 0.82rem;
   font-weight: 600;
-}
-.date-text {
-  font-size: 0.82rem;
-  color: var(--muted);
 }
 
 /* 9. Skeleton Shimmer */
@@ -887,7 +882,7 @@ tr:hover td {
   h1 { font-size: 1.15rem; }
   .parallax-hero { height: 205px; }
   .parallax-title { font-size: 1.3rem; }
-  .form-grid, .filter-grid-main, .accordion-content { grid-template-columns: 1fr; }
+  .form-grid, .filter-grid-main { grid-template-columns: 1fr; }
   th, td { padding: 10px 8px; font-size: 0.82rem; }
 }
 </style>
@@ -1064,23 +1059,20 @@ tr:hover td {
       </div>
     </div>
 
-    <!-- 4. ACCORDION (กรองตามวันที่จริง created_at) -->
-    <div id="date-accordion" class="accordion">
+    <!-- 4. ACCORDION -->
+    <div id="district-accordion" class="accordion">
       <button type="button" id="accordion-btn" class="accordion-trigger" aria-expanded="false">
-        <span>📅 กรองตามวันที่บันทึกข้อมูลจริง (created_at)</span>
+        <span>🗺️ ตัวช่วยกรองอำเภอในจังหวัดลพบุรี</span>
         <span class="accordion-icon">▼</span>
       </button>
       <div class="accordion-panel">
         <div class="accordion-inner">
           <div class="accordion-content">
-            <div class="form-group">
-              <label for="filter-date-from">ตั้งแต่วันที่</label>
-              <input type="date" id="filter-date-from">
-            </div>
-            <div class="form-group">
-              <label for="filter-date-to">ถึงวันที่</label>
-              <input type="date" id="filter-date-to">
-            </div>
+            <button type="button" class="btn-cancel district-preset" data-district="เมืองลพบุรี">อำเภอเมืองลพบุรี</button>
+            <button type="button" class="btn-cancel district-preset" data-district="พัฒนานิคม">อำเภอพัฒนานิคม</button>
+            <button type="button" class="btn-cancel district-preset" data-district="โคกสำโรง">อำเภอโคกสำโรง</button>
+            <button type="button" class="btn-cancel district-preset" data-district="ชัยบาดาล">อำเภอชัยบาดาล</button>
+            <button type="button" class="btn-cancel district-preset" data-district="บ้านหมี่">อำเภอบ้านหมี่</button>
           </div>
         </div>
       </div>
@@ -1107,7 +1099,6 @@ tr:hover td {
             <th>หมวดหมู่</th>
             <th>เขต/อำเภอ</th>
             <th>เวลาทำการ</th>
-            <th>วันที่บันทึก</th>
             <th>จัดการ</th>
           </tr>
         </thead>
@@ -1189,7 +1180,7 @@ const tabSearch = document.getElementById("tab-search");
 const panelForm = document.getElementById("panel-form");
 const panelSearch = document.getElementById("panel-search");
 
-const dateAccordion = document.getElementById("date-accordion");
+const districtAccordion = document.getElementById("district-accordion");
 const accordionBtn = document.getElementById("accordion-btn");
 const chipButtons = document.querySelectorAll(".chip");
 
@@ -1217,8 +1208,6 @@ const cancelEditButton = document.getElementById("cancel-edit-button");
 
 const filterPlace = document.getElementById("filter-place");
 const filterProvince = document.getElementById("filter-province");
-const filterDateFrom = document.getElementById("filter-date-from");
-const filterDateTo = document.getElementById("filter-date-to");
 const searchSummary = document.getElementById("search-summary");
 const clearFilterButton = document.getElementById("clear-filter-button");
 
@@ -1288,8 +1277,16 @@ document.getElementById("crumb-province").addEventListener("click", () => {
 // 4. ACCORDION LOGIC
 // =====================================
 accordionBtn.addEventListener("click", () => {
-  const isOpen = dateAccordion.classList.toggle("open");
+  const isOpen = districtAccordion.classList.toggle("open");
   accordionBtn.setAttribute("aria-expanded", String(isOpen));
+});
+
+document.querySelectorAll(".district-preset").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    filterProvince.value = btn.dataset.district || "";
+    currentPage = 1;
+    applyFilters();
+  });
 });
 
 // =====================================
@@ -1375,29 +1372,8 @@ nextPageBtn.addEventListener("click", () => {
 });
 
 // =====================================
-// HELPERS & DATE FORMATTER
+// HELPERS & 8. BADGE POP
 // =====================================
-function formatThaiDate(isoString) {
-  if (!isoString) return "-";
-  const date = new Date(isoString);
-  if (isNaN(date.getTime())) return "-";
-  return date.toLocaleDateString("th-TH", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric"
-  });
-}
-
-function toLocalDateStr(isoString) {
-  if (!isoString) return "";
-  const d = new Date(isoString);
-  if (isNaN(d.getTime())) return "";
-  const yyyy = d.getFullYear();
-  const mm = String(d.getMonth() + 1).padStart(2, "0");
-  const dd = String(d.getDate()).padStart(2, "0");
-  return `${yyyy}-${mm}-${dd}`;
-}
-
 function updateBadge(text) {
   rowCountText.textContent = text;
   rowCountBadge.classList.remove("badge-pop");
@@ -1471,7 +1447,7 @@ inputOpeningHours.addEventListener("input", () => {
 });
 
 // =====================================
-// 9. SKELETON & FETCH DATA (เรียงตามวันที่จริง created_at)
+// 9. SKELETON & FETCH DATA
 // =====================================
 function renderSkeleton() {
   const rows = Array.from({ length: pageSize }).map(() => `
@@ -1480,7 +1456,6 @@ function renderSkeleton() {
       <td><div class="skeleton-box" style="width: 60%;"></div></td>
       <td><div class="skeleton-box" style="width: 70%;"></div></td>
       <td><div class="skeleton-box" style="width: 55%;"></div></td>
-      <td><div class="skeleton-box" style="width: 65%;"></div></td>
       <td><div class="skeleton-box" style="width: 80%;"></div></td>
     </tr>
   `).join("");
@@ -1494,7 +1469,7 @@ async function fetchPlaces() {
   renderSkeleton();
 
   try {
-    const url = `${SUPABASE_REST_URL}${TABLE_NAME}?select=*&order=created_at.desc.nullslast`;
+    const url = `${SUPABASE_REST_URL}${TABLE_NAME}?select=*`;
     const response = await fetch(url, {
       method: "GET",
       headers: getHeaders()
@@ -1506,15 +1481,15 @@ async function fetchPlaces() {
     }
 
     const data = await response.json();
-    allPlaces = Array.isArray(data) ? data : [];
+    allPlaces = Array.isArray(data) ? data.slice().reverse() : [];
     currentPage = 1;
     applyFilters();
   } catch (err) {
-    showError("ไม่สามารถดึงข้อมูลจากฐานข้อมูลได้ (หากยังไม่ได้เพิ่มคอลัมน์ created_at กรุณารันคำสั่ง SQL ใน Supabase ก่อน)", err.message);
+    showError("ไม่สามารถดึงข้อมูลจากฐานข้อมูลได้ กรุณาตรวจสอบการเชื่อมต่อหรือสิทธิ์การเข้าถึงตาราง", err.message);
     updateBadge("เกิดข้อผิดพลาด");
     tableBody.innerHTML = `
       <tr>
-        <td colspan="6" class="empty-state">
+        <td colspan="5" class="empty-state">
           <span class="empty-icon">⚠️</span>
           <div>ไม่สามารถแสดงข้อมูลได้</div>
         </td>
@@ -1528,8 +1503,6 @@ async function fetchPlaces() {
 function applyFilters() {
   const placeQuery = filterPlace.value.trim().toLowerCase();
   const provinceQuery = filterProvince.value.trim().toLowerCase();
-  const dateFrom = filterDateFrom.value;
-  const dateTo = filterDateTo.value;
 
   filteredPlaces = allPlaces.filter((item) => {
     const name = (item.name || "").toLowerCase();
@@ -1545,12 +1518,6 @@ function applyFilters() {
     if (provinceQuery && !locationText.includes(provinceQuery)) {
       return false;
     }
-    if (dateFrom || dateTo) {
-      const itemDateStr = toLocalDateStr(item.created_at);
-      if (!itemDateStr) return false;
-      if (dateFrom && itemDateStr < dateFrom) return false;
-      if (dateTo && itemDateStr > dateTo) return false;
-    }
     return true;
   });
 
@@ -1561,9 +1528,7 @@ function renderTable() {
   const isFiltering = Boolean(
     selectedChipCategory ||
     filterPlace.value.trim() ||
-    filterProvince.value.trim() ||
-    filterDateFrom.value ||
-    filterDateTo.value
+    filterProvince.value.trim()
   );
 
   updateBadge(`ทั้งหมด ${filteredPlaces.length} รายการ`);
@@ -1592,11 +1557,11 @@ function renderTable() {
   if (filteredPlaces.length === 0) {
     tableBody.innerHTML = `
       <tr>
-        <td colspan="6" class="empty-state">
+        <td colspan="5" class="empty-state">
           <span class="empty-icon">${isFiltering ? "🔎" : "📭"}</span>
           <div><strong>${isFiltering ? "ไม่พบข้อมูลที่ตรงกับคำค้นหา" : "ยังไม่มีข้อมูลการสำรวจในระบบ"}</strong></div>
           <div style="font-size: 0.85rem; margin-top: 4px;">
-            ${isFiltering ? "ลองเปลี่ยนช่วงวันที่ หมวดหมู่ หรือกดล้างตัวกรองเพื่อดูข้อมูลทั้งหมด" : "เพิ่มสถานที่สำรวจใหม่จากฟอร์มด้านบนได้เลย"}
+            ${isFiltering ? "ลองเปลี่ยนหมวดหมู่หรือกดล้างตัวกรองเพื่อดูข้อมูลทั้งหมด" : "เพิ่มสถานที่สำรวจใหม่จากฟอร์มด้านบนได้เลย"}
           </div>
         </td>
       </tr>
@@ -1615,7 +1580,6 @@ function renderTable() {
       : "-";
     const district = escapeHtml(place.district || "-");
     const openingHours = escapeHtml(place.opening_hours || "-");
-    const createdDate = escapeHtml(formatThaiDate(place.created_at));
 
     return `
       <tr class="data-row" style="animation-delay: ${index * 45}ms;">
@@ -1623,7 +1587,6 @@ function renderTable() {
         <td>${category}</td>
         <td>${district}</td>
         <td>${openingHours}</td>
-        <td class="date-text">${createdDate}</td>
         <td>
           <div class="action-buttons">
             <button type="button" class="btn-edit" data-action="edit" data-id="${id}">แก้ไข</button>
@@ -1772,15 +1735,13 @@ tableBody.addEventListener("click", (e) => {
 function resetFilters() {
   filterPlace.value = "";
   filterProvince.value = "";
-  filterDateFrom.value = "";
-  filterDateTo.value = "";
   selectedChipCategory = "";
   chipButtons.forEach((c, idx) => c.classList.toggle("active", idx === 0));
   currentPage = 1;
   applyFilters();
 }
 
-[filterPlace, filterProvince, filterDateFrom, filterDateTo].forEach((input) => {
+[filterPlace, filterProvince].forEach((input) => {
   input.addEventListener("input", () => { currentPage = 1; applyFilters(); });
   input.addEventListener("change", () => { currentPage = 1; applyFilters(); });
 });
