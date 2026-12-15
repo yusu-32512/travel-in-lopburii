@@ -3,12 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>แนะนำสถานที่ท่องเที่ยวและจุดเช็กอิน - จังหวัดลพบุรี</title>
+<title>100 สถานที่ท่องเที่ยวและจุดเช็กอิน - จังหวัดลพบุรี</title>
 <style>
 :root {
   --bg: #f6f0e2;
-  --bg-grad-1: rgba(217, 119, 6, 0.11);
-  --bg-grad-2: rgba(30, 58, 138, 0.10);
   --card: #fffdf8;
   --card-elev: #ffffff;
   --text: #1c2431;
@@ -26,8 +24,6 @@
 
 html[data-theme="dark"] {
   --bg: #0f172a;
-  --bg-grad-1: rgba(245, 158, 11, 0.10);
-  --bg-grad-2: rgba(59, 130, 246, 0.12);
   --card: #1e293b;
   --card-elev: #273549;
   --text: #f1f5f9;
@@ -50,14 +46,11 @@ html[data-theme="dark"] {
 
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Sarabun", "Segoe UI", sans-serif;
-  background:
-    radial-gradient(circle at 0% 0%, var(--bg-grad-1), transparent 38%),
-    radial-gradient(circle at 100% 10%, var(--bg-grad-2), transparent 40%),
-    var(--bg);
+  background: var(--bg);
   color: var(--text);
   padding: 16px;
   line-height: 1.55;
-  transition: background-color 0.3s var(--ease), color 0.3s var(--ease);
+  transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
 }
 
 .container {
@@ -66,42 +59,25 @@ body {
 }
 
 /* =====================================
-   ANIMATIONS
+   แอนิเมชัน: กดแล้วบล็อกค่อยๆ เลื่อนขึ้นมา
    ===================================== */
-@keyframes cardFadeUp {
-  from {
+@keyframes blockSlideUp {
+  0% {
     opacity: 0;
-    transform: translateY(16px) scale(0.985);
+    transform: translateY(24px);
   }
-  to {
+  100% {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
 }
 
-@keyframes modalPop {
-  from {
-    opacity: 0;
-    transform: translateY(14px) scale(0.96);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes heroSlowZoom {
-  0% { transform: scale(1); }
-  50% { transform: scale(1.04); }
-  100% { transform: scale(1); }
-}
-
-.anim-card {
-  animation: cardFadeUp 0.45s var(--ease) both;
+.slide-up-enter {
+  animation: blockSlideUp 0.42s var(--ease) both;
 }
 
 /* =====================================
-   HEADER & HAMBURGER MENU
+   HEADER & HAMBURGER
    ===================================== */
 header {
   display: flex;
@@ -130,7 +106,6 @@ header {
   border-radius: 11px;
   background: var(--card-elev);
   border: 1px solid var(--border);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
 .hamburger-line {
@@ -138,11 +113,10 @@ header {
   height: 2.5px;
   border-radius: 99px;
   background: var(--gold);
-  transition: transform 0.25s var(--ease);
 }
 
 h1 {
-  font-size: 1.4rem;
+  font-size: 1.38rem;
   font-weight: 800;
   color: var(--primary-deep);
 }
@@ -184,16 +158,15 @@ button {
   font-size: 0.88rem;
   font-weight: 700;
   font-family: inherit;
-  transition: transform 0.18s var(--ease), box-shadow 0.18s var(--ease), opacity 0.18s;
+  transition: transform 0.2s var(--ease), opacity 0.2s;
 }
 
 button:hover:not(:disabled) {
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(217, 119, 6, 0.25);
+  transform: translateY(-2px);
 }
 
 button:active:not(:disabled) {
-  transform: scale(0.97);
+  transform: translateY(0);
 }
 
 .btn-cancel {
@@ -209,143 +182,34 @@ button:active:not(:disabled) {
 }
 
 /* =====================================
-   HAMBURGER DRAWER (ซ้ายบน)
-   ===================================== */
-.drawer-backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(15, 23, 42, 0.55);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.25s var(--ease);
-  z-index: 300;
-}
-
-.drawer-backdrop.open {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.drawer-panel {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: min(340px, 88vw);
-  height: 100vh;
-  background: var(--card);
-  border-right: 2px solid var(--gold-bright);
-  box-shadow: 12px 0 32px rgba(0, 0, 0, 0.25);
-  padding: 20px 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  overflow-y: auto;
-  transform: translateX(-100%);
-  transition: transform 0.3s var(--ease);
-  z-index: 310;
-}
-
-.drawer-backdrop.open .drawer-panel {
-  transform: translateX(0);
-}
-
-.drawer-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--border);
-}
-
-.drawer-title {
-  font-size: 1.05rem;
-  font-weight: 800;
-  color: var(--primary-deep);
-}
-
-.drawer-close {
-  width: 34px;
-  height: 34px;
-  padding: 0;
-  border-radius: 8px;
-  background: var(--gold-soft);
-  color: var(--text);
-  border: 1px solid var(--border);
-  font-size: 1.1rem;
-}
-
-.drawer-section-label {
-  font-size: 0.76rem;
-  font-weight: 800;
-  color: var(--gold);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  margin-top: 6px;
-}
-
-.drawer-item {
-  width: 100%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background: var(--card-elev);
-  color: var(--text);
-  border: 1px solid var(--border);
-  padding: 11px 13px;
-  border-radius: 10px;
-  text-align: left;
-  font-size: 0.88rem;
-  font-weight: 700;
-}
-
-.drawer-item:hover {
-  border-color: var(--gold-bright);
-  background: var(--gold-soft);
-}
-
-.drawer-pill {
-  font-size: 0.75rem;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: var(--jade-soft);
-  color: var(--jade);
-}
-
-/* =====================================
-   BANNER รูปภาพ
+   BANNER (แก้บัคเรียบร้อย รูปภาพเต็มชัด)
    ===================================== */
 .hero-banner {
   position: relative;
-  height: 250px;
-  border-radius: 18px;
+  height: 230px;
+  border-radius: 16px;
   overflow: hidden;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
   border: 2px solid #d4af37;
   background: #172554;
-  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.18);
 }
 
 .hero-banner-img {
+  position: relative;
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
-  animation: heroSlowZoom 14s ease-in-out infinite;
 }
 
 .hero-scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(15, 23, 42, 0.88) 0%,
-    rgba(23, 37, 84, 0.65) 55%,
-    rgba(120, 53, 15, 0.45) 100%
-  );
+  background: linear-gradient(90deg, rgba(15, 23, 42, 0.86) 0%, rgba(23, 37, 84, 0.58) 60%, rgba(15, 23, 42, 0.25) 100%);
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 24px 28px;
+  padding: 22px 26px;
 }
 
 .hero-tag {
@@ -354,25 +218,25 @@ button:active:not(:disabled) {
   background: rgba(254, 243, 199, 0.2);
   color: #fde68a;
   border: 1px solid rgba(253, 230, 138, 0.5);
-  padding: 4px 12px;
+  padding: 3px 12px;
   border-radius: 999px;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 700;
   margin-bottom: 8px;
 }
 
 .hero-title {
   color: #ffffff;
-  font-size: 1.65rem;
+  font-size: 1.55rem;
   font-weight: 800;
   line-height: 1.25;
 }
 
 .hero-sub {
   color: #fef3c7;
-  font-size: 0.94rem;
+  font-size: 0.92rem;
   margin-top: 6px;
-  max-width: 700px;
+  max-width: 680px;
 }
 
 /* =====================================
@@ -384,8 +248,7 @@ button:active:not(:disabled) {
   border-left: 5px solid var(--gold-bright);
   border-radius: 14px;
   padding: 14px 16px;
-  margin-bottom: 18px;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+  margin-bottom: 16px;
 }
 
 .search-left-box {
@@ -393,7 +256,7 @@ button:active:not(:disabled) {
   flex-wrap: wrap;
   align-items: center;
   gap: 10px;
-  max-width: 640px;
+  max-width: 660px;
 }
 
 .search-left-box label {
@@ -412,13 +275,11 @@ button:active:not(:disabled) {
   font-family: inherit;
   color: var(--text);
   background: var(--card-elev);
-  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .search-left-box input:focus {
   outline: none;
   border-color: var(--gold-bright);
-  box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.16);
 }
 
 .search-summary-line {
@@ -437,7 +298,6 @@ button:active:not(:disabled) {
   border-top: 4px solid var(--gold-bright);
   border-radius: 16px;
   padding: 18px;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
 }
 
 .gallery-header {
@@ -450,7 +310,7 @@ button:active:not(:disabled) {
 }
 
 .gallery-header h2 {
-  font-size: 1.1rem;
+  font-size: 1.08rem;
   color: var(--primary-deep);
 }
 
@@ -495,14 +355,14 @@ button:active:not(:disabled) {
 }
 
 .place-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.14);
+  transform: translateY(-4px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
   border-color: var(--gold-bright);
 }
 
 .place-img-box {
   position: relative;
-  height: 172px;
+  height: 168px;
   background: #172554;
   overflow: hidden;
 }
@@ -512,11 +372,6 @@ button:active:not(:disabled) {
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.35s var(--ease);
-}
-
-.place-card:hover .place-img-box img {
-  transform: scale(1.06);
 }
 
 .place-cat-pill {
@@ -525,7 +380,7 @@ button:active:not(:disabled) {
   left: 10px;
   background: rgba(15, 23, 42, 0.86);
   color: #fde68a;
-  font-size: 0.74rem;
+  font-size: 0.73rem;
   font-weight: 700;
   padding: 3px 10px;
   border-radius: 999px;
@@ -538,7 +393,7 @@ button:active:not(:disabled) {
   background: var(--card);
   color: var(--gold);
   border: 1px solid var(--border);
-  font-size: 0.74rem;
+  font-size: 0.73rem;
   font-weight: 800;
   padding: 3px 10px;
   border-radius: 999px;
@@ -553,18 +408,18 @@ button:active:not(:disabled) {
 }
 
 .place-body h3 {
-  font-size: 1rem;
+  font-size: 0.98rem;
   color: var(--primary-deep);
 }
 
 .place-district {
-  font-size: 0.8rem;
+  font-size: 0.79rem;
   color: var(--jade);
   font-weight: 700;
 }
 
 .place-preview-desc {
-  font-size: 0.83rem;
+  font-size: 0.82rem;
   color: var(--muted);
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -579,22 +434,126 @@ button:active:not(:disabled) {
   background: linear-gradient(135deg, #1e3a8a, #2563eb);
   color: #ffffff;
   padding: 8px 12px;
-  font-size: 0.83rem;
+  font-size: 0.82rem;
 }
 
-.empty-gallery {
-  grid-column: 1 / -1;
-  text-align: center;
-  padding: 36px 16px;
+.pagination-bar {
+  margin-top: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.page-info {
+  font-size: 0.88rem;
+  font-weight: 700;
   color: var(--muted);
-  background: var(--card-elev);
-  border: 1px dashed var(--border);
-  border-radius: 12px;
+}
+
+.page-btns {
+  display: flex;
+  gap: 8px;
 }
 
 /* =====================================
-   MODALS (รายละเอียดสถานที่ / เมนูใน Hamburger)
+   DRAWER & MODALS
    ===================================== */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s var(--ease);
+  z-index: 300;
+}
+
+.drawer-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.drawer-panel {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: min(330px, 88vw);
+  height: 100vh;
+  background: var(--card);
+  border-right: 2px solid var(--gold-bright);
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  transform: translateX(-100%);
+  transition: transform 0.3s var(--ease);
+  z-index: 310;
+}
+
+.drawer-backdrop.open .drawer-panel {
+  transform: translateX(0);
+}
+
+.drawer-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.drawer-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--primary-deep);
+}
+
+.drawer-close {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 8px;
+  background: var(--gold-soft);
+  color: var(--text);
+  border: 1px solid var(--border);
+  font-size: 1.1rem;
+}
+
+.drawer-section-label {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--gold);
+  margin-top: 6px;
+}
+
+.drawer-item {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--card-elev);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 11px 13px;
+  border-radius: 10px;
+  text-align: left;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.drawer-pill {
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--jade-soft);
+  color: var(--jade);
+}
+
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -618,13 +577,12 @@ button:active:not(:disabled) {
   background: var(--card);
   border: 2px solid var(--gold-bright);
   border-radius: 18px;
-  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.35);
-  animation: modalPop 0.26s var(--ease);
+  animation: blockSlideUp 0.32s var(--ease);
 }
 
 .modal-hero {
   position: relative;
-  height: 235px;
+  height: 230px;
   background: #172554;
 }
 
@@ -682,7 +640,7 @@ button:active:not(:disabled) {
 }
 
 .modal-title {
-  font-size: 1.32rem;
+  font-size: 1.3rem;
   color: var(--primary-deep);
   font-weight: 800;
 }
@@ -690,7 +648,6 @@ button:active:not(:disabled) {
 .modal-desc {
   font-size: 0.92rem;
   color: var(--text);
-  line-height: 1.6;
 }
 
 .modal-info-box {
@@ -746,8 +703,7 @@ button:active:not(:disabled) {
   border: 2px solid var(--gold-bright);
   border-radius: 18px;
   padding: 20px;
-  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.32);
-  animation: modalPop 0.24s var(--ease);
+  animation: blockSlideUp 0.3s var(--ease);
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -803,9 +759,9 @@ button:active:not(:disabled) {
 @media (max-width: 600px) {
   body { padding: 10px; }
   h1 { font-size: 1.15rem; }
-  .hero-banner { height: 215px; }
-  .hero-scrim { padding: 18px; }
-  .hero-title { font-size: 1.3rem; }
+  .hero-banner { height: 205px; }
+  .hero-scrim { padding: 16px; }
+  .hero-title { font-size: 1.25rem; }
   .gallery-grid { grid-template-columns: 1fr; }
 }
 </style>
@@ -820,20 +776,20 @@ button:active:not(:disabled) {
         <span class="hamburger-line"></span>
         <span class="hamburger-line"></span>
       </button>
-      <h1>ท่องเที่ยวและจุดเช็กอิน จังหวัดลพบุรี</h1>
+      <h1>100 สถานที่ท่องเที่ยว จังหวัดลพบุรี</h1>
     </div>
     <div class="header-actions">
       <span id="user-status-badge" class="status-badge">
         <span class="dot"></span>
-        <span id="row-count-text">ทั้งหมด 15 สถานที่</span>
+        <span id="row-count-text">ทั้งหมด 100 สถานที่</span>
       </span>
-      <button id="random-place-button" class="btn-secondary" type="button">สุ่มที่เที่ยวฮิต</button>
+      <button id="random-place-button" class="btn-secondary" type="button">สุ่มที่เที่ยว</button>
       <button id="refresh-button" type="button">อัปเดตข้อมูล</button>
     </div>
   </header>
 
-  <!-- BANNER ใส่รูปภาพเต็มสัดส่วน -->
-  <section class="hero-banner" aria-label="แบนเนอร์สถานที่ท่องเที่ยวจังหวัดลพบุรี">
+  <!-- BANNER รูปภาพชัดเจน ไม่มีบัค -->
+  <section class="hero-banner" aria-label="แบนเนอร์จังหวัดลพบุรี">
     <img
       id="hero-banner-img"
       class="hero-banner-img"
@@ -841,39 +797,48 @@ button:active:not(:disabled) {
       alt="พระปรางค์สามยอด จังหวัดลพบุรี"
     >
     <div class="hero-scrim">
-      <span class="hero-tag">Lopburi Popular Destinations</span>
-      <div class="hero-title">รวมที่เที่ยวยอดฮิต จังหวัดลพบุรี</div>
-      <div class="hero-sub">โบราณสถาน พิพิธภัณฑ์ ธรรมชาติ น้ำตก ทุ่งทานตะวัน และคาเฟ่ — กดที่รูปภาพเพื่อดูพิกัด GPS และเวลาเปิด-ปิดทั้งหมด</div>
+      <span class="hero-tag">100 Lopburi Destinations</span>
+      <div class="hero-title">รวม 100 สถานที่ท่องเที่ยวและจุดเช็กอินลพบุรี</div>
+      <div class="hero-sub">ครบทุกอำเภอในจังหวัดลพบุรี กดที่รูปภาพหรือหมวดหมู่เพื่อดูรายละเอียด พิกัด GPS และเวลาเปิด-ปิด</div>
     </div>
   </section>
 
-  <!-- ช่องค้นหาเหลือแค่ช่องหาสถานที่อย่างเดียว -->
+  <!-- ช่องค้นหาเหลือแค่ช่องหาสถานที่ -->
   <section class="top-search-panel" aria-label="ค้นหาสถานที่">
     <div class="search-left-box">
       <label for="filter-place">ค้นหาสถานที่:</label>
-      <input type="text" id="filter-place" placeholder="พิมพ์ชื่อสถานที่ เช่น พระปรางค์สามยอด, เขื่อนป่าสัก, ถ้ำเขาวง, น้ำตกวังก้านเหลือง...">
+      <input type="text" id="filter-place" placeholder="พิมพ์ชื่อสถานที่หรืออำเภอ เช่น พระปรางค์สามยอด, เขื่อนป่าสัก, ชัยบาดาล...">
       <button type="button" id="clear-search-btn" class="btn-cancel">ล้างคำค้นหา</button>
     </div>
     <div id="search-summary" class="search-summary-line"></div>
   </section>
 
-  <!-- บล็อกรูปภาพแยกตามหมวดหมู่ -->
-  <section class="gallery-section" aria-label="แกลเลอรีสถานที่ท่องเที่ยวจังหวัดลพบุรี">
+  <!-- บล็อกรูปภาพ 100 สถานที่ -->
+  <section class="gallery-section" id="gallery-section" aria-label="แกลเลอรี 100 สถานที่จังหวัดลพบุรี">
     <div class="gallery-header">
-      <h2>สถานที่ยอดฮิตในลพบุรีแยกตามหมวดหมู่</h2>
+      <h2>สถานที่ท่องเที่ยวในจังหวัดลพบุรี (กดแล้วบล็อกจะค่อยๆ เลื่อนขึ้นมา)</h2>
       <div class="gallery-tabs" id="gallery-tabs">
-        <button type="button" class="gal-tab active" data-gal-cat="ทั้งหมด">ทั้งหมด</button>
+        <button type="button" class="gal-tab active" data-gal-cat="ทั้งหมด">ทั้งหมด (100)</button>
         <button type="button" class="gal-tab" data-gal-cat="โบราณสถาน">โบราณสถาน</button>
-        <button type="button" class="gal-tab" data-gal-cat="พิพิธภัณฑ์">พิพิธภัณฑ์</button>
         <button type="button" class="gal-tab" data-gal-cat="ธรรมชาติ">ธรรมชาติ</button>
+        <button type="button" class="gal-tab" data-gal-cat="พิพิธภัณฑ์">พิพิธภัณฑ์</button>
         <button type="button" class="gal-tab" data-gal-cat="คาเฟ่">คาเฟ่</button>
       </div>
     </div>
+
     <div class="gallery-grid" id="gallery-grid"></div>
+
+    <div class="pagination-bar">
+      <div id="page-info" class="page-info">หน้า 1 / 5</div>
+      <div class="page-btns">
+        <button type="button" id="prev-page-btn" class="btn-cancel">หน้าก่อนหน้า</button>
+        <button type="button" id="next-page-btn">หน้าถัดไป</button>
+      </div>
+    </div>
   </section>
 </div>
 
-<!-- HAMBURGER DRAWER (มุมซ้ายบน) -->
+<!-- HAMBURGER DRAWER -->
 <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true">
   <aside class="drawer-panel" role="dialog" aria-label="เมนูนำทางและการตั้งค่า">
     <div class="drawer-head">
@@ -911,7 +876,7 @@ button:active:not(:disabled) {
   </aside>
 </div>
 
-<!-- MODAL รายละเอียดสถานที่เมื่อกดที่รูปภาพ -->
+<!-- MODAL รายละเอียดสถานที่ -->
 <div id="detail-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
   <div class="modal-card">
     <div class="modal-hero">
@@ -956,7 +921,7 @@ button:active:not(:disabled) {
   </div>
 </div>
 
-<!-- MODAL สำหรับเมนูใน Hamburger (ล็อกอิน / ตั้งค่า / ข้อมูลสำคัญ / คู่มือ / ติดต่อช่วยเหลือ) -->
+<!-- MODAL เมนู Hamburger -->
 <div id="feature-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="feature-modal-title">
   <div class="info-modal-card">
     <div class="info-modal-head">
@@ -983,27 +948,10 @@ function escapeHtml(str) {
     .replace(/'/g, "&#039;");
 }
 
-// รูปภาพสำรองแบบกราฟิก (SVG Data URI) เพื่อให้มั่นใจว่าไม่มีรูปไหนหายหรือขึ้นกล่องว่าง
-function makeFallbackSvg(title, category, color1 = "#1e3a8a", color2 = "#b45309") {
-  const safeTitle = String(title || "ลพบุรี").slice(0, 26);
-  const safeCat = String(category || "จังหวัดลพบุรี").slice(0, 20);
-  const svg = `
-    <svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
-      <defs>
-        <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="${color1}"/>
-          <stop offset="100%" stop-color="${color2}"/>
-        </linearGradient>
-      </defs>
-      <rect width="800" height="500" fill="url(#g)"/>
-      <circle cx="670" cy="110" r="90" fill="rgba(255,255,255,0.08)"/>
-      <circle cx="130" cy="410" r="120" fill="rgba(255,255,255,0.06)"/>
-      <rect x="44" y="42" width="210" height="36" rx="18" fill="rgba(15,23,42,0.55)"/>
-      <text x="149" y="66" fill="#fde68a" font-size="18" font-family="sans-serif" font-weight="bold" text-anchor="middle">${safeCat}</text>
-      <text x="48" y="255" fill="#ffffff" font-size="38" font-family="sans-serif" font-weight="bold">${safeTitle}</text>
-      <text x="48" y="302" fill="#fef3c7" font-size="22" font-family="sans-serif">จังหวัดลพบุรี • Lopburi Travel Guide</text>
-    </svg>
-  `.trim();
+function makeFallbackSvg(title, category, c1 = "#172554", c2 = "#b45309") {
+  const safeTitle = String(title || "จังหวัดลพบุรี").slice(0, 28);
+  const safeCat = String(category || "ลพบุรี").slice(0, 18);
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect width="800" height="500" fill="url(#g)"/><rect x="40" y="38" width="210" height="36" rx="18" fill="rgba(15,23,42,0.55)"/><text x="145" y="62" fill="#fde68a" font-size="18" font-family="sans-serif" font-weight="bold" text-anchor="middle">${safeCat}</text><text x="44" y="252" fill="#ffffff" font-size="34" font-family="sans-serif" font-weight="bold">${safeTitle}</text><text x="44" y="298" fill="#fef3c7" font-size="21" font-family="sans-serif">จังหวัดลพบุรี • Lopburi Travel</text></svg>`;
   return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
 }
 
@@ -1017,596 +965,79 @@ function attachSafeImage(imgEl, primaryUrl, fallbackUrl) {
   imgEl.src = primaryUrl || fallbackUrl;
 }
 
-const LOPBURI_PLACES = [
+const FEATURED_10 = [
   {
     name: "พระปรางค์สามยอด",
     category: "โบราณสถาน",
     district: "ตำบลท่าหิน อำเภอเมืองลพบุรี",
-    description: "แลนด์มาร์กยอดฮิตของลพบุรี ศิลปะขอมแบบบายน ปรางค์ศิลาแลง 3 องค์เรียงต่อกันใจกลางเมืองเก่า",
+    description: "แลนด์มาร์กสำคัญของลพบุรี ปรางค์ศิลาแลง 3 องค์ศิลปะขอมแบบบายน",
     coordinates: "14.8032, 100.6144",
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=14.8032,100.6144",
-    openDays: "เปิดทุกวัน (จันทร์ - อาทิตย์)",
-    opening_hours: "08:30 - 16:30 น.",
-    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Phra_Prang_Sam_Yot_Lopburi.jpg/800px-Phra_Prang_Sam_Yot_Lopburi.jpg",
-    fallback: makeFallbackSvg("พระปรางค์สามยอด", "โบราณสถาน", "#1e3a8a", "#b45309")
+    openDays: "เปิดทุกวัน",
+    opening_hours: "08:30-16:30",
+    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Phra_Prang_Sam_Yot_Lopburi.jpg/800px-Phra_Prang_Sam_Yot_Lopburi.jpg"
   },
   {
     name: "วัดพระศรีรัตนมหาธาตุ ลพบุรี",
     category: "โบราณสถาน",
     district: "ตำบลท่าหิน อำเภอเมืองลพบุรี",
-    description: "โบราณสถานขนาดใหญ่และงดงามใกล้สถานีรถไฟลพบุรี โดดเด่นด้วยพระปรางค์องค์ใหญ่และลวดลายปูนปั้นโบราณ",
+    description: "วัดเก่าแก่ขนาดใหญ่ตรงข้ามสถานีรถไฟลพบุรี โดดเด่นด้วยพระปรางค์ประธาน",
     coordinates: "14.8002, 100.6126",
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=14.8002,100.6126",
-    openDays: "เปิดทุกวัน (จันทร์ - อาทิตย์)",
-    opening_hours: "08:00 - 17:00 น.",
-    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Wat_Phra_Si_Rattana_Mahathat%2C_Lopburi_%28I%29.jpg/800px-Wat_Phra_Si_Rattana_Mahathat%2C_Lopburi_%28I%29.jpg",
-    fallback: makeFallbackSvg("วัดพระศรีรัตนมหาธาตุ", "โบราณสถาน", "#78350f", "#d97706")
-  },
-  {
-    name: "วัดไลย์",
-    category: "โบราณสถาน",
-    district: "ตำบลเขาสมอคอน อำเภอท่าวุ้ง",
-    description: "วัดเก่าแก่ชื่อดังของลพบุรี โดดเด่นด้วยพระพุทธไสยาสน์และวิหารที่มีลวดลายปูนปั้นฝีมือช่างโบราณ",
-    coordinates: "14.8965, 100.5172",
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=14.8965,100.5172",
-    openDays: "เปิดทุกวัน (จันทร์ - อาทิตย์)",
-    opening_hours: "07:30 - 17:00 น.",
-    image: "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=800&q=80",
-    fallback: makeFallbackSvg("วัดไลย์", "โบราณสถาน", "#1e3a8a", "#92400e")
-  },
-  {
-    name: "พระปรางค์แขก",
-    category: "โบราณสถาน",
-    district: "ตำบลท่าหิน อำเภอเมืองลพบุรี",
-    description: "โบราณสถานเก่าแก่ที่สุดแห่งหนึ่งในตัวเมืองลพบุรี ก่อด้วยอิฐไม่สอปูน อยู่ไม่ไกลจากพระปรางค์สามยอด",
-    coordinates: "14.8027, 100.6159",
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=14.8027,100.6159",
-    openDays: "เปิดทุกวัน (จันทร์ - อาทิตย์)",
-    opening_hours: "08:00 - 17:00 น.",
-    image: "https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=800&q=80",
-    fallback: makeFallbackSvg("พระปรางค์แขก", "โบราณสถาน", "#9a3412", "#b45309")
+    openDays: "เปิดทุกวัน",
+    opening_hours: "08:00-17:00",
+    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Wat_Phra_Si_Rattana_Mahathat%2C_Lopburi_%28I%29.jpg/800px-Wat_Phra_Si_Rattana_Mahathat%2C_Lopburi_%28I%29.jpg"
   },
   {
     name: "พระนารายณ์ราชนิเวศน์",
     category: "พิพิธภัณฑ์",
     district: "ตำบลท่าหิน อำเภอเมืองลพบุรี",
-    description: "วังโบราณสมัยสมเด็จพระนารายณ์มหาราช ที่เที่ยวทางประวัติศาสตร์ยอดนิยม ภายในมีพิพิธภัณฑสถานแห่งชาติ",
+    description: "พระราชวังโบราณสมัยสมเด็จพระนารายณ์มหาราชและพิพิธภัณฑสถานแห่งชาติ",
     coordinates: "14.8006, 100.6094",
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=14.8006,100.6094",
-    openDays: "วันพุธ - วันอาทิตย์ (ปิดวันจันทร์ - อังคาร)",
-    opening_hours: "09:00 - 16:00 น.",
-    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Phra_Narai_Ratchaniwet_%28I%29.jpg/800px-Phra_Narai_Ratchaniwet_%28I%29.jpg",
-    fallback: makeFallbackSvg("พระนารายณ์ราชนิเวศน์", "พิพิธภัณฑ์", "#172554", "#1d4ed8")
+    openDays: "วันพุธ - วันอาทิตย์",
+    opening_hours: "09:00-16:00",
+    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Phra_Narai_Ratchaniwet_%28I%29.jpg/800px-Phra_Narai_Ratchaniwet_%28I%29.jpg"
   },
   {
     name: "บ้านหลวงรับราชทูต (บ้านวิชาเยนทร์)",
     category: "พิพิธภัณฑ์",
     district: "ตำบลท่าหิน อำเภอเมืองลพบุรี",
-    description: "โบราณสถานสถาปัตยกรรมผสมผสานไทย-ยุโรป ที่พำนักของคณะทูตฝรั่งเศสสมัยสมเด็จพระนารายณ์มหาราช",
+    description: "โบราณสถานสถาปัตยกรรมผสมผสานไทยและตะวันตกสมัยสมเด็จพระนารายณ์",
     coordinates: "14.8048, 100.6105",
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=14.8048,100.6105",
-    openDays: "วันพุธ - วันอาทิตย์ (ปิดวันจันทร์ - อังคาร)",
-    opening_hours: "08:30 - 16:30 น.",
-    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Ban_Wichayen%2C_Lopburi_%28II%29.jpg/800px-Ban_Wichayen%2C_Lopburi_%28II%29.jpg",
-    fallback: makeFallbackSvg("บ้านหลวงรับราชทูต", "พิพิธภัณฑ์", "#1e3a8a", "#0f766e")
+    openDays: "วันพุธ - วันอาทิตย์",
+    opening_hours: "08:30-16:30",
+    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Ban_Wichayen%2C_Lopburi_%28II%29.jpg/800px-Ban_Wichayen%2C_Lopburi_%28II%29.jpg"
   },
   {
     name: "เขื่อนป่าสักชลสิทธิ์",
     category: "ธรรมชาติ",
     district: "ตำบลหนองบัว อำเภอพัฒนานิคม",
-    description: "จุดเช็กอินยอดฮิตของลพบุรี ชมวิวสันเขื่อนกว้างสุดสายตา ถ่ายรูปป้ายเขื่อน และนั่งรถไฟลอยน้ำช่วงฤดูหนาว",
+    description: "เขื่อนดินยาวที่สุดในเมืองไทย จุดชมวิวสันเขื่อนและพิพิธภัณฑ์ลุ่มน้ำป่าสัก",
     coordinates: "14.8594, 101.0736",
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=14.8594,101.0736",
-    openDays: "เปิดทุกวัน (จันทร์ - อาทิตย์)",
-    opening_hours: "06:00 - 18:00 น.",
-    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Pasak_Jolasid_Dam.jpg/800px-Pasak_Jolasid_Dam.jpg",
-    fallback: makeFallbackSvg("เขื่อนป่าสักชลสิทธิ์", "ธรรมชาติ", "#0f766e", "#1e3a8a")
+    openDays: "เปิดทุกวัน",
+    opening_hours: "06:00-18:00",
+    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Pasak_Jolasid_Dam.jpg/800px-Pasak_Jolasid_Dam.jpg"
   },
   {
     name: "ทุ่งทานตะวันเขาจีนแล",
     category: "ธรรมชาติ",
     district: "ตำบลนิคมสร้างตนเอง อำเภอเมืองลพบุรี",
-    description: "จุดถ่ายรูปทุ่งทานตะวันยอดนิยมของลพบุรี มีเขาหินปูนเขาจีนแลเป็นฉากหลัง บรรยากาศสวยสดใส",
+    description: "ทุ่งดอกทานตะวันยอดนิยมฉากหลังภูเขาหินปูนเขาจีนแล",
     coordinates: "14.7975, 100.7422",
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=14.7975,100.7422",
-    openDays: "เปิดทุกวัน (ช่วงฤดูดอกไม้บาน พ.ย. - ม.ค.)",
-    opening_hours: "06:30 - 18:00 น.",
-    image: "https://images.unsplash.com/photo-1597848212624-a19eb35e2651?auto=format&fit=crop&w=800&q=80",
-    fallback: makeFallbackSvg("ทุ่งทานตะวันเขาจีนแล", "ธรรมชาติ", "#b45309", "#ca8a04")
-  },
-  {
-    name: "ทุ่งทานตะวันไร่คุณจำปี",
-    category: "ธรรมชาติ",
-    district: "ตำบลช่องสาริกา อำเภอพัฒนานิคม",
-    description: "อีกหนึ่งจุดชมทุ่งดอกทานตะวันสีเหลืองอร่ามยอดฮิตที่นักท่องเที่ยวนิยมแวะถ่ายรูปช่วงปลายปีถึงต้นปี",
-    coordinates: "14.9562, 101.0598",
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=14.9562,101.0598",
-    openDays: "เปิดทุกวัน (ช่วงฤดูดอกไม้บาน พ.ย. - ม.ค.)",
-    opening_hours: "06:30 - 18:00 น.",
-    image: "https://images.unsplash.com/photo-1470509037663-253afd7f0f51?auto=format&fit=crop&w=800&q=80",
-    fallback: makeFallbackSvg("ทุ่งทานตะวันไร่คุณจำปี", "ธรรมชาติ", "#a16207", "#d97706")
-  },
-  {
-    name: "น้ำตกวังก้านเหลือง",
-    category: "ธรรมชาติ",
-    district: "ตำบลท่าดินดำ อำเภอชัยบาดาล",
-    description: "น้ำตกหินปูนสวยร่มรื่นในโซนอำเภอชัยบาดาล น้ำใสไหลเย็นท่ามกลางป่าไม้ เหมาะสำหรับพักผ่อนกับครอบครัว",
-    coordinates: "14.8726, 101.2134",
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=14.8726,101.2134",
-    openDays: "เปิดทุกวัน (จันทร์ - อาทิตย์)",
-    opening_hours: "08:00 - 17:00 น.",
-    image: "https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=800&q=80",
-    fallback: makeFallbackSvg("น้ำตกวังก้านเหลือง", "ธรรมชาติ", "#0f766e", "#0284c7")
+    openDays: "เปิดทุกวัน (พ.ย. - ม.ค.)",
+    opening_hours: "06:30-18:00",
+    image: "https://images.unsplash.com/photo-1597848212624-a19eb35e2651?auto=format&fit=crop&w=800&q=80"
   },
   {
     name: "วัดถ้ำเขาวง",
     category: "ธรรมชาติ",
-    district: "ตำบลเขาใหญ่ อำเภอชัยบาดาล / ลำนารายณ์",
-    description: "วัดป่าและจุดชมวิวหน้าผาหินปูนบรรยากาศเงียบสงบ ใกล้ย่านลำนารายณ์ เหมาะสำหรับเดินชมธรรมชาติและถ่ายรูป",
+    district: "ตำบลเขาใหญ่ อำเภอชัยบาดาล",
+    description: "วัดป่าและจุดชมวิวหน้าผาหินปูนร่มรื่นใกล้ย่านลำนารายณ์",
     coordinates: "15.0556, 101.1489",
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=15.0556,101.1489",
-    openDays: "เปิดทุกวัน (จันทร์ - อาทิตย์)",
-    opening_hours: "07:00 - 17:30 น.",
-    image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80",
-    fallback: makeFallbackSvg("วัดถ้ำเขาวง", "ธรรมชาติ", "#1e3a8a", "#0f766e")
+    openDays: "เปิดทุกวัน",
+    opening_hours: "07:00-17:30",
+    image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80"
   },
   {
     name: "อ่างเก็บน้ำซับเหล็ก",
     category: "ธรรมชาติ",
     district: "ตำบลนิคมสร้างตนเอง อำเภอเมืองลพบุรี",
-    description: "อ่างเก็บน้ำวิวภูเขาบรรยากาศดี ยอดฮิตสำหรับเดินเล่นรับลม ถ่ายรูปวิวสะพานและผืนน้ำยามเย็น",
-    coordinates: "14.8412, 100.7418",
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=14.8412,100.7418",
-    openDays: "เปิดทุกวัน (จันทร์ - อาทิตย์)",
-    opening_hours: "06:00 - 18:30 น.",
-    image: "https://images.unsplash.com/photo-1439066615861-d1af74d74000?auto=format&fit=crop&w=800&q=80",
-    fallback: makeFallbackSvg("อ่างเก็บน้ำซับเหล็ก", "ธรรมชาติ", "#0369a1", "#0f766e")
-  },
-  {
-    name: "จุดชมวิวเขาพระยาเดินธง",
-    category: "ธรรมชาติ",
-    district: "ตำบลพัฒนานิคม อำเภอพัฒนานิคม",
-    description: "จุดชมวิวมุมสูงยอดฮิต มองเห็นวิวผืนป่าและทุ่งกว้างได้แบบพาโนรามา ยิ่งช่วงเช้าหรือเย็นอากาศดีมาก",
-    coordinates: "14.8935, 101.0231",
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=14.8935,101.0231",
-    openDays: "เปิดทุกวัน (จันทร์ - อาทิตย์)",
-    opening_hours: "06:00 - 18:00 น.",
-    image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80",
-    fallback: makeFallbackSvg("จุดชมวิวเขาพระยาเดินธง", "ธรรมชาติ", "#172554", "#b45309")
-  },
-  {
-    name: "คาเฟ่ริมเขื่อนป่าสักชลสิทธิ์",
-    category: "คาเฟ่",
-    district: "ตำบลพัฒนานิคม อำเภอพัฒนานิคม",
-    description: "คาเฟ่ยอดนิยมสำหรับแวะพักจิบกาแฟ ชมวิวผืนน้ำและทิวเขาบรรยากาศสบายๆ ใกล้เขื่อนป่าสัก",
-    coordinates: "14.8548, 101.0692",
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=14.8548,101.0692",
-    openDays: "เปิดทุกวัน (จันทร์ - อาทิตย์)",
-    opening_hours: "08:00 - 18:00 น.",
-    image: "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80",
-    fallback: makeFallbackSvg("คาเฟ่ริมเขื่อนป่าสัก", "คาเฟ่", "#78350f", "#d97706")
-  },
-  {
-    name: "คาเฟ่ชมวิวเมืองเก่าลพบุรี",
-    category: "คาเฟ่",
-    district: "ตำบลท่าหิน อำเภอเมืองลพบุรี",
-    description: "คาเฟ่บรรยากาศอบอุ่นใจกลางโซนเมืองเก่า เหมาะสำหรับนั่งพักเติมพลังหลังเดินเที่ยวโบราณสถาน",
-    coordinates: "14.8021, 100.6130",
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=14.8021,100.6130",
-    openDays: "เปิดทุกวัน (จันทร์ - อาทิตย์)",
-    opening_hours: "09:00 - 19:00 น.",
-    image: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80",
-    fallback: makeFallbackSvg("คาเฟ่ชมวิวเมืองเก่า", "คาเฟ่", "#451a03", "#b45309")
-  }
-];
-
-// ตั้งค่ารูปแบนเนอร์ให้มี fallback กันรูปหายเช่นกัน
-attachSafeImage(
-  document.getElementById("hero-banner-img"),
-  "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Phra_Prang_Sam_Yot_Lopburi.jpg/1280px-Phra_Prang_Sam_Yot_Lopburi.jpg",
-  makeFallbackSvg("จังหวัดลพบุรี", "Lopburi Travel Guide", "#172554", "#b45309")
-);
-
-const galleryGrid = document.getElementById("gallery-grid");
-const galleryTabs = document.querySelectorAll(".gal-tab");
-const rowCountText = document.getElementById("row-count-text");
-const refreshButton = document.getElementById("refresh-button");
-const randomPlaceButton = document.getElementById("random-place-button");
-const searchSummary = document.getElementById("search-summary");
-const filterPlace = document.getElementById("filter-place");
-const clearSearchBtn = document.getElementById("clear-search-btn");
-
-// Hamburger Drawer elements
-const hamburgerBtn = document.getElementById("hamburger-btn");
-const drawerBackdrop = document.getElementById("drawer-backdrop");
-const drawerCloseBtn = document.getElementById("drawer-close-btn");
-const menuLoginBtn = document.getElementById("menu-login-btn");
-const menuLoginLabel = document.getElementById("menu-login-label");
-const menuLoginStatus = document.getElementById("menu-login-status");
-const menuThemeBtn = document.getElementById("menu-theme-btn");
-const menuThemeStatus = document.getElementById("menu-theme-status");
-const menuSettingsBtn = document.getElementById("menu-settings-btn");
-const menuImportantBtn = document.getElementById("menu-important-btn");
-const menuGuideBtn = document.getElementById("menu-guide-btn");
-const menuSupportBtn = document.getElementById("menu-support-btn");
-
-// Detail Modal elements
-const detailModal = document.getElementById("detail-modal");
-const modalImg = document.getElementById("modal-img");
-const modalCat = document.getElementById("modal-cat");
-const modalArea = document.getElementById("modal-area");
-const modalTitle = document.getElementById("modal-title");
-const modalDesc = document.getElementById("modal-desc");
-const modalDistrict = document.getElementById("modal-district");
-const modalCoords = document.getElementById("modal-coords");
-const modalDays = document.getElementById("modal-days");
-const modalHours = document.getElementById("modal-hours");
-const modalMapLink = document.getElementById("modal-map-link");
-const copyCoordsBtn = document.getElementById("copy-coords-btn");
-const modalCloseBtn = document.getElementById("modal-close-btn");
-const modalDoneBtn = document.getElementById("modal-done-btn");
-
-// Feature Modal elements
-const featureModal = document.getElementById("feature-modal");
-const featureModalTitle = document.getElementById("feature-modal-title");
-const featureModalContent = document.getElementById("feature-modal-content");
-const featureModalClose = document.getElementById("feature-modal-close");
-
-let allPlaces = [...LOPBURI_PLACES];
-let visiblePlaces = [...LOPBURI_PLACES];
-let selectedTabCategory = "ทั้งหมด";
-let activeModalPlace = null;
-let currentUser = null;
-
-function setTheme(theme) {
-  const isDark = theme === "dark";
-  document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
-  menuThemeStatus.textContent = isDark ? "โหมดมืด" : "โหมดสว่าง";
-  localStorage.setItem("lopburi_theme", isDark ? "dark" : "light");
-}
-
-setTheme(localStorage.getItem("lopburi_theme") === "dark" ? "dark" : "light");
-
-function openDrawer() {
-  drawerBackdrop.classList.add("open");
-  drawerBackdrop.setAttribute("aria-hidden", "false");
-  hamburgerBtn.setAttribute("aria-expanded", "true");
-}
-
-function closeDrawer() {
-  drawerBackdrop.classList.remove("open");
-  drawerBackdrop.setAttribute("aria-hidden", "true");
-  hamburgerBtn.setAttribute("aria-expanded", "false");
-}
-
-hamburgerBtn.addEventListener("click", openDrawer);
-drawerCloseBtn.addEventListener("click", closeDrawer);
-drawerBackdrop.addEventListener("click", (e) => {
-  if (e.target === drawerBackdrop) closeDrawer();
-});
-
-function openFeatureModal(title, htmlContent) {
-  closeDrawer();
-  featureModalTitle.textContent = title;
-  featureModalContent.innerHTML = htmlContent;
-  featureModal.classList.add("open");
-  document.body.style.overflow = "hidden";
-}
-
-function closeFeatureModal() {
-  featureModal.classList.remove("open");
-  if (!detailModal.classList.contains("open")) {
-    document.body.style.overflow = "";
-  }
-}
-
-featureModalClose.addEventListener("click", closeFeatureModal);
-featureModal.addEventListener("click", (e) => {
-  if (e.target === featureModal) closeFeatureModal();
-});
-
-menuThemeBtn.addEventListener("click", () => {
-  const current = document.documentElement.getAttribute("data-theme");
-  setTheme(current === "dark" ? "light" : "dark");
-});
-
-menuLoginBtn.addEventListener("click", () => {
-  if (currentUser) {
-    openFeatureModal("บัญชีผู้ใช้งาน", `
-      <div class="info-note">
-        เข้าสู่ระบบในชื่อ: <strong>${escapeHtml(currentUser)}</strong>
-      </div>
-      <div class="modal-actions">
-        <button type="button" id="logout-confirm-btn" class="btn-cancel">ออกจากระบบ</button>
-        <button type="button" id="close-login-info-btn">ตกลง</button>
-      </div>
-    `);
-    document.getElementById("logout-confirm-btn").addEventListener("click", () => {
-      currentUser = null;
-      menuLoginLabel.textContent = "ล็อกอินเข้าใช้งาน";
-      menuLoginStatus.textContent = "ผู้เยี่ยมชม";
-      closeFeatureModal();
-    });
-    document.getElementById("close-login-info-btn").addEventListener("click", closeFeatureModal);
-    return;
-  }
-
-  openFeatureModal("ล็อกอินเข้าใช้งาน", `
-    <form id="login-form" class="field-stack">
-      <div class="field-stack">
-        <label for="login-name">ชื่อผู้ใช้งานหรืออีเมล</label>
-        <input type="text" id="login-name" placeholder="เช่น ผู้สำรวจลพบุรี" required>
-      </div>
-      <div class="field-stack">
-        <label for="login-pass">รหัสผ่าน</label>
-        <input type="password" id="login-pass" placeholder="กรอกรหัสผ่าน" required>
-      </div>
-      <div class="modal-actions">
-        <button type="submit">เข้าสู่ระบบ</button>
-        <button type="button" id="cancel-login-btn" class="btn-cancel">ยกเลิก</button>
-      </div>
-    </form>
-  `);
-
-  document.getElementById("cancel-login-btn").addEventListener("click", closeFeatureModal);
-  document.getElementById("login-form").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const uname = document.getElementById("login-name").value.trim() || "ผู้ใช้งาน";
-    currentUser = uname;
-    menuLoginLabel.textContent = `บัญชี: ${uname}`;
-    menuLoginStatus.textContent = "ออนไลน์";
-    closeFeatureModal();
-  });
-});
-
-menuSettingsBtn.addEventListener("click", () => {
-  const curTheme = document.documentElement.getAttribute("data-theme");
-  openFeatureModal("ตั้งค่าต่างๆ", `
-    <div class="field-stack">
-      <label for="setting-theme-select">ธีมสีของหน้าเว็บ</label>
-      <select id="setting-theme-select">
-        <option value="light" ${curTheme === "light" ? "selected" : ""}>โหมดสว่าง (Light Mode)</option>
-        <option value="dark" ${curTheme === "dark" ? "selected" : ""}>โหมดมืด (Dark Mode)</option>
-      </select>
-    </div>
-    <div class="info-note">
-      <strong>ตัวช่วยรูปภาพสำรอง:</strong> เปิดใช้งานอัตโนมัติทุกการ์ดเพื่อป้องกันรูปหาย
-    </div>
-    <div class="modal-actions">
-      <button type="button" id="save-settings-btn">บันทึกการตั้งค่า</button>
-    </div>
-  `);
-  document.getElementById("save-settings-btn").addEventListener("click", () => {
-    setTheme(document.getElementById("setting-theme-select").value);
-    closeFeatureModal();
-  });
-});
-
-menuImportantBtn.addEventListener("click", () => {
-  openFeatureModal("ข้อมูลสำคัญจังหวัดลพบุรี", `
-    <div class="info-note">
-      <strong>• โบราณสถานและพิพิธภัณฑ์:</strong> พระนารายณ์ราชนิเวศน์ และบ้านหลวงรับราชทูต ปิดวันจันทร์-อังคาร ควรเช็กวันก่อนเดินทาง<br>
-      <strong>• ฤดูทุ่งทานตะวัน:</strong> นิยมเที่ยวช่วงปลายปีถึงต้นปี (พ.ย. - ม.ค.) แนะนำไปช่วงเช้าหรือบ่ายแก่ๆ<br>
-      <strong>• โซนชัยบาดาล / ลำนารายณ์:</strong> มีน้ำตกวังก้านเหลือง วัดถ้ำเขาวง และเส้นทางเชื่อมต่อไปเขื่อนป่าสักชลสิทธิ์
-    </div>
-    <button type="button" id="close-imp-btn">เข้าใจแล้ว</button>
-  `);
-  document.getElementById("close-imp-btn").addEventListener("click", closeFeatureModal);
-});
-
-menuGuideBtn.addEventListener("click", () => {
-  openFeatureModal("คู่มือการใช้งาน", `
-    <div class="info-note">
-      <strong>1. ค้นหาสถานที่:</strong> พิมพ์ชื่อสถานที่ในช่องค้นหามุมซ้ายบน ระบบจะกรองทันที<br>
-      <strong>2. แยกหมวดหมู่:</strong> กดแท็บหมวดหมู่ด้านบนแกลเลอรีเพื่อดูเฉพาะหมวดที่สนใจ<br>
-      <strong>3. ดูรายละเอียดทั้งหมด:</strong> กดที่รูปภาพหรือปุ่ม "ดูรายละเอียด" เพื่อดูพิกัด GPS เวลาเปิด-ปิด และเปิด Google Maps
-    </div>
-    <button type="button" id="close-guide-btn">ปิดคู่มือ</button>
-  `);
-  document.getElementById("close-guide-btn").addEventListener("click", closeFeatureModal);
-});
-
-menuSupportBtn.addEventListener("click", () => {
-  openFeatureModal("ติดต่อช่วยเหลือ", `
-    <div class="info-note">
-      <strong>พื้นที่บริการข้อมูล:</strong> จังหวัดลพบุรี<br>
-      <strong>หากพบข้อมูลหรือรูปภาพผิดพลาด:</strong> สามารถกดปุ่ม "อัปเดตข้อมูล" ที่มุมขวาบนเพื่อรีเฟรชข้อมูลล่าสุดจากระบบได้ทันที
-    </div>
-    <button type="button" id="close-sup-btn">ปิดหน้าต่าง</button>
-  `);
-  document.getElementById("close-sup-btn").addEventListener("click", closeFeatureModal);
-});
-
-function openPlaceByData(place) {
-  if (!place) return;
-  activeModalPlace = place;
-
-  modalImg.style.display = "block";
-  const fb = place.fallback || makeFallbackSvg(place.name, place.category);
-  attachSafeImage(modalImg, place.image, fb);
-  modalImg.alt = place.name || "";
-
-  modalCat.textContent = place.category || "สถานที่ท่องเที่ยว";
-  modalArea.textContent = place.district || "จังหวัดลพบุรี";
-  modalTitle.textContent = place.name || "";
-  modalDesc.textContent = place.description || "สถานที่ท่องเที่ยวยอดฮิตในจังหวัดลพบุรี";
-  modalDistrict.textContent = place.district || "จังหวัดลพบุรี";
-  modalCoords.textContent = place.coordinates || "จังหวัดลพบุรี";
-  modalDays.textContent = place.openDays || "เปิดทุกวัน";
-  modalHours.textContent = place.opening_hours || "-";
-  modalMapLink.href = place.mapUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((place.name || "") + " ลพบุรี")}`;
-  copyCoordsBtn.textContent = "คัดลอกพิกัด";
-
-  detailModal.classList.add("open");
-  document.body.style.overflow = "hidden";
-}
-
-function closePlaceModal() {
-  detailModal.classList.remove("open");
-  if (!featureModal.classList.contains("open")) {
-    document.body.style.overflow = "";
-  }
-}
-
-copyCoordsBtn.addEventListener("click", async () => {
-  if (!activeModalPlace || !activeModalPlace.coordinates) return;
-  try {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      await navigator.clipboard.writeText(activeModalPlace.coordinates);
-    }
-  } catch (_) {}
-  copyCoordsBtn.textContent = "คัดลอกแล้ว";
-});
-
-randomPlaceButton.addEventListener("click", () => {
-  const pool = visiblePlaces.length > 0 ? visiblePlaces : allPlaces;
-  if (pool.length === 0) return;
-  openPlaceByData(pool[Math.floor(Math.random() * pool.length)]);
-});
-
-modalCloseBtn.addEventListener("click", closePlaceModal);
-modalDoneBtn.addEventListener("click", closePlaceModal);
-detailModal.addEventListener("click", (e) => {
-  if (e.target === detailModal) closePlaceModal();
-});
-
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") {
-    if (detailModal.classList.contains("open")) closePlaceModal();
-    if (featureModal.classList.contains("open")) closeFeatureModal();
-    if (drawerBackdrop.classList.contains("open")) closeDrawer();
-  }
-});
-
-function renderGallery() {
-  rowCountText.textContent = `ทั้งหมด ${visiblePlaces.length} สถานที่`;
-  searchSummary.textContent = `แสดง ${visiblePlaces.length} จาก ${allPlaces.length} สถานที่ยอดฮิตในลพบุรี (กดที่รูปภาพเพื่อดูรายละเอียดทั้งหมด)`;
-
-  if (visiblePlaces.length === 0) {
-    galleryGrid.innerHTML = `
-      <div class="empty-gallery">
-        <strong>ไม่พบสถานที่ที่ตรงกับคำค้นหา</strong>
-        <div style="font-size: 0.85rem; margin-top: 4px;">ลองเปลี่ยนคำค้นหาหรือกด "ล้างคำค้นหา"</div>
-      </div>
-    `;
-    return;
-  }
-
-  galleryGrid.innerHTML = visiblePlaces.map((item, idx) => {
-    const fb = item.fallback || makeFallbackSvg(item.name, item.category);
-    return `
-      <article class="place-card anim-card" style="animation-delay: ${Math.min(idx * 35, 350)}ms;" data-place-index="${idx}">
-        <div class="place-img-box">
-          <img
-            src="${escapeHtml(item.image || fb)}"
-            data-fallback="${escapeHtml(fb)}"
-            alt="${escapeHtml(item.name)}"
-            loading="lazy"
-            onerror="if(this.dataset.fb!=='1'){this.dataset.fb='1';this.src=this.dataset.fallback;}"
-          >
-          <span class="place-cat-pill">${escapeHtml(item.category || "สถานที่ท่องเที่ยว")}</span>
-          <span class="place-time-pill">${escapeHtml(item.opening_hours || "-")}</span>
-        </div>
-        <div class="place-body">
-          <div class="place-district">${escapeHtml(item.district || "จังหวัดลพบุรี")}</div>
-          <h3>${escapeHtml(item.name)}</h3>
-          <p class="place-preview-desc">${escapeHtml(item.description || "")}</p>
-          <button type="button" class="btn-open-detail" data-place-index="${idx}">ดูรายละเอียดทั้งหมด</button>
-        </div>
-      </article>
-    `;
-  }).join("");
-}
-
-galleryGrid.addEventListener("click", (e) => {
-  const target = e.target.closest("[data-place-index]");
-  if (!target) return;
-  const idx = Number(target.getAttribute("data-place-index"));
-  if (visiblePlaces[idx]) openPlaceByData(visiblePlaces[idx]);
-});
-
-function applyFilters() {
-  const q = filterPlace.value.trim().toLowerCase();
-  const cat = selectedTabCategory === "ทั้งหมด" ? "" : selectedTabCategory;
-
-  visiblePlaces = allPlaces.filter((item) => {
-    const itemCat = (item.category || "").toLowerCase();
-    const itemText = `${item.name || ""} ${item.district || ""} ${item.description || ""}`.toLowerCase();
-    if (cat && !itemCat.includes(cat.toLowerCase())) return false;
-    if (q && !itemText.includes(q)) return false;
-    return true;
-  });
-
-  renderGallery();
-}
-
-galleryTabs.forEach((tab) => {
-  tab.addEventListener("click", () => {
-    galleryTabs.forEach((t) => t.classList.remove("active"));
-    tab.classList.add("active");
-    selectedTabCategory = tab.getAttribute("data-gal-cat") || "ทั้งหมด";
-    applyFilters();
-  });
-});
-
-filterPlace.addEventListener("input", applyFilters);
-filterPlace.addEventListener("change", applyFilters);
-
-clearSearchBtn.addEventListener("click", () => {
-  filterPlace.value = "";
-  applyFilters();
-  filterPlace.focus();
-});
-
-async function fetchPlaces() {
-  refreshButton.disabled = true;
-  rowCountText.textContent = "กำลังอัปเดต...";
-  try {
-    const response = await fetch(`${SUPABASE_REST_URL}${TABLE_NAME}?select=*`, {
-      method: "GET",
-      headers: {
-        "apikey": SUPABASE_KEY,
-        "Authorization": `Bearer ${SUPABASE_KEY}`,
-        "Content-Type": "application/json"
-      }
-    });
-    if (response.ok) {
-      const dbData = await response.json();
-      if (Array.isArray(dbData) && dbData.length > 0) {
-        const existingNames = new Set(LOPBURI_PLACES.map((p) => p.name.trim()));
-        const extraFromDb = dbData
-          .filter((item) => item.name && !existingNames.has(String(item.name).trim()))
-          .map((item) => ({
-            name: item.name,
-            category: item.category || "ทั่วไป",
-            district: item.district || "จังหวัดลพบุรี",
-            description: "ข้อมูลสถานที่ท่องเที่ยวเพิ่มเติมในจังหวัดลพบุรี",
-            coordinates: "จังหวัดลพบุรี",
-            mapUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.name + " " + (item.district || "ลพบุรี"))}`,
-            openDays: "เปิดทุกวัน",
-            opening_hours: item.opening_hours || "-",
-            image: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Phra_Prang_Sam_Yot_Lopburi.jpg/800px-Phra_Prang_Sam_Yot_Lopburi.jpg",
-            fallback: makeFallbackSvg(item.name, item.category || "ลพบุรี")
-          }));
-        allPlaces = [...LOPBURI_PLACES, ...extraFromDb];
-      } else {
-        allPlaces = [...LOPBURI_PLACES];
-      }
-    } else {
-      allPlaces = [...LOPBURI_PLACES];
-    }
-  } catch (_) {
-    allPlaces = [...LOPBURI_PLACES];
-  } finally {
-    refreshButton.disabled = false;
-    applyFilters();
-  }
-}
-
-refreshButton.addEventListener("click", fetchPlaces);
-
-applyFilters();
-fetchPlaces();
-</script>
-</body>
-</html>
+    description: "อ่างเก็บน้ำวิวภูเขาบรรยากาศดี เห
