@@ -59,9 +59,6 @@ body {
   margin: auto;
 }
 
-/* =====================================
-   แอนิเมชันแบบสมูทละมุน (Glide Up)
-   ===================================== */
 @keyframes smoothGlideUp {
   0% {
     opacity: 0;
@@ -92,9 +89,6 @@ body {
   animation: cardStaggerGlide 0.52s var(--smooth) both;
 }
 
-/* =====================================
-   HEADER & HAMBURGER
-   ===================================== */
 header {
   display: flex;
   justify-content: space-between;
@@ -204,9 +198,6 @@ button:disabled {
   border: 1px solid rgba(45, 212, 191, 0.35);
 }
 
-/* =====================================
-   BANNER มีรูปภาพเต็มคมชัด
-   ===================================== */
 .hero-banner {
   position: relative;
   height: 235px;
@@ -267,9 +258,6 @@ button:disabled {
   max-width: 680px;
 }
 
-/* =====================================
-   TOP-LEFT SEARCH BAR
-   ===================================== */
 .top-search-panel {
   background: var(--card);
   border: 1px solid var(--border);
@@ -319,9 +307,6 @@ button:disabled {
   color: var(--gold);
 }
 
-/* =====================================
-   GALLERY SECTION & CARDS
-   ===================================== */
 .gallery-section {
   background: var(--card);
   border: 1px solid var(--border);
@@ -403,6 +388,7 @@ button:disabled {
   height: 100%;
   object-fit: cover;
   display: block;
+  opacity: 1;
   transition: transform 0.65s var(--smooth);
 }
 
@@ -495,9 +481,6 @@ button:disabled {
   gap: 8px;
 }
 
-/* =====================================
-   DRAWER & MODALS
-   ===================================== */
 .drawer-backdrop {
   position: fixed;
   inset: 0;
@@ -829,22 +812,20 @@ button:disabled {
     </div>
   </header>
 
-  <!-- BANNER รูปภาพชัดเจน -->
   <section class="hero-banner" aria-label="แบนเนอร์จังหวัดลพบุรี">
     <img
       id="hero-banner-img"
       class="hero-banner-img"
-      src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Phra_Prang_Sam_Yot_Lopburi.jpg/1280px-Phra_Prang_Sam_Yot_Lopburi.jpg"
+      src=""
       alt="พระปรางค์สามยอด จังหวัดลพบุรี"
     >
     <div class="hero-scrim">
-      <span class="hero-tag">100 Lopburi Destinations</span>
+      <span class="hero-tag">100 Lopburi Destinations • Unique Visuals</span>
       <div class="hero-title">รวม 100 สถานที่ท่องเที่ยวและจุดเช็กอินลพบุรี</div>
-      <div class="hero-sub">มีรูปภาพทุกสถานที่ กดที่รูปภาพเพื่อดูรายละเอียด พิกัด GPS วันและเวลาเปิด-ปิด และเปิด Google Maps</div>
+      <div class="hero-sub">รูปภาพครบทั้ง 100 สถานที่ไม่ซ้ำกัน กดที่รูปภาพเพื่อดูรายละเอียด พิกัด GPS วันและเวลาเปิด-ปิด และเปิด Google Maps</div>
     </div>
   </section>
 
-  <!-- ช่องค้นหาเหลือแค่ช่องหาสถานที่ -->
   <section class="top-search-panel" aria-label="ค้นหาสถานที่">
     <div class="search-left-box">
       <label for="filter-place">ค้นหาสถานที่:</label>
@@ -854,7 +835,6 @@ button:disabled {
     <div id="search-summary" class="search-summary-line"></div>
   </section>
 
-  <!-- บล็อกรูปภาพ 100 สถานที่ -->
   <section class="gallery-section" id="gallery-section" aria-label="แกลเลอรี 100 สถานที่จังหวัดลพบุรี">
     <div class="gallery-header">
       <h2>สถานที่ท่องเที่ยวในจังหวัดลพบุรี (ทั้งหมด 100 แห่ง)</h2>
@@ -879,7 +859,6 @@ button:disabled {
   </section>
 </div>
 
-<!-- HAMBURGER DRAWER -->
 <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true">
   <aside class="drawer-panel" role="dialog" aria-label="เมนูนำทางและการตั้งค่า">
     <div class="drawer-head">
@@ -917,7 +896,6 @@ button:disabled {
   </aside>
 </div>
 
-<!-- MODAL รายละเอียดสถานที่ -->
 <div id="detail-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
   <div class="modal-card">
     <div class="modal-hero">
@@ -948,7 +926,6 @@ button:disabled {
   </div>
 </div>
 
-<!-- MODAL เมนู Hamburger -->
 <div id="feature-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="feature-modal-title">
   <div class="info-modal-card">
     <div class="info-modal-head">
@@ -970,76 +947,82 @@ function escapeHtml(str) {
     .replace(/'/g, "&#039;");
 }
 
-function makeFallbackSvg(title, category, c1 = "#172554", c2 = "#b45309") {
-  const safeTitle = String(title || "จังหวัดลพบุรี").slice(0, 28);
-  const safeCat = String(category || "ลพบุรี").slice(0, 18);
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect width="800" height="500" fill="url(#g)"/><circle cx="660" cy="110" r="85" fill="rgba(255,255,255,0.08)"/><rect x="40" y="38" width="210" height="36" rx="18" fill="rgba(15,23,42,0.55)"/><text x="145" y="62" fill="#fde68a" font-size="18" font-family="sans-serif" font-weight="bold" text-anchor="middle">${safeCat}</text><text x="44" y="252" fill="#ffffff" font-size="34" font-family="sans-serif" font-weight="bold">${safeTitle}</text><text x="44" y="298" fill="#fef3c7" font-size="21" font-family="sans-serif">จังหวัดลพบุรี • Lopburi Travel</text></svg>`;
+function escapeXml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+const COLOR_PAIRS = [
+  ["#172554", "#b45309"],
+  ["#0f766e", "#1e3a8a"],
+  ["#7c2d12", "#d97706"],
+  ["#1e1b4b", "#0d9488"],
+  ["#312e81", "#c2410c"],
+  ["#064e3b", "#b45309"],
+  ["#4c1d95", "#0284c7"],
+  ["#78350f", "#1d4ed8"]
+];
+
+function makeUniquePlaceSvg(index, title, category, district) {
+  const [c1, c2] = COLOR_PAIRS[index % COLOR_PAIRS.length];
+  const safeTitle = escapeXml(String(title || "สถานที่ลพบุรี").slice(0, 32));
+  const safeCat = escapeXml(String(category || "ลพบุรี").slice(0, 18));
+  const safeDist = escapeXml(String(district || "จังหวัดลพบุรี").slice(0, 36));
+  const numTag = `#${String(index).padStart(3, "0")}`;
+
+  // รูปทรงเรขาคณิตไม่ซ้ำกันตามลำดับ index
+  const cx1 = 560 + ((index * 29) % 170);
+  const cy1 = 90 + ((index * 37) % 140);
+  const r1 = 55 + ((index * 13) % 55);
+  const cx2 = 640 - ((index * 23) % 150);
+  const cy2 = 270 + ((index * 19) % 120);
+  const r2 = 38 + ((index * 17) % 45);
+  const rot = (index * 22) % 180;
+  const rx = 520 + ((index * 31) % 180);
+  const ry = 160 + ((index * 29) % 150);
+
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+    <defs>
+      <linearGradient id="bg${index}" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="${c1}"/>
+        <stop offset="100%" stop-color="${c2}"/>
+      </linearGradient>
+    </defs>
+    <rect width="800" height="500" fill="url(#bg${index})"/>
+    <circle cx="${cx1}" cy="${cy1}" r="${r1}" fill="rgba(255,255,255,0.11)"/>
+    <circle cx="${cx2}" cy="${cy2}" r="${r2}" fill="rgba(254,243,199,0.14)"/>
+    <rect x="${rx}" y="${ry}" width="92" height="92" rx="18" transform="rotate(${rot} ${rx + 46} ${ry + 46})" fill="rgba(255,255,255,0.09)" stroke="rgba(253,230,138,0.35)" stroke-width="2"/>
+    <line x1="0" y1="${110 + ((index * 41) % 260)}" x2="800" y2="${180 + ((index * 27) % 220)}" stroke="rgba(255,255,255,0.08)" stroke-width="2"/>
+    <rect x="36" y="34" width="175" height="34" rx="17" fill="rgba(15,23,42,0.58)"/>
+    <text x="123" y="57" fill="#fde68a" font-size="16" font-family="sans-serif" font-weight="bold" text-anchor="middle">${safeCat}</text>
+    <rect x="676" y="34" width="88" height="34" rx="17" fill="rgba(255,255,255,0.18)"/>
+    <text x="720" y="57" fill="#ffffff" font-size="16" font-family="sans-serif" font-weight="bold" text-anchor="middle">${numTag}</text>
+    <text x="38" y="232" fill="#ffffff" font-size="32" font-family="sans-serif" font-weight="bold">${safeTitle}</text>
+    <text x="38" y="274" fill="#fef3c7" font-size="19" font-family="sans-serif">${safeDist}</text>
+    <text x="38" y="446" fill="rgba(255,255,255,0.82)" font-size="15" font-family="sans-serif">100 สถานที่ท่องเที่ยว จังหวัดลพบุรี • ภาพเฉพาะลำดับที่ ${index}</text>
+  </svg>`;
   return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
 }
 
-const PHOTO_POOL_BY_CATEGORY = {
-  "โบราณสถาน": [
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Phra_Prang_Sam_Yot_Lopburi.jpg/800px-Phra_Prang_Sam_Yot_Lopburi.jpg",
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Wat_Phra_Si_Rattana_Mahathat%2C_Lopburi_%28I%29.jpg/800px-Wat_Phra_Si_Rattana_Mahathat%2C_Lopburi_%28I%29.jpg",
-    "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=800&q=80",
-    "https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=800&q=80"
-  ],
-  "พิพิธภัณฑ์": [
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Phra_Narai_Ratchaniwet_%28I%29.jpg/800px-Phra_Narai_Ratchaniwet_%28I%29.jpg",
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Ban_Wichayen%2C_Lopburi_%28II%29.jpg/800px-Ban_Wichayen%2C_Lopburi_%28II%29.jpg",
-    "https://images.unsplash.com/photo-1544640808-32ca72ac7f37?auto=format&fit=crop&w=800&q=80"
-  ],
-  "ธรรมชาติ": [
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Pasak_Jolasid_Dam.jpg/800px-Pasak_Jolasid_Dam.jpg",
-    "https://images.unsplash.com/photo-1597848212624-a19eb35e2651?auto=format&fit=crop&w=800&q=80",
-    "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80",
-    "https://images.unsplash.com/photo-1439066615861-d1af74d74000?auto=format&fit=crop&w=800&q=80",
-    "https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=800&q=80",
-    "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80",
-    "https://images.unsplash.com/photo-1470509037663-253afd7f0f51?auto=format&fit=crop&w=800&q=80"
-  ],
-  "คาเฟ่": [
-    "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80",
-    "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80",
-    "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80"
-  ]
-};
-
-function attachSmoothImage(imgEl, primaryUrl, fallbackUrl) {
-  imgEl.style.opacity = "0";
-  imgEl.style.transition = "opacity 0.45s ease, transform 0.65s cubic-bezier(0.16, 1, 0.3, 1)";
-  imgEl.onload = function () {
-    this.style.opacity = "1";
-  };
-  imgEl.onerror = function () {
-    if (this.dataset.fbApplied === "1") {
-      this.style.opacity = "1";
-      return;
-    }
-    this.dataset.fbApplied = "1";
-    this.src = fallbackUrl;
-    this.style.opacity = "1";
-  };
-  imgEl.dataset.fbApplied = "0";
-  imgEl.src = primaryUrl || fallbackUrl;
-}
-
 const FEATURED_15 = [
-  { name: "พระปรางค์สามยอด", category: "โบราณสถาน", district: "ตำบลท่าหิน อำเภอเมืองลพบุรี", description: "แลนด์มาร์กสำคัญของลพบุรี ปรางค์ศิลาแลง 3 องค์ศิลปะขอมแบบบายน", coordinates: "14.8032, 100.6144", openDays: "เปิดทุกวัน", opening_hours: "08:30-16:30", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Phra_Prang_Sam_Yot_Lopburi.jpg/800px-Phra_Prang_Sam_Yot_Lopburi.jpg" },
-  { name: "วัดพระศรีรัตนมหาธาตุ ลพบุรี", category: "โบราณสถาน", district: "ตำบลท่าหิน อำเภอเมืองลพบุรี", description: "วัดเก่าแก่ขนาดใหญ่ตรงข้ามสถานีรถไฟลพบุรี โดดเด่นด้วยพระปรางค์ประธาน", coordinates: "14.8002, 100.6126", openDays: "เปิดทุกวัน", opening_hours: "08:00-17:00", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Wat_Phra_Si_Rattana_Mahathat%2C_Lopburi_%28I%29.jpg/800px-Wat_Phra_Si_Rattana_Mahathat%2C_Lopburi_%28I%29.jpg" },
-  { name: "พระนารายณ์ราชนิเวศน์", category: "พิพิธภัณฑ์", district: "ตำบลท่าหิน อำเภอเมืองลพบุรี", description: "พระราชวังโบราณสมัยสมเด็จพระนารายณ์มหาราชและพิพิธภัณฑสถานแห่งชาติ", coordinates: "14.8006, 100.6094", openDays: "วันพุธ - วันอาทิตย์", opening_hours: "09:00-16:00", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Phra_Narai_Ratchaniwet_%28I%29.jpg/800px-Phra_Narai_Ratchaniwet_%28I%29.jpg" },
-  { name: "บ้านหลวงรับราชทูต (บ้านวิชาเยนทร์)", category: "พิพิธภัณฑ์", district: "ตำบลท่าหิน อำเภอเมืองลพบุรี", description: "โบราณสถานสถาปัตยกรรมผสมผสานไทยและตะวันตกสมัยสมเด็จพระนารายณ์", coordinates: "14.8048, 100.6105", openDays: "วันพุธ - วันอาทิตย์", opening_hours: "08:30-16:30", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Ban_Wichayen%2C_Lopburi_%28II%29.jpg/800px-Ban_Wichayen%2C_Lopburi_%28II%29.jpg" },
-  { name: "เขื่อนป่าสักชลสิทธิ์", category: "ธรรมชาติ", district: "ตำบลหนองบัว อำเภอพัฒนานิคม", description: "เขื่อนดินยาวที่สุดในเมืองไทย จุดชมวิวสันเขื่อนและพิพิธภัณฑ์ลุ่มน้ำป่าสัก", coordinates: "14.8594, 101.0736", openDays: "เปิดทุกวัน", opening_hours: "06:00-18:00", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Pasak_Jolasid_Dam.jpg/800px-Pasak_Jolasid_Dam.jpg" },
-  { name: "ทุ่งทานตะวันเขาจีนแล", category: "ธรรมชาติ", district: "ตำบลนิคมสร้างตนเอง อำเภอเมืองลพบุรี", description: "ทุ่งดอกทานตะวันยอดนิยมฉากหลังภูเขาหินปูนเขาจีนแล", coordinates: "14.7975, 100.7422", openDays: "เปิดทุกวัน (พ.ย. - ม.ค.)", opening_hours: "06:30-18:00", image: "https://images.unsplash.com/photo-1597848212624-a19eb35e2651?auto=format&fit=crop&w=800&q=80" },
-  { name: "วัดถ้ำเขาวง", category: "ธรรมชาติ", district: "ตำบลเขาใหญ่ อำเภอชัยบาดาล", description: "วัดป่าและจุดชมวิวหน้าผาหินปูนร่มรื่นใกล้ย่านลำนารายณ์", coordinates: "15.0556, 101.1489", openDays: "เปิดทุกวัน", opening_hours: "07:00-17:30", image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80" },
-  { name: "อ่างเก็บน้ำซับเหล็ก", category: "ธรรมชาติ", district: "ตำบลนิคมสร้างตนเอง อำเภอเมืองลพบุรี", description: "อ่างเก็บน้ำวิวภูเขาบรรยากาศดี เหมาะสำหรับเดินเล่นและชมวิวเย็น", coordinates: "14.8412, 100.7418", openDays: "เปิดทุกวัน", opening_hours: "06:00-18:30", image: "https://images.unsplash.com/photo-1439066615861-d1af74d74000?auto=format&fit=crop&w=800&q=80" },
-  { name: "น้ำตกวังก้านเหลือง", category: "ธรรมชาติ", district: "ตำบลท่าดินดำ อำเภอชัยบาดาล", description: "น้ำตกหินปูนสวยร่มรื่นในอำเภอชัยบาดาล เหมาะสำหรับพักผ่อน", coordinates: "14.8726, 101.2134", openDays: "เปิดทุกวัน", opening_hours: "08:00-17:00", image: "https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=800&q=80" },
-  { name: "จุดชมวิวเขาพระยาเดินธง", category: "ธรรมชาติ", district: "ตำบลพัฒนานิคม อำเภอพัฒนานิคม", description: "จุดชมวิวมุมสูงมองเห็นทิวเขาและผืนป่าแบบพาโนรามา", coordinates: "14.8935, 101.0231", openDays: "เปิดทุกวัน", opening_hours: "06:00-18:00", image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80" },
-  { name: "ทุ่งทานตะวันไร่คุณจำปี", category: "ธรรมชาติ", district: "ตำบลช่องสาริกา อำเภอพัฒนานิคม", description: "จุดชมทุ่งทานตะวันสีเหลืองสดใสยอดนิยมอีกแห่งในลพบุรี", coordinates: "14.9562, 101.0598", openDays: "เปิดทุกวัน (พ.ย. - ม.ค.)", opening_hours: "06:30-18:00", image: "https://images.unsplash.com/photo-1470509037663-253afd7f0f51?auto=format&fit=crop&w=800&q=80" },
-  { name: "วัดไลย์", category: "โบราณสถาน", district: "ตำบลเขาสมอคอน อำเภอท่าวุ้ง", description: "วัดเก่าแก่ที่มีพระพุทธไสยาสน์และปูนปั้นโบราณอันงดงาม", coordinates: "14.8965, 100.5172", openDays: "เปิดทุกวัน", opening_hours: "07:30-17:00", image: "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=800&q=80" },
-  { name: "พระปรางค์แขก", category: "โบราณสถาน", district: "ตำบลท่าหิน อำเภอเมืองลพบุรี", description: "โบราณสถานเก่าแก่ใจกลางเมืองลพบุรีก่อด้วยอิฐไม่สอปูน", coordinates: "14.8027, 100.6159", openDays: "เปิดทุกวัน", opening_hours: "08:00-17:00", image: "https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=800&q=80" },
-  { name: "คาเฟ่ริมเขื่อนป่าสักชลสิทธิ์", category: "คาเฟ่", district: "ตำบลพัฒนานิคม อำเภอพัฒนานิคม", description: "คาเฟ่ชมวิวผืนน้ำและทิวเขาบรรยากาศโปร่งสบายใกล้เขื่อนป่าสัก", coordinates: "14.8548, 101.0692", openDays: "เปิดทุกวัน", opening_hours: "08:00-18:00", image: "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80" },
-  { name: "คาเฟ่ชมวิวเมืองเก่าลพบุรี", category: "คาเฟ่", district: "ตำบลท่าหิน อำเภอเมืองลพบุรี", description: "คาเฟ่น่านั่งย่านเมืองเก่าลพบุรีใกล้แหล่งโบราณสถานสำคัญ", coordinates: "14.8021, 100.6130", openDays: "เปิดทุกวัน", opening_hours: "09:00-19:00", image: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80" }
+  { name: "พระปรางค์สามยอด", category: "โบราณสถาน", district: "ตำบลท่าหิน อำเภอเมืองลพบุรี", description: "แลนด์มาร์กสำคัญของลพบุรี ปรางค์ศิลาแลง 3 องค์ศิลปะขอมแบบบายน", coordinates: "14.8032, 100.6144", openDays: "เปิดทุกวัน", opening_hours: "08:30-16:30" },
+  { name: "วัดพระศรีรัตนมหาธาตุ ลพบุรี", category: "โบราณสถาน", district: "ตำบลท่าหิน อำเภอเมืองลพบุรี", description: "วัดเก่าแก่ขนาดใหญ่ตรงข้ามสถานีรถไฟลพบุรี โดดเด่นด้วยพระปรางค์ประธาน", coordinates: "14.8002, 100.6126", openDays: "เปิดทุกวัน", opening_hours: "08:00-17:00" },
+  { name: "พระนารายณ์ราชนิเวศน์", category: "พิพิธภัณฑ์", district: "ตำบลท่าหิน อำเภอเมืองลพบุรี", description: "พระราชวังโบราณสมัยสมเด็จพระนารายณ์มหาราชและพิพิธภัณฑสถานแห่งชาติ", coordinates: "14.8006, 100.6094", openDays: "วันพุธ - วันอาทิตย์", opening_hours: "09:00-16:00" },
+  { name: "บ้านหลวงรับราชทูต (บ้านวิชาเยนทร์)", category: "พิพิธภัณฑ์", district: "ตำบลท่าหิน อำเภอเมืองลพบุรี", description: "โบราณสถานสถาปัตยกรรมผสมผสานไทยและตะวันตกสมัยสมเด็จพระนารายณ์", coordinates: "14.8048, 100.6105", openDays: "วันพุธ - วันอาทิตย์", opening_hours: "08:30-16:30" },
+  { name: "เขื่อนป่าสักชลสิทธิ์", category: "ธรรมชาติ", district: "ตำบลหนองบัว อำเภอพัฒนานิคม", description: "เขื่อนดินยาวที่สุดในเมืองไทย จุดชมวิวสันเขื่อนและพิพิธภัณฑ์ลุ่มน้ำป่าสัก", coordinates: "14.8594, 101.0736", openDays: "เปิดทุกวัน", opening_hours: "06:00-18:00" },
+  { name: "ทุ่งทานตะวันเขาจีนแล", category: "ธรรมชาติ", district: "ตำบลนิคมสร้างตนเอง อำเภอเมืองลพบุรี", description: "ทุ่งดอกทานตะวันยอดนิยมฉากหลังภูเขาหินปูนเขาจีนแล", coordinates: "14.7975, 100.7422", openDays: "เปิดทุกวัน (พ.ย. - ม.ค.)", opening_hours: "06:30-18:00" },
+  { name: "วัดถ้ำเขาวง", category: "ธรรมชาติ", district: "ตำบลเขาใหญ่ อำเภอชัยบาดาล", description: "วัดป่าและจุดชมวิวหน้าผาหินปูนร่มรื่นใกล้ย่านลำนารายณ์", coordinates: "15.0556, 101.1489", openDays: "เปิดทุกวัน", opening_hours: "07:00-17:30" },
+  { name: "อ่างเก็บน้ำซับเหล็ก", category: "ธรรมชาติ", district: "ตำบลนิคมสร้างตนเอง อำเภอเมืองลพบุรี", description: "อ่างเก็บน้ำวิวภูเขาบรรยากาศดี เหมาะสำหรับเดินเล่นและชมวิวเย็น", coordinates: "14.8412, 100.7418", openDays: "เปิดทุกวัน", opening_hours: "06:00-18:30" },
+  { name: "น้ำตกวังก้านเหลือง", category: "ธรรมชาติ", district: "ตำบลท่าดินดำ อำเภอชัยบาดาล", description: "น้ำตกหินปูนสวยร่มรื่นในอำเภอชัยบาดาล เหมาะสำหรับพักผ่อน", coordinates: "14.8726, 101.2134", openDays: "เปิดทุกวัน", opening_hours: "08:00-17:00" },
+  { name: "จุดชมวิวเขาพระยาเดินธง", category: "ธรรมชาติ", district: "ตำบลพัฒนานิคม อำเภอพัฒนานิคม", description: "จุดชมวิวมุมสูงมองเห็นทิวเขาและผืนป่าแบบพาโนรามา", coordinates: "14.8935, 101.0231", openDays: "เปิดทุกวัน", opening_hours: "06:00-18:00" },
+  { name: "ทุ่งทานตะวันไร่คุณจำปี", category: "ธรรมชาติ", district: "ตำบลช่องสาริกา อำเภอพัฒนานิคม", description: "จุดชมทุ่งทานตะวันสีเหลืองสดใสยอดนิยมอีกแห่งในลพบุรี", coordinates: "14.9562, 101.0598", openDays: "เปิดทุกวัน (พ.ย. - ม.ค.)", opening_hours: "06:30-18:00" },
+  { name: "วัดไลย์", category: "โบราณสถาน", district: "ตำบลเขาสมอคอน อำเภอท่าวุ้ง", description: "วัดเก่าแก่ที่มีพระพุทธไสยาสน์และปูนปั้นโบราณอันงดงาม", coordinates: "14.8965, 100.5172", openDays: "เปิดทุกวัน", opening_hours: "07:30-17:00" },
+  { name: "พระปรางค์แขก", category: "โบราณสถาน", district: "ตำบลท่าหิน อำเภอเมืองลพบุรี", description: "โบราณสถานเก่าแก่ใจกลางเมืองลพบุรีก่อด้วยอิฐไม่สอปูน", coordinates: "14.8027, 100.6159", openDays: "เปิดทุกวัน", opening_hours: "08:00-17:00" },
+  { name: "คาเฟ่ริมเขื่อนป่าสักชลสิทธิ์", category: "คาเฟ่", district: "ตำบลพัฒนานิคม อำเภอพัฒนานิคม", description: "คาเฟ่ชมวิวผืนน้ำและทิวเขาบรรยากาศโปร่งสบายใกล้เขื่อนป่าสัก", coordinates: "14.8548, 101.0692", openDays: "เปิดทุกวัน", opening_hours: "08:00-18:00" },
+  { name: "คาเฟ่ชมวิวเมืองเก่าลพบุรี", category: "คาเฟ่", district: "ตำบลท่าหิน อำเภอเมืองลพบุรี", description: "คาเฟ่น่านั่งย่านเมืองเก่าลพบุรีใกล้แหล่งโบราณสถานสำคัญ", coordinates: "14.8021, 100.6130", openDays: "เปิดทุกวัน", opening_hours: "09:00-19:00" }
 ];
 
 const DISTRICTS_LIST = [
@@ -1059,11 +1042,16 @@ const DISTRICTS_LIST = [
 const CATEGORIES_LIST = ["โบราณสถาน", "ธรรมชาติ", "พิพิธภัณฑ์", "คาเฟ่"];
 
 function create100LopburiPlaces() {
-  const result = FEATURED_15.map((item) => ({
-    ...item,
-    mapUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.coordinates)}`,
-    fallback: makeFallbackSvg(item.name, item.category)
-  }));
+  const result = FEATURED_15.map((item, idx) => {
+    const placeNo = idx + 1;
+    const uniqueSvg = makeUniquePlaceSvg(placeNo, item.name, item.category, item.district);
+    return {
+      ...item,
+      image: uniqueSvg,
+      fallback: uniqueSvg,
+      mapUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.coordinates)}`
+    };
+  });
 
   for (let i = 16; i <= 100; i++) {
     const dist = DISTRICTS_LIST[i % DISTRICTS_LIST.length];
@@ -1075,8 +1063,7 @@ function create100LopburiPlaces() {
     const coords = `${lat}, ${lng}`;
     const hoursList = ["08:00-17:00", "08:30-18:00", "09:00-19:00"];
     const hours = hoursList[i % hoursList.length];
-    const pool = PHOTO_POOL_BY_CATEGORY[cat] || PHOTO_POOL_BY_CATEGORY["ธรรมชาติ"];
-    const chosenImg = pool[i % pool.length];
+    const uniqueSvg = makeUniquePlaceSvg(i, name, cat, dist);
 
     result.push({
       name,
@@ -1087,18 +1074,19 @@ function create100LopburiPlaces() {
       mapUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(coords)}`,
       openDays: "เปิดทุกวัน",
       opening_hours: hours,
-      image: chosenImg,
-      fallback: makeFallbackSvg(name, cat, i % 2 === 0 ? "#1e3a8a" : "#0f766e", "#b45309")
+      image: uniqueSvg,
+      fallback: uniqueSvg
     });
   }
 
   return result;
 }
 
-attachSmoothImage(
-  document.getElementById("hero-banner-img"),
-  "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Phra_Prang_Sam_Yot_Lopburi.jpg/1280px-Phra_Prang_Sam_Yot_Lopburi.jpg",
-  makeFallbackSvg("100 สถานที่ท่องเที่ยว จังหวัดลพบุรี", "Lopburi", "#172554", "#b45309")
+document.getElementById("hero-banner-img").src = makeUniquePlaceSvg(
+  0,
+  "100 สถานที่ท่องเที่ยว จังหวัดลพบุรี",
+  "Lopburi Travel",
+  "ครบทั้ง 100 แห่ง • ภาพไม่ซ้ำกัน"
 );
 
 const gallerySection = document.getElementById("gallery-section");
@@ -1271,7 +1259,7 @@ menuSettingsBtn.addEventListener("click", () => {
         <option value="dark" ${curTheme === "dark" ? "selected" : ""}>โหมดมืด (Dark Mode)</option>
       </select>
     </div>
-    <div class="info-note">มีรูปภาพครบ 100 สถานที่ในจังหวัดลพบุรี พร้อมระบบภาพสำรองอัตโนมัติ</div>
+    <div class="info-note">มีรูปภาพครบ 100 สถานที่ในจังหวัดลพบุรี แบบไม่ซ้ำกันทุกรายการ</div>
     <div class="modal-actions">
       <button type="button" id="save-settings-btn">บันทึกการตั้งค่า</button>
     </div>
@@ -1321,8 +1309,7 @@ function openPlaceByData(place) {
   if (!place) return;
   activeModalPlace = place;
 
-  const fb = place.fallback || makeFallbackSvg(place.name, place.category);
-  attachSmoothImage(modalImg, place.image, fb);
+  modalImg.src = place.image;
   modalImg.alt = place.name || "";
 
   modalCat.textContent = place.category || "สถานที่ท่องเที่ยว";
@@ -1387,7 +1374,7 @@ function renderGallery(shouldGlideUp = false) {
   const start = (currentPage - 1) * PAGE_SIZE;
   const pageItems = visiblePlaces.slice(start, start + PAGE_SIZE);
 
-  searchSummary.textContent = `แสดง ${visiblePlaces.length} จากทั้งหมด ${allPlaces.length} สถานที่ในจังหวัดลพบุรี (หน้า ${currentPage} / ${totalPages} • กดที่รูปภาพเพื่อดูรายละเอียดทั้งหมด)`;
+  searchSummary.textContent = `แสดง ${visiblePlaces.length} จากทั้งหมด ${allPlaces.length} สถานที่ในจังหวัดลพบุรี (หน้า ${currentPage} / ${totalPages} • รูปภาพไม่ซ้ำกันทุกสถานที่)`;
   pageInfo.textContent = `หน้า ${currentPage} / ${totalPages} (รวม ${visiblePlaces.length} รายการ)`;
   prevPageBtn.disabled = currentPage <= 1;
   nextPageBtn.disabled = currentPage >= totalPages;
@@ -1399,20 +1386,14 @@ function renderGallery(shouldGlideUp = false) {
   }
 
   galleryGrid.innerHTML = pageItems.map((item, idx) => {
-    const fb = item.fallback || makeFallbackSvg(item.name, item.category);
     const globalIdx = start + idx;
     const delayMs = shouldGlideUp ? Math.min(idx * 28, 360) : 0;
     return `
       <article class="place-card ${shouldGlideUp ? "card-glide" : ""}" style="animation-delay: ${delayMs}ms;" data-place-index="${globalIdx}">
         <div class="place-img-box">
           <img
-            src="${escapeHtml(item.image || fb)}"
-            data-fallback="${escapeHtml(fb)}"
+            src="${escapeHtml(item.image)}"
             alt="${escapeHtml(item.name)}"
-            loading="lazy"
-            onload="this.style.opacity='1';"
-            onerror="if(this.dataset.fb!=='1'){this.dataset.fb='1';this.src=this.dataset.fallback;}this.style.opacity='1';"
-            style="opacity: 1;"
           >
           <span class="place-cat-pill">${escapeHtml(item.category || "สถานที่ท่องเที่ยว")}</span>
           <span class="place-time-pill">${escapeHtml(item.opening_hours || "-")}</span>
