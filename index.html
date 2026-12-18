@@ -1,190 +1,142 @@
 
-// ==========================================
-// IMAGE SYSTEM C
-// Wikimedia Commons → Unsplash → Original SVG
-// ==========================================
-
 const photoCache = new Map();
 
-const UNSPLASH_FALLBACKS = {
-  "โบราณสถาน":
-    "https://images.unsplash.com/photo-1773505104611-f0ff7984bfef?auto=format&fit=crop&w=1200&q=85",
-  "ธรรมชาติ":
-    "https://images.unsplash.com/photo-1549200683-70091948ef03?auto=format&fit=crop&w=1200&q=85",
-  "พิพิธภัณฑ์":
-    "https://images.unsplash.com/photo-1677126133712-f6e500cf9938?auto=format&fit=crop&w=1200&q=85",
-  "คาเฟ่":
-    "https://images.unsplash.com/photo-1743756252442-a5ae8ec57874?auto=format&fit=crop&w=1200&q=85"
+const FALLBACK = {
+  "โบราณสถาน": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1000&q=80",
+  "ธรรมชาติ": "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1000&q=80",
+  "พิพิธภัณฑ์": "https://images.unsplash.com/photo-1566127992631-137a642a90f4?auto=format&fit=crop&w=1000&q=80",
+  "คาเฟ่": "https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1000&q=80",
+  "แลนด์มาร์ก": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=80",
+  "ครอบครัว": "https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=1000&q=80",
+  "ชุมชน": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=80"
 };
 
-// สร้างข้อมูลสถานที่โดยเก็บ SVG เดิมไว้เป็นภาพสำรอง
-function create30LopburiPlaces() {
-  return LOPBURI_30_PLACES.map((item, idx) => {
-    const placeNo = idx + 1;
-    const uniqueSvg = makeUniquePlaceSvg(
-      placeNo,
-      item.name,
-      item.category,
-      item.district
-    );
+function makeFallback(category) {
+  const svg = `
+  <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="600">
+    <defs>
+      <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+        <stop stop-color="#123b59"/>
+        <stop offset="1" stop-color="#f47721"/>
+      </linearGradient>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#g)"/>
+    <text x="50%" y="47%" fill="white" text-anchor="middle"
+      font-size="44" font-family="sans-serif">TRAVEL IN LOPBURI</text>
+    <text x="50%" y="58%" fill="white" text-anchor="middle"
+      font-size="25" font-family="sans-serif">${category}</text>
+  </svg>`;
+  return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+}
 
-    return {
-      ...item,
-      image: uniqueSvg,
-      fallback: uniqueSvg,
-      photoQuery: `${item.name} Lopburi Thailand`,
-      mapUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.coordinates)}`
-    };
+function checkImage(url) {
+  return new Promise(resolve => {
+    const image = new Image();
+    image.onload = () => resolve(url);
+    image.onerror = () => resolve(null);
+    image.src = url;
   });
 }
 
-// ค้นหาภาพถ่ายจริงจาก Wikimedia Commons
-async function getWikimediaPhoto(query) {
-  if (photoCache.has(query)) {
-    return photoCache.get(query);
-  }
+async function searchCommons(keyword) {
+  try {
+    const params = new URLSearchParams({
+      action: "query",
+      list: "search",
+      srsearch: keyword + " filetype:bitmap",
+      srnamespace: "6",
+      srlimit: "8",
+      format: "json",
+      origin: "*"
+    });
 
-  const request = (async () => {
-    try {
-      const api =
-        "https://commons.wikimedia.org/w/api.php?" +
-        new URLSearchParams({
-          action: "query",
-          generator: "search",
-          gsrsearch: query,
-          gsrnamespace: "6",
-          gsrlimit: "10",
-          prop: "imageinfo",
-          iiprop: "url|extmetadata",
-          iiurlwidth: "1200",
-          format: "json",
-          origin: "*"
-        });
+    const response = await fetch(
+      "https://commons.wikimedia.org/w/api.php?" + params
+    );
 
-      const response = await fetch(api);
+    if (!response.ok) return null;
 
-      if (!response.ok) return null;
+    const data = await response.json();
+    const results = data.query?.search || [];
 
-      const data = await response.json();
-      const pages = Object.values(data.query?.pages || {});
-
-      const validPhoto = pages.find(page => {
-        const info = page.imageinfo?.[0];
-        const mime = info?.mime || "";
-
-        return (
-          info?.thumburl &&
-          ["image/jpeg", "image/png", "image/webp"].includes(mime)
-        );
+    for (const result of results) {
+      const detailParams = new URLSearchParams({
+        action: "query",
+        pageids: result.pageid,
+        prop: "imageinfo",
+        iiprop: "url|mime",
+        iiurlwidth: "1200",
+        format: "json",
+        origin: "*"
       });
 
-      if (!validPhoto) return null;
+      const detailResponse = await fetch(
+        "https://commons.wikimedia.org/w/api.php?" + detailParams
+      );
 
-      const info = validPhoto.imageinfo[0];
-      const metadata = info.extmetadata || {};
+      if (!detailResponse.ok) continue;
 
-      return {
-        url: info.thumburl,
-        title: validPhoto.title || "",
-        license:
-          metadata.LicenseShortName?.value || "Wikimedia Commons",
-        artist:
-          metadata.Artist?.value?.replace(/<[^>]*>/g, "") || "ไม่ระบุ",
-        source: info.descriptionurl || ""
-      };
+      const detail = await detailResponse.json();
+      const page = detail.query?.pages?.[result.pageid];
+      const info = page?.imageinfo?.[0];
 
-    } catch (error) {
-      console.warn("Wikimedia image error:", error);
-      return null;
+      if (!info?.thumburl) continue;
+      if (!/^image\/(jpeg|png|webp)$/i.test(info.mime || "")) continue;
+
+      const valid = await checkImage(info.thumburl);
+      if (valid) return valid;
     }
+  } catch (error) {
+    console.warn("Commons error:", error);
+  }
+
+  return null;
+}
+
+async function getPhoto(place) {
+  if (photoCache.has(place.name)) {
+    return photoCache.get(place.name);
+  }
+
+  const task = (async () => {
+    // ค้นหาชื่อสถานที่ก่อน แล้วค่อยค้นหาด้วยชื่อจังหวัด
+    const queries = [
+      place.name + " Lopburi Thailand",
+      place.name + " Thailand"
+    ];
+
+    for (const query of queries) {
+      const result = await searchCommons(query);
+      if (result) return result;
+    }
+
+    // ภาพสำรองตามประเภท
+    const fallback = FALLBACK[place.category];
+    if (fallback) {
+      const valid = await checkImage(fallback);
+      if (valid) return valid;
+    }
+
+    return makeFallback(place.category);
   })();
 
-  photoCache.set(query, request);
-  return request;
+  photoCache.set(place.name, task);
+  return task;
 }
 
-// โหลดภาพให้กับ img แต่ละตัว พร้อมระบบสำรอง
-async function loadPlacePhoto(img, place) {
-  if (!img || !place) return;
+function loadPhoto(img, place) {
+  const fallback = makeFallback(place.category);
 
-  const originalFallback = place.fallback;
-
-  // ป้องกันภาพเก่าที่โหลดเสร็จทีหลังมาแทนภาพใหม่
-  const requestId = String(
-    Number(img.dataset.photoRequest || 0) + 1
-  );
-  img.dataset.photoRequest = requestId;
-
-  const photo = await getWikimediaPhoto(place.photoQuery);
-
-  if (img.dataset.photoRequest !== requestId) return;
-
-  if (photo) {
-    img.dataset.photoSource = photo.source;
-    img.title =
-      `${photo.title} | ${photo.artist} | ${photo.license}`;
-
-    img.onerror = () => {
-      if (img.dataset.photoRequest !== requestId) return;
-
-      img.onerror = () => {
-        img.onerror = null;
-        img.src = originalFallback;
-      };
-
-      img.src =
-        UNSPLASH_FALLBACKS[place.category] ||
-        originalFallback;
-    };
-
-    img.src = photo.url;
-    return;
-  }
-
-  // หาก Commons ไม่พบภาพ ให้ใช้ Unsplash
   img.onerror = () => {
     img.onerror = null;
-    img.src = originalFallback;
+    img.src = fallback;
   };
 
-  img.src =
-    UNSPLASH_FALLBACKS[place.category] ||
-    originalFallback;
+  img.src = fallback;
+
+  getPhoto(place).then(url => {
+    if (url && img.isConnected) {
+      img.src = url;
+    }
+  });
 }
-
-// ภาพ Hero Banner
-async function loadHeroPhoto() {
-  const heroImg = document.getElementById("hero-banner-img");
-
-  const heroFallback = makeUniquePlaceSvg(
-    0,
-    "30 สถานที่ท่องเที่ยว จังหวัดลพบุรี",
-    "Lopburi Travel",
-    "จังหวัดลพบุรี"
-  );
-
-  heroImg.src = heroFallback;
-
-  const photo = await getWikimediaPhoto(
-    "Lopburi Thailand landscape"
-  );
-
-  if (photo) {
-    heroImg.onerror = () => {
-      heroImg.onerror = null;
-      heroImg.src =
-        UNSPLASH_FALLBACKS["ธรรมชาติ"] || heroFallback;
-    };
-
-    heroImg.src = photo.url;
-  } else {
-    heroImg.onerror = () => {
-      heroImg.onerror = null;
-      heroImg.src = heroFallback;
-    };
-
-    heroImg.src = UNSPLASH_FALLBACKS["ธรรมชาติ"];
-  }
-}
-
-loadHeroPhoto();
