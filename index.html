@@ -1,9 +1,4 @@
-
-const photoCache = new Map();
-
-const FALLBACK = {
-  "โบราณสถาน": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1000&q=80",
-  "ธรรมชาติ": "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="th">
 <head>
 <meta charset="UTF-8">
@@ -734,7 +729,7 @@ button:disabled {
 }
 
 /* =====================================
-   TABLE & 9. SKELETON & 10. EMPTY STATE
+   TABLE & PHOTO THUMBNAIL & SKELETON
    ===================================== */
 .table-card {
   background: var(--card);
@@ -753,7 +748,7 @@ table {
   table-layout: fixed;
 }
 th, td {
-  padding: 13px 14px;
+  padding: 12px 14px;
   text-align: left;
   border-bottom: 1px solid #f0e4c4;
   vertical-align: middle;
@@ -764,11 +759,12 @@ th {
   color: var(--gold);
   font-size: 0.9rem;
 }
-th:nth-child(1), td:nth-child(1) { width: 26%; }
-th:nth-child(2), td:nth-child(2) { width: 18%; }
-th:nth-child(3), td:nth-child(3) { width: 18%; }
-th:nth-child(4), td:nth-child(4) { width: 20%; }
-th:nth-child(5), td:nth-child(5) { width: 18%; }
+th:nth-child(1), td:nth-child(1) { width: 15%; }
+th:nth-child(2), td:nth-child(2) { width: 23%; }
+th:nth-child(3), td:nth-child(3) { width: 15%; }
+th:nth-child(4), td:nth-child(4) { width: 16%; }
+th:nth-child(5), td:nth-child(5) { width: 14%; }
+th:nth-child(6), td:nth-child(6) { width: 17%; }
 tr:last-child td {
   border-bottom: none;
 }
@@ -781,6 +777,15 @@ tbody tr.data-row {
 }
 tr:hover td {
   background: #fffbeb;
+}
+.place-thumb {
+  width: 84px;
+  height: 54px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  display: block;
+  background: #123b59;
 }
 .action-buttons {
   display: flex;
@@ -922,6 +927,7 @@ tr:hover td {
   .parallax-title { font-size: 1.3rem; }
   .form-grid, .filter-grid-main { grid-template-columns: 1fr; }
   th, td { padding: 10px 8px; font-size: 0.82rem; }
+  .place-thumb { width: 64px; height: 42px; }
 }
 </style>
 </head>
@@ -1131,6 +1137,7 @@ tr:hover td {
       <table>
         <thead>
           <tr>
+            <th>รูปภาพ</th>
             <th>ชื่อสถานที่</th>
             <th>หมวดหมู่</th>
             <th>เขต/อำเภอ</th>
@@ -1172,627 +1179,13 @@ const SUPABASE_KEY = "sb_publishable_iGqFVoIrE4Gew8gz7wCEUg_WsCVv3wb";
 const TABLE_NAME = "lopburi_places";
 
 // =====================================
-// PARALLAX HERO SCROLL EFFECT
+// PHOTO CACHE & WIKIMEDIA COMMONS LOADER
 // =====================================
-const parallaxHero = document.getElementById("parallax-hero");
-const parallaxBg = document.getElementById("parallax-bg");
-const parallaxGrid = document.getElementById("parallax-grid");
-const parallaxOverlay = document.getElementById("parallax-overlay");
-
-function updateParallax() {
-  if (!parallaxHero) return;
-  const rect = parallaxHero.getBoundingClientRect();
-  const scrolled = -rect.top;
-  if (rect.bottom > 0 && rect.top < window.innerHeight) {
-    parallaxBg.style.transform = `translate3d(0, ${scrolled * 0.28}px, 0)`;
-    parallaxGrid.style.transform = `translate3d(0, ${scrolled * 0.16}px, 0)`;
-    parallaxOverlay.style.transform = `translate3d(0, ${scrolled * 0.08}px, 0)`;
-    parallaxOverlay.style.opacity = String(Math.max(0.25, 1 - Math.max(0, scrolled) / 320));
-  }
-}
-window.addEventListener("scroll", () => requestAnimationFrame(updateParallax), { passive: true });
-updateParallax();
-
-// =====================================
-// ELEMENTS
-// =====================================
-const tableBody = document.getElementById("table-body");
-const rowCountBadge = document.getElementById("row-count");
-const rowCountText = document.getElementById("row-count-text");
-const errorPanel = document.getElementById("error-panel");
-const errorMessage = document.getElementById("error-message");
-const errorDetail = document.getElementById("error-detail");
-const refreshButton = document.getElementById("refresh-button");
-
-const hamburgerBtn = document.getElementById("hamburger-btn");
-const sideDrawer = document.getElementById("side-drawer");
-const drawerBackdrop = document.getElementById("drawer-backdrop");
-const closeDrawerBtn = document.getElementById("close-drawer-btn");
-const crumbCurrent = document.getElementById("crumb-current");
-
-const segmentedControl = document.getElementById("segmented-control");
-const tabForm = document.getElementById("tab-form");
-const tabSearch = document.getElementById("tab-search");
-const panelForm = document.getElementById("panel-form");
-const panelSearch = document.getElementById("panel-search");
-
-const districtAccordion = document.getElementById("district-accordion");
-const accordionBtn = document.getElementById("accordion-btn");
-const chipButtons = document.querySelectorAll(".chip");
-
-const carouselTrack = document.getElementById("carousel-track");
-const carouselDots = document.getElementById("carousel-dots");
-const carouselPrev = document.getElementById("carousel-prev");
-const carouselNext = document.getElementById("carousel-next");
-
-const stepDec = document.getElementById("step-dec");
-const stepInc = document.getElementById("step-inc");
-const stepVal = document.getElementById("step-val");
-const prevPageBtn = document.getElementById("prev-page-btn");
-const nextPageBtn = document.getElementById("next-page-btn");
-const pageIndicator = document.getElementById("page-indicator");
-
-const formTitle = document.getElementById("form-title");
-const placeForm = document.getElementById("place-form");
-const inputName = document.getElementById("input-name");
-const inputCategory = document.getElementById("input-category");
-const inputDistrict = document.getElementById("input-district");
-const inputOpeningHours = document.getElementById("input-opening-hours");
-const openingHoursError = document.getElementById("opening-hours-error");
-const submitButton = document.getElementById("submit-button");
-const cancelEditButton = document.getElementById("cancel-edit-button");
-
-const filterPlace = document.getElementById("filter-place");
-const filterProvince = document.getElementById("filter-province");
-const searchSummary = document.getElementById("search-summary");
-const clearFilterButton = document.getElementById("clear-filter-button");
-
-// =====================================
-// STATE
-// =====================================
-let allPlaces = [];
-let filteredPlaces = [];
-let editingId = null;
-let selectedChipCategory = "";
-let pageSize = 5;
-let currentPage = 1;
-let carouselIndex = 0;
-const totalSlides = 3;
-
-// =====================================
-// 1. HAMBURGER DRAWER LOGIC
-// =====================================
-function toggleDrawer(open) {
-  hamburgerBtn.classList.toggle("open", open);
-  sideDrawer.classList.toggle("open", open);
-  drawerBackdrop.classList.toggle("open", open);
-}
-hamburgerBtn.addEventListener("click", () => toggleDrawer(!sideDrawer.classList.contains("open")));
-closeDrawerBtn.addEventListener("click", () => toggleDrawer(false));
-drawerBackdrop.addEventListener("click", () => toggleDrawer(false));
-
-document.querySelectorAll(".drawer-item").forEach((item) => {
-  item.addEventListener("click", () => {
-    const nav = item.getAttribute("data-nav");
-    toggleDrawer(false);
-    if (nav === "form") switchTab("form");
-    if (nav === "search") switchTab("search");
-    if (nav === "refresh") fetchPlaces();
-  });
-});
-
-// =====================================
-// 3. SEGMENTED CONTROL & 2. BREADCRUMB
-// =====================================
-function switchTab(tabName) {
-  const isForm = tabName === "form";
-  segmentedControl.setAttribute("data-active", tabName);
-
-  tabForm.classList.toggle("active", isForm);
-  tabForm.setAttribute("aria-selected", String(isForm));
-  panelForm.style.display = isForm ? "block" : "none";
-
-  tabSearch.classList.toggle("active", !isForm);
-  tabSearch.setAttribute("aria-selected", String(!isForm));
-  panelSearch.style.display = !isForm ? "block" : "none";
-
-  crumbCurrent.textContent = isForm ? "เพิ่ม / แก้ไขข้อมูล" : "ค้นหาข้อมูล";
-}
-tabForm.addEventListener("click", () => switchTab("form"));
-tabSearch.addEventListener("click", () => switchTab("search"));
-
-document.getElementById("crumb-home").addEventListener("click", () => {
-  resetFilters();
-  switchTab("form");
-});
-document.getElementById("crumb-province").addEventListener("click", () => {
-  switchTab("search");
-});
-
-// =====================================
-// 4. ACCORDION LOGIC
-// =====================================
-accordionBtn.addEventListener("click", () => {
-  const isOpen = districtAccordion.classList.toggle("open");
-  accordionBtn.setAttribute("aria-expanded", String(isOpen));
-});
-
-document.querySelectorAll(".district-preset").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    filterProvince.value = btn.dataset.district || "";
-    currentPage = 1;
-    applyFilters();
-  });
-});
-
-// =====================================
-// 5. CHIP LOGIC
-// =====================================
-chipButtons.forEach((chip) => {
-  chip.addEventListener("click", () => {
-    chipButtons.forEach((c) => c.classList.remove("active"));
-    chip.classList.add("active");
-    selectedChipCategory = chip.getAttribute("data-chip") || "";
-    currentPage = 1;
-    applyFilters();
-  });
-});
-
-// =====================================
-// 6. CAROUSEL LOGIC
-// =====================================
-function initCarouselDots() {
-  carouselDots.innerHTML = "";
-  for (let i = 0; i < totalSlides; i++) {
-    const dot = document.createElement("button");
-    dot.type = "button";
-    dot.className = "carousel-dot" + (i === 0 ? " active" : "");
-    dot.setAttribute("aria-label", `สไลด์ที่ ${i + 1}`);
-    dot.addEventListener("click", () => goToSlide(i));
-    carouselDots.appendChild(dot);
-  }
-}
-function goToSlide(idx) {
-  carouselIndex = (idx + totalSlides) % totalSlides;
-  carouselTrack.style.transform = `translateX(-${carouselIndex * 100}%)`;
-  document.querySelectorAll(".carousel-dot").forEach((d, i) => {
-    d.classList.toggle("active", i === carouselIndex);
-  });
-}
-carouselPrev.addEventListener("click", () => goToSlide(carouselIndex - 1));
-carouselNext.addEventListener("click", () => goToSlide(carouselIndex + 1));
-initCarouselDots();
-
-document.querySelectorAll(".btn-quick-fill").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    switchTab("form");
-    inputName.value = btn.dataset.name;
-    inputCategory.value = btn.dataset.cat;
-    inputDistrict.value = btn.dataset.dist;
-    inputOpeningHours.value = btn.dataset.hours;
-    setFieldInvalid("");
-    inputName.focus();
-  });
-});
-
-// =====================================
-// 7. STEPPER & PAGINATION LOGIC
-// =====================================
-function updateStepper(newSize) {
-  pageSize = Math.min(20, Math.max(5, newSize));
-  stepVal.textContent = pageSize;
-  stepVal.classList.remove("stepper-bump");
-  void stepVal.offsetWidth;
-  stepVal.classList.add("stepper-bump");
-
-  stepDec.disabled = pageSize <= 5;
-  stepInc.disabled = pageSize >= 20;
-  currentPage = 1;
-  renderTable();
-}
-stepDec.addEventListener("click", () => updateStepper(pageSize - 5));
-stepInc.addEventListener("click", () => updateStepper(pageSize + 5));
-
-prevPageBtn.addEventListener("click", () => {
-  if (currentPage > 1) {
-    currentPage--;
-    renderTable();
-  }
-});
-nextPageBtn.addEventListener("click", () => {
-  const totalPages = Math.max(1, Math.ceil(filteredPlaces.length / pageSize));
-  if (currentPage < totalPages) {
-    currentPage++;
-    renderTable();
-  }
-});
-
-// =====================================
-// HELPERS & 8. BADGE POP
-// =====================================
-function updateBadge(text) {
-  rowCountText.textContent = text;
-  rowCountBadge.classList.remove("badge-pop");
-  void rowCountBadge.offsetWidth;
-  rowCountBadge.classList.add("badge-pop");
-}
-
-function getHeaders(extra = {}) {
-  return {
-    "apikey": SUPABASE_KEY,
-    "Authorization": `Bearer ${SUPABASE_KEY}`,
-    "Content-Type": "application/json",
-    ...extra
-  };
-}
-
-function showError(message, detail = "") {
-  errorMessage.textContent = message;
-  if (detail) {
-    errorDetail.textContent = typeof detail === "string" ? detail : JSON.stringify(detail, null, 2);
-    errorDetail.style.display = "block";
-  } else {
-    errorDetail.style.display = "none";
-  }
-  errorPanel.style.display = "block";
-}
-
-function hideError() {
-  errorPanel.style.display = "none";
-  errorMessage.textContent = "";
-  errorDetail.textContent = "";
-}
-
-function escapeHtml(str) {
-  if (str === null || str === undefined) return "";
-  return String(str)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#039;");
-}
-
-// =====================================
-// VALIDATION
-// =====================================
-function validateOpeningHours(value) {
-  const trimmed = value.trim();
-  if (!trimmed) return "กรุณาระบุเวลาเปิด-ปิด";
-  const timeRangeRegex = /^([01]\d|2[0-3]):([0-5]\d)\s*-\s*([01]\d|2[0-3]):([0-5]\d)$/;
-  if (!timeRangeRegex.test(trimmed)) {
-    return "รูปแบบเวลาไม่ถูกต้อง กรุณากรอกในรูปแบบ HH:MM-HH:MM (เช่น 08:30-16:30)";
-  }
-  return "";
-}
-
-function setFieldInvalid(message) {
-  if (message) {
-    inputOpeningHours.classList.add("input-invalid");
-    openingHoursError.textContent = message;
-    openingHoursError.style.display = "block";
-  } else {
-    inputOpeningHours.classList.remove("input-invalid");
-    openingHoursError.textContent = "";
-    openingHoursError.style.display = "none";
-  }
-}
-
-inputOpeningHours.addEventListener("input", () => {
-  setFieldInvalid(validateOpeningHours(inputOpeningHours.value));
-});
-
-// =====================================
-// 9. SKELETON & FETCH DATA
-// =====================================
-function renderSkeleton() {
-  const rows = Array.from({ length: pageSize }).map(() => `
-    <tr>
-      <td><div class="skeleton-box" style="width: 75%;"></div></td>
-      <td><div class="skeleton-box" style="width: 60%;"></div></td>
-      <td><div class="skeleton-box" style="width: 70%;"></div></td>
-      <td><div class="skeleton-box" style="width: 55%;"></div></td>
-      <td><div class="skeleton-box" style="width: 80%;"></div></td>
-    </tr>
-  `).join("");
-  tableBody.innerHTML = rows;
-}
-
-async function fetchPlaces() {
-  hideError();
-  refreshButton.disabled = true;
-  updateBadge("กำลังโหลด...");
-  renderSkeleton();
-
-  try {
-    const url = `${SUPABASE_REST_URL}${TABLE_NAME}?select=*`;
-    const response = await fetch(url, {
-      method: "GET",
-      headers: getHeaders()
-    });
-
-    if (!response.ok) {
-      const errText = await response.text();
-      throw new Error(`HTTP ${response.status}: ${errText}`);
-    }
-
-    const data = await response.json();
-    allPlaces = Array.isArray(data) ? data.slice().reverse() : [];
-    currentPage = 1;
-    applyFilters();
-  } catch (err) {
-    showError("ไม่สามารถดึงข้อมูลจากฐานข้อมูลได้ กรุณาตรวจสอบการเชื่อมต่อหรือสิทธิ์การเข้าถึงตาราง", err.message);
-    updateBadge("เกิดข้อผิดพลาด");
-    tableBody.innerHTML = `
-      <tr>
-        <td colspan="5" class="empty-state">
-          <span class="empty-icon">⚠️</span>
-          <div>ไม่สามารถแสดงข้อมูลได้</div>
-        </td>
-      </tr>
-    `;
-  } finally {
-    refreshButton.disabled = false;
-  }
-}
-
-function applyFilters() {
-  const placeQuery = filterPlace.value.trim().toLowerCase();
-  const provinceQuery = filterProvince.value.trim().toLowerCase();
-
-  filteredPlaces = allPlaces.filter((item) => {
-    const name = (item.name || "").toLowerCase();
-    const category = (item.category || "").toLowerCase();
-    const locationText = `${item.district || ""} ลพบุรี`.toLowerCase();
-
-    if (selectedChipCategory && !category.includes(selectedChipCategory.toLowerCase())) {
-      return false;
-    }
-    if (placeQuery && !name.includes(placeQuery)) {
-      return false;
-    }
-    if (provinceQuery && !locationText.includes(provinceQuery)) {
-      return false;
-    }
-    return true;
-  });
-
-  renderTable();
-}
-
-function renderTable() {
-  const isFiltering = Boolean(
-    selectedChipCategory ||
-    filterPlace.value.trim() ||
-    filterProvince.value.trim()
-  );
-
-  updateBadge(`ทั้งหมด ${filteredPlaces.length} รายการ`);
-
-  if (isFiltering) {
-    if (filteredPlaces.length === 0) {
-      searchSummary.textContent = "ไม่พบข้อมูลที่ตรงกับเงื่อนไขการค้นหา";
-      searchSummary.classList.add("no-match");
-    } else {
-      searchSummary.textContent = `พบข้อมูล ${filteredPlaces.length} รายการ จากทั้งหมด ${allPlaces.length} รายการ`;
-      searchSummary.classList.remove("no-match");
-    }
-  } else {
-    searchSummary.textContent = `แสดงข้อมูลทั้งหมด ${allPlaces.length} รายการ`;
-    searchSummary.classList.remove("no-match");
-  }
-
-  const totalPages = Math.max(1, Math.ceil(filteredPlaces.length / pageSize));
-  if (currentPage > totalPages) currentPage = totalPages;
-
-  pageIndicator.textContent = `หน้า ${currentPage} / ${totalPages}`;
-  prevPageBtn.disabled = currentPage <= 1;
-  nextPageBtn.disabled = currentPage >= totalPages;
-
-  if (filteredPlaces.length === 0) {
-    tableBody.innerHTML = `
-      <tr>
-        <td colspan="5" class="empty-state">
-          <span class="empty-icon">${isFiltering ? "🔎" : "📭"}</span>
-          <div><strong>${isFiltering ? "ไม่พบข้อมูลที่ตรงกับคำค้นหา" : "ยังไม่มีข้อมูลการสำรวจในระบบ"}</strong></div>
-          <div style="font-size: 0.85rem; margin-top: 4px;">
-            ${isFiltering ? "ลองเปลี่ยนหมวดหมู่หรือกดล้างตัวกรองเพื่อดูข้อมูลทั้งหมด" : "เพิ่มสถานที่สำรวจใหม่จากฟอร์มด้านบนได้เลย"}
-          </div>
-        </td>
-      </tr>
-    `;
-    return;
-  }
-
-  const startIdx = (currentPage - 1) * pageSize;
-  const pageItems = filteredPlaces.slice(startIdx, startIdx + pageSize);
-
-  tableBody.innerHTML = pageItems.map((place, index) => {
-    const id = escapeHtml(place.id);
-    const name = escapeHtml(place.name || "-");
-    const category = place.category
-      ? `<span class="badge">${escapeHtml(place.category)}</span>`
-      : "-";
-    const district = escapeHtml(place.district || "-");
-    const openingHours = escapeHtml(place.opening_hours || "-");
-
-    return `
-      <tr class="data-row" style="animation-delay: ${index * 45}ms;">
-        <td><strong>${name}</strong></td>
-        <td>${category}</td>
-        <td>${district}</td>
-        <td>${openingHours}</td>
-        <td>
-          <div class="action-buttons">
-            <button type="button" class="btn-edit" data-action="edit" data-id="${id}">แก้ไข</button>
-            <button type="button" class="btn-delete" data-action="delete" data-id="${id}">ลบ</button>
-          </div>
-        </td>
-      </tr>
-    `;
-  }).join("");
-}
-
-// =====================================
-// CREATE & UPDATE (FORM SUBMIT)
-// =====================================
-function resetForm() {
-  editingId = null;
-  placeForm.reset();
-  setFieldInvalid("");
-  formTitle.textContent = "เพิ่มข้อมูลสถานที่สำรวจ (จังหวัดลพบุรี)";
-  submitButton.textContent = "บันทึกข้อมูล";
-  cancelEditButton.style.display = "none";
-}
-
-function startEdit(id) {
-  const target = allPlaces.find((item) => String(item.id) === String(id));
-  if (!target) return;
-
-  editingId = target.id;
-  inputName.value = target.name || "";
-  inputCategory.value = target.category || "";
-  inputDistrict.value = target.district || "";
-  inputOpeningHours.value = target.opening_hours || "";
-  setFieldInvalid("");
-
-  formTitle.textContent = `แก้ไขข้อมูล: ${target.name || ""}`;
-  submitButton.textContent = "บันทึกการแก้ไข";
-  cancelEditButton.style.display = "inline-block";
-
-  switchTab("form");
-  inputName.focus();
-}
-
-cancelEditButton.addEventListener("click", resetForm);
-
-placeForm.addEventListener("submit", async (e) => {
-  e.preventDefault();
-  hideError();
-
-  const nameVal = inputName.value.trim();
-  const categoryVal = inputCategory.value.trim();
-  const districtVal = inputDistrict.value.trim();
-  const openingHoursVal = inputOpeningHours.value.trim();
-
-  if (!nameVal) {
-    showError("กรุณากรอกชื่อสถานที่ก่อนบันทึกข้อมูล");
-    inputName.focus();
-    return;
-  }
-
-  const timeErr = validateOpeningHours(openingHoursVal);
-  if (timeErr) {
-    setFieldInvalid(timeErr);
-    inputOpeningHours.focus();
-    return;
-  }
-
-  const payload = {
-    name: nameVal,
-    category: categoryVal || null,
-    district: districtVal || null,
-    opening_hours: openingHoursVal.replace(/\s+/g, "")
-  };
-
-  submitButton.disabled = true;
-  const originalText = submitButton.textContent;
-  submitButton.textContent = "กำลังบันทึก...";
-
-  try {
-    const isEditing = editingId !== null;
-    const url = isEditing
-      ? `${SUPABASE_REST_URL}${TABLE_NAME}?id=eq.${encodeURIComponent(editingId)}`
-      : `${SUPABASE_REST_URL}${TABLE_NAME}`;
-
-    const response = await fetch(url, {
-      method: isEditing ? "PATCH" : "POST",
-      headers: getHeaders({ "Prefer": "return=representation" }),
-      body: JSON.stringify(payload)
-    });
-
-    if (!response.ok) {
-      const errText = await response.text();
-      throw new Error(`HTTP ${response.status}: ${errText}`);
-    }
-
-    resetForm();
-    await fetchPlaces();
-  } catch (err) {
-    showError("บันทึกข้อมูลไม่สำเร็จ กรุณาตรวจสอบข้อมูลหรือสิทธิ์ของฐานข้อมูล (RLS Policy)", err.message);
-  } finally {
-    submitButton.disabled = false;
-    submitButton.textContent = editingId !== null ? "บันทึกการแก้ไข" : (originalText === "กำลังบันทึก..." ? "บันทึกข้อมูล" : originalText);
-  }
-});
-
-// =====================================
-// DELETE & TABLE ACTION DELEGATION
-// =====================================
-async function deletePlace(id) {
-  const target = allPlaces.find((item) => String(item.id) === String(id));
-  const placeName = target ? target.name : "รายการนี้";
-
-  if (!confirm(`คุณต้องการลบข้อมูล "${placeName}" ใช่หรือไม่?`)) return;
-
-  hideError();
-  try {
-    const url = `${SUPABASE_REST_URL}${TABLE_NAME}?id=eq.${encodeURIComponent(id)}`;
-    const response = await fetch(url, {
-      method: "DELETE",
-      headers: getHeaders()
-    });
-
-    if (!response.ok) {
-      const errText = await response.text();
-      throw new Error(`HTTP ${response.status}: ${errText}`);
-    }
-
-    if (String(editingId) === String(id)) resetForm();
-    await fetchPlaces();
-  } catch (err) {
-    showError("ลบข้อมูลไม่สำเร็จ กรุณาลองใหม่อีกครั้ง", err.message);
-  }
-}
-
-tableBody.addEventListener("click", (e) => {
-  const btn = e.target.closest("button[data-action]");
-  if (!btn) return;
-  const action = btn.getAttribute("data-action");
-  const id = btn.getAttribute("data-id");
-  if (action === "edit") startEdit(id);
-  else if (action === "delete") deletePlace(id);
-});
-
-// =====================================
-// FILTER & REFRESH EVENTS
-// =====================================
-function resetFilters() {
-  filterPlace.value = "";
-  filterProvince.value = "";
-  selectedChipCategory = "";
-  chipButtons.forEach((c, idx) => c.classList.toggle("active", idx === 0));
-  currentPage = 1;
-  applyFilters();
-}
-
-[filterPlace, filterProvince].forEach((input) => {
-  input.addEventListener("input", () => { currentPage = 1; applyFilters(); });
-  input.addEventListener("change", () => { currentPage = 1; applyFilters(); });
-});
-
-clearFilterButton.addEventListener("click", resetFilters);
-refreshButton.addEventListener("click", fetchPlaces);
-
-// =====================================
-// INITIAL LOAD
-// =====================================
-updateStepper(5);
-fetchPlaces();
-</script>
-</body>
-</html>
-=format&fit=crop&w=1000&q=80",
+const photoCache = new Map();
+
+const FALLBACK = {
+  "โบราณสถาน": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1000&q=80",
+  "ธรรมชาติ": "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1000&q=80",
   "พิพิธภัณฑ์": "https://images.unsplash.com/photo-1566127992631-137a642a90f4?auto=format&fit=crop&w=1000&q=80",
   "คาเฟ่": "https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1000&q=80",
   "แลนด์มาร์ก": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=80",
@@ -1801,6 +1194,7 @@ fetchPlaces();
 };
 
 function makeFallback(category) {
+  const safeCat = escapeHtml(category || "ลพบุรี");
   const svg = `
   <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="600">
     <defs>
@@ -1813,7 +1207,7 @@ function makeFallback(category) {
     <text x="50%" y="47%" fill="white" text-anchor="middle"
       font-size="44" font-family="sans-serif">TRAVEL IN LOPBURI</text>
     <text x="50%" y="58%" fill="white" text-anchor="middle"
-      font-size="25" font-family="sans-serif">${category}</text>
+      font-size="25" font-family="sans-serif">${safeCat}</text>
   </svg>`;
   return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
 }
@@ -1883,23 +1277,22 @@ async function searchCommons(keyword) {
 }
 
 async function getPhoto(place) {
-  if (photoCache.has(place.name)) {
-    return photoCache.get(place.name);
+  const cacheKey = `${place.name || ""}::${place.category || ""}`;
+  if (photoCache.has(cacheKey)) {
+    return photoCache.get(cacheKey);
   }
 
   const task = (async () => {
-    // ค้นหาชื่อสถานที่ก่อน แล้วค่อยค้นหาด้วยชื่อจังหวัด
     const queries = [
-      place.name + " Lopburi Thailand",
-      place.name + " Thailand"
-    ];
+      (place.name || "") + " Lopburi Thailand",
+      (place.name || "") + " Thailand"
+    ].filter(q => q.trim().length > 8);
 
     for (const query of queries) {
       const result = await searchCommons(query);
       if (result) return result;
     }
 
-    // ภาพสำรองตามประเภท
     const fallback = FALLBACK[place.category];
     if (fallback) {
       const valid = await checkImage(fallback);
@@ -1909,7 +1302,7 @@ async function getPhoto(place) {
     return makeFallback(place.category);
   })();
 
-  photoCache.set(place.name, task);
+  photoCache.set(cacheKey, task);
   return task;
 }
 
@@ -1929,3 +1322,52 @@ function loadPhoto(img, place) {
     }
   });
 }
+
+function hydrateTablePhotos() {
+  tableBody.querySelectorAll("img[data-place-idx]").forEach((img) => {
+    const idx = Number(img.getAttribute("data-place-idx"));
+    const place = filteredPlaces[idx];
+    if (place) {
+      loadPhoto(img, place);
+    }
+  });
+}
+
+// =====================================
+// PARALLAX HERO SCROLL EFFECT
+// =====================================
+const parallaxHero = document.getElementById("parallax-hero");
+const parallaxBg = document.getElementById("parallax-bg");
+const parallaxGrid = document.getElementById("parallax-grid");
+const parallaxOverlay = document.getElementById("parallax-overlay");
+
+function updateParallax() {
+  if (!parallaxHero) return;
+  const rect = parallaxHero.getBoundingClientRect();
+  const scrolled = -rect.top;
+  if (rect.bottom > 0 && rect.top < window.innerHeight) {
+    parallaxBg.style.transform = `translate3d(0, ${scrolled * 0.28}px, 0)`;
+    parallaxGrid.style.transform = `translate3d(0, ${scrolled * 0.16}px, 0)`;
+    parallaxOverlay.style.transform = `translate3d(0, ${scrolled * 0.08}px, 0)`;
+    parallaxOverlay.style.opacity = String(Math.max(0.25, 1 - Math.max(0, scrolled) / 320));
+  }
+}
+window.addEventListener("scroll", () => requestAnimationFrame(updateParallax), { passive: true });
+updateParallax();
+
+// =====================================
+// ELEMENTS
+// =====================================
+const tableBody = document.getElementById("table-body");
+const rowCountBadge = document.getElementById("row-count");
+const rowCountText = document.getElementById("row-count-text");
+const errorPanel = document.getElementById("error-panel");
+const errorMessage = document.getElementById("error-message");
+const errorDetail = document.getElementById("error-detail");
+const refreshButton = document.getElementById("refresh-button");
+
+const hamburgerBtn = document.getElementById("hamburger-btn");
+const sideDrawer = document.getElementById("side-drawer");
+const drawerBackdrop = document.getElementById("drawer-backdrop");
+const closeDrawerBtn = document.getElementById("close-drawer-btn");
+const crumbCurrent = document.get
